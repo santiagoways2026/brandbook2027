@@ -53,7 +53,7 @@
   <div class="pestanas" role="tablist" aria-label="Vistas">
     <button class="pestana" role="tab" id="t-resumen" aria-controls="v-resumen" aria-selected="true">Resumen</button>
     <button class="pestana" role="tab" id="t-paginas" aria-controls="v-paginas" aria-selected="false">Páginas</button>
-    <button class="pestana" role="tab" id="t-redisenos" aria-controls="v-redisenos" aria-selected="false">Rediseños</button>
+    <button class="pestana" role="tab" id="t-cambios" aria-controls="v-cambios" aria-selected="false">Antes y después</button>
   </div>
 
   <!-- ───────────────────────── Resumen ───────────────────────── -->
@@ -102,13 +102,13 @@
     <p class="dato-pie" id="tabla-pie"></p>
   </section>
 
-  <!-- ─────────────────────── Rediseños ─────────────────────── -->
-  <section class="vista vista--oculta" id="v-redisenos" role="tabpanel" aria-labelledby="t-redisenos">
+  <!-- ──────────────────── Antes y después ──────────────────── -->
+  <section class="vista vista--oculta" id="v-cambios" role="tabpanel" aria-labelledby="t-cambios">
     <div class="bloque__cabecera">
-      <h2 class="bloque__titulo">Antes y después del rediseño</h2>
-      <p class="bloque__nota" id="redisenos-nota"></p>
+      <h2 class="bloque__titulo">Antes y después de cada cambio</h2>
+      <p class="bloque__nota" id="cambios-nota"></p>
     </div>
-    <div id="redisenos"></div>
+    <div id="cambios"></div>
   </section>
 
   <footer class="pie">

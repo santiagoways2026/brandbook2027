@@ -249,58 +249,78 @@ def mensual(cliente, cfg, paginas_doc, desde, hasta):
 
 # ── Descarga diaria (solo las páginas rediseñadas) ─────────────────────────
 
-def diario(cliente, cfg, paginas_doc, dias):
+# Llevan datos diarios las páginas que han cambiado en una fecha concreta: las
+# distributivas rediseñadas y los posts curados por Justine y por Samuel. Con
+# datos mensuales no se puede ver un cambio del día 22.
+SECCIONES_DIARIAS = ("blogs-justine", "blogs-samuel")
+
+
+def lleva_diario(p):
+    return bool(p.get("rediseno")) or p["seccion"] in SECCIONES_DIARIAS
+
+
+def en_trozos(lista, n):
+    for i in range(0, len(lista), n):
+        yield lista[i:i + n]
+
+
+def diario(cliente, cfg, paginas_doc, desde):
     propiedad = cfg["propiedadGA4"]
     evento = cfg["eventoClave"]
-    con_rediseno = [p for p in paginas_doc["paginas"] if p.get("rediseno")]
-    if not con_rediseno:
-        print("Ninguna página tiene fecha de rediseño en catalogo-base.json.")
+    seguidas = [p for p in paginas_doc["paginas"] if lleva_diario(p)]
+    if not seguidas:
+        print("Ninguna página necesita datos diarios.")
         return
 
     dominio = paginas_doc["dominio"]
     interesan = {}
-    for i, p in enumerate(con_rediseno):
+    for i, p in enumerate(seguidas):
         for idioma, url in p["urls"].items():
             if idioma in paginas_doc["idiomas"]:
                 interesan[normaliza(url.replace(dominio, ""))] = (i, paginas_doc["idiomas"].index(idioma))
 
     fin = date.today() - timedelta(days=1)
-    ini = fin - timedelta(days=dias - 1)
+    ini = date.fromisoformat(desde)
+    if ini > fin:
+        sys.exit("La fecha de inicio es posterior a ayer.")
     fechas = [(ini + timedelta(days=d)).isoformat() for d in range((fin - ini).days + 1)]
     i_fecha = {f: i for i, f in enumerate(fechas)}
     rango = [{"startDate": ini.isoformat(), "endDate": fin.isoformat()}]
-    en_lista = {"inListFilter": {"values": sorted(interesan)}}
-    print(f"  {len(con_rediseno)} páginas · {len(interesan)} URLs · {ini} a {fin}")
+    rutas = sorted(interesan)
+    print(f"  {len(seguidas)} páginas · {len(rutas)} URLs · {ini} a {fin}")
 
     celdas = defaultdict(lambda: [0, 0, 0])
 
-    for x in consulta(cliente, propiedad, {
-            "dateRanges": rango,
-            "dimensions": [{"name": "date"}, {"name": "landingPage"}],
-            "metrics": [{"name": "totalUsers"}, {"name": "sessions"}],
-            "dimensionFilter": {"filter": {"fieldName": "landingPage", **en_lista}}}):
-        bruto = x["dimensionValues"][0]["value"]
-        fecha = f"{bruto[:4]}-{bruto[4:6]}-{bruto[6:]}"
-        destino = interesan.get(normaliza(x["dimensionValues"][1]["value"]))
-        if not destino or fecha not in i_fecha:
-            continue
-        c = celdas[(destino[0], destino[1], i_fecha[fecha])]
-        c[0] += int(x["metricValues"][0]["value"])
-        c[1] += int(x["metricValues"][1]["value"])
+    def acumula(filas, destinos):
+        """destinos: posición de cada métrica de la consulta dentro de la celda."""
+        for x in filas:
+            bruto = x["dimensionValues"][0]["value"]
+            fecha = f"{bruto[:4]}-{bruto[4:6]}-{bruto[6:]}"
+            donde = interesan.get(normaliza(x["dimensionValues"][1]["value"]))
+            if not donde or fecha not in i_fecha:
+                continue
+            celda = celdas[(donde[0], donde[1], i_fecha[fecha])]
+            for n, posicion in enumerate(destinos):
+                celda[posicion] += int(x["metricValues"][n]["value"])
 
-    for x in consulta(cliente, propiedad, {
-            "dateRanges": rango,
-            "dimensions": [{"name": "date"}, {"name": "landingPage"}],
+    # inListFilter en trozos: meter 265 rutas en una sola petición es pedirle
+    # problemas al tamaño de la consulta.
+    dims = [{"name": "date"}, {"name": "landingPage"}]
+    for n, trozo in enumerate(en_trozos(rutas, 60), 1):
+        en_lista = {"filter": {"fieldName": "landingPage", "inListFilter": {"values": trozo}}}
+        print(f"    trozo {n}: {len(trozo)} URLs")
+
+        acumula(consulta(cliente, propiedad, {
+            "dateRanges": rango, "dimensions": dims,
+            "metrics": [{"name": "totalUsers"}, {"name": "sessions"}],
+            "dimensionFilter": en_lista}), [0, 1])
+
+        acumula(consulta(cliente, propiedad, {
+            "dateRanges": rango, "dimensions": dims,
             "metrics": [{"name": "eventCount"}],
             "dimensionFilter": {"andGroup": {"expressions": [
                 {"filter": {"fieldName": "eventName", "stringFilter": {"value": evento}}},
-                {"filter": {"fieldName": "landingPage", **en_lista}}]}}}):
-        bruto = x["dimensionValues"][0]["value"]
-        fecha = f"{bruto[:4]}-{bruto[4:6]}-{bruto[6:]}"
-        destino = interesan.get(normaliza(x["dimensionValues"][1]["value"]))
-        if not destino or fecha not in i_fecha:
-            continue
-        celdas[(destino[0], destino[1], i_fecha[fecha])][2] += int(x["metricValues"][0]["value"])
+                en_lista]}}}), [2])
 
     filas = [[p, l, f, c[0], c[1], c[2]] for (p, l, f), c in sorted(celdas.items())]
 
@@ -312,10 +332,11 @@ def diario(cliente, cfg, paginas_doc, dias):
         "claves": ["usuarios", "sesiones", "conversiones"],
         "fechas": fechas,
         "idiomas": paginas_doc["idiomas"],
-        "paginas": [p["id"] for p in con_rediseno],
+        "paginas": [p["id"] for p in seguidas],
         "filas": filas,
     })
-    print(f"\nmetricas-diarias.json: {len(filas)} filas, {len(fechas)} días")
+    print(f"\nmetricas-diarias.json: {len(filas)} filas, {len(fechas)} días, "
+          f"{len(seguidas)} páginas")
 
 
 # ── Eventos de la propiedad ────────────────────────────────────────────────
@@ -344,7 +365,8 @@ def main():
     p.add_argument("accion", choices=["mensual", "diario", "todo", "eventos"])
     p.add_argument("--desde", default=None, help="mes inicial, AAAA-MM")
     p.add_argument("--hasta", default=None, help="mes final, AAAA-MM")
-    p.add_argument("--dias", type=int, default=120, help="días hacia atrás en el modo diario")
+    p.add_argument("--desde-dia", default=None, dest="desde_dia",
+                   help="primer día del modo diario, AAAA-MM-DD (por defecto, 1 de enero)")
     a = p.parse_args()
 
     cfg = lee_json("config.json")
@@ -361,8 +383,9 @@ def main():
         print(f"GA4 mensual · {desde} a {hasta} · evento «{cfg['eventoClave']}»")
         mensual(cliente, cfg, paginas_doc, desde, hasta)
     if a.accion in ("diario", "todo"):
-        print(f"\nGA4 diario · últimos {a.dias} días")
-        diario(cliente, cfg, paginas_doc, a.dias)
+        desde_dia = a.desde_dia or f"{anio}-01-01"
+        print(f"\nGA4 diario · desde {desde_dia}")
+        diario(cliente, cfg, paginas_doc, desde_dia)
     if a.accion == "eventos":
         eventos(cliente, cfg)
 

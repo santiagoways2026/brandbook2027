@@ -100,7 +100,7 @@ function indexar (m) {
     claves.forEach((c, i) => { v[c] = fila[3 + i] || 0 })
 
     if (!porPagina.has(idPagina)) porPagina.set(idPagina, [])
-    porPagina.get(idPagina).push({ idioma: m.idiomas[fila[1]], mes: m.meses[fila[2]], ...v })
+    porPagina.get(idPagina).push({ pagina: idPagina, idioma: m.idiomas[fila[1]], mes: m.meses[fila[2]], ...v })
   }
   return { ...m, porPagina }
 }
@@ -137,10 +137,45 @@ function factorYTicket (mes, idioma) {
   return r
 }
 
+// ── Índice de deals ────────────────────────────────────────
+// Una sola tabla «pagina|idioma|mes -> deals e ingresos», se llene como se
+// llene. Con Zoho conectado son los deals de verdad, con su URL de origen y su
+// stage. Sin Zoho, el reparto de arriba. El resto del panel no nota la
+// diferencia; solo el sello de la cabecera y la metodología la cuentan.
+
+let DEALS = null
+let DEALS_REALES = false
+
+function indexarDeals () {
+  const m = new Map()
+  const d = D.deals
+
+  if (d && d.fuente === 'zoho' && Array.isArray(d.filas)) {
+    DEALS_REALES = true
+    for (const f of d.filas) {
+      m.set(d.paginas[f[0]] + '|' + d.idiomas[f[1]] + '|' + d.meses[f[2]],
+        { deals: f[3], ganados: f[4], ingresos: f[5] })
+    }
+    return m
+  }
+
+  DEALS_REALES = false
+  for (const [idPagina, filas] of MET.porPagina) {
+    for (const r of filas) {
+      const { factor, ticket } = factorYTicket(r.mes, r.idioma)
+      const deals = (r.conversiones || 0) * factor
+      m.set(idPagina + '|' + r.idioma + '|' + r.mes, { deals, ganados: deals, ingresos: deals * ticket })
+    }
+  }
+  return m
+}
+
+const VACIO_DEAL = { deals: 0, ganados: 0, ingresos: 0 }
+
 function monetizar (registro) {
-  const { factor, ticket } = factorYTicket(registro.mes, registro.idioma)
-  const deals = (registro.conversiones || 0) * factor
-  return { deals, ingresos: deals * ticket }
+  const c = DEALS.get(registro.pagina + '|' + registro.idioma + '|' + registro.mes)
+  if (!c) return VACIO_DEAL
+  return { deals: c.ganados, ingresos: c.ingresos }
 }
 
 // ── Agregación ─────────────────────────────────────────────
@@ -486,7 +521,8 @@ function pintarTabla () {
             '<span class="celda-pagina__titulo">' + escapar(p.titulo) + '</span>' +
             '<span class="celda-pagina__ruta">' + escapar(ruta) + '</span><br>' +
             '<span class="etiqueta-seccion">' + escapar(nombreSeccion[p.seccion] || p.seccion) +
-            (p.rediseno ? ' · rediseño ' + escapar(fechaLarga(p.rediseno)) : '') + '</span>' +
+            (referenciaDe(p) ? ' · ' + escapar(referenciaDe(p).motivo + ' ' + fechaLarga(referenciaDe(p).fecha)) : '') +
+            '</span>' +
           '</span></div></td>'
       }
       return '<td>' + escapar(c.formato(f[c.campo])) + '</td>'
@@ -511,15 +547,17 @@ function detalleDe (p) {
   const meses = MET.meses
   const porMes = meses.map((m) => registrosDe(p.id, [m], estado.idioma).reduce(sumar, VACIO()))
 
+  const ref = referenciaDe(p)
+  const hito = ref ? hitoEnMeses(meses, ref.fecha, ref.motivo) : null
   const grUsuarios = grLinea({
     etiquetas: meses, etiquetaX: mesCorto, titulo: 'Usuarios de ' + p.titulo,
     series: [{ nombre: 'Usuarios', color: COLOR.usuarios, valores: porMes.map((m) => m.usuarios) }],
-    hito: p.rediseno ? hitoEnMeses(meses, p.rediseno) : null
+    hito
   })
   const grDeals = grLinea({
     etiquetas: meses, etiquetaX: mesCorto, titulo: 'Deals de ' + p.titulo, formato: dec,
     series: [{ nombre: 'Deals', color: COLOR.deals, valores: porMes.map((m) => m.deals) }],
-    hito: p.rediseno ? hitoEnMeses(meses, p.rediseno) : null
+    hito
   })
 
   const porIdioma = D.paginas.idiomas.map((l) => {
@@ -542,77 +580,170 @@ function detalleDe (p) {
     '</div></td></tr>'
 }
 
-function hitoEnMeses (meses, iso) {
+function hitoEnMeses (meses, iso, texto) {
   const i = meses.indexOf(iso.slice(0, 7))
-  return i < 0 ? null : { indice: i, texto: 'rediseño' }
+  return i < 0 ? null : { indice: i, texto }
 }
 
 // ── Pintado: rediseños ─────────────────────────────────────
 
-function pintarRedisenos () {
-  const conFecha = D.paginas.paginas.filter((p) => p.rediseno)
-    .sort((a, b) => a.rediseno.localeCompare(b.rediseno))
+// Las secciones cuyo «antes» y «después» se cuenta desde la última fecha de
+// publicación, no desde un rediseño.
+const SECCIONES_CURADAS = ['blogs-justine', 'blogs-samuel']
+
+// A partir de qué día tiene sentido medir esta página, y por qué.
+function referenciaDe (p) {
+  if (p.rediseno) return { fecha: p.rediseno, motivo: 'rediseño', verbo: 'Rediseñada' }
+  if (SECCIONES_CURADAS.includes(p.seccion) && p.actualizado) {
+    return { fecha: p.actualizado, motivo: 'curación', verbo: 'Última publicación' }
+  }
+  return null
+}
+
+// Más allá de tres meses a cada lado, la estacionalidad del Camino pesa más que
+// el cambio que se quiere medir.
+const VENTANA_MAXIMA = 90
+
+// Por debajo de esto la tasa de conversión es ruido, no señal.
+const MUESTRA_MINIMA = 30
+
+function pintarCambios () {
   const diarias = D['metricas-diarias']
-  const caja = document.getElementById('redisenos')
+  const caja = document.getElementById('cambios')
+  const nota = document.getElementById('cambios-nota')
 
-  document.getElementById('redisenos-nota').textContent = diarias && diarias.fechas
-    ? 'Se comparan dos ventanas del mismo largo: los días transcurridos desde el rediseño, y los mismos días justo antes. ' +
-      'Datos diarios del ' + fechaLarga(diarias.fechas[0]) + ' al ' + fechaLarga(diarias.fechas[diarias.fechas.length - 1]) + '.'
-    : 'Hace falta datos/metricas-diarias.json para comparar antes y después.'
+  if (!diarias || !diarias.fechas) {
+    nota.textContent = 'Hace falta datos/metricas-diarias.json para comparar antes y después.'
+    caja.innerHTML = '<p class="vacio">Sin datos diarios cargados.</p>'
+    return
+  }
 
-  if (!diarias || !diarias.fechas) { caja.innerHTML = '<p class="vacio">Sin datos diarios cargados.</p>'; return }
+  nota.innerHTML = 'Se comparan dos ventanas del mismo largo: los días transcurridos desde el cambio, y los mismos ' +
+    'días justo antes, hasta un máximo de ' + VENTANA_MAXIMA + ' a cada lado. Datos diarios del ' +
+    escapar(fechaLarga(diarias.fechas[0])) + ' al ' + escapar(fechaLarga(diarias.fechas[diarias.fechas.length - 1])) + '.' +
+    '<br>Dos avisos antes de sacar conclusiones. El Camino tiene temporada, así que una ventana de otoño ' +
+    'siempre pierde tráfico contra una de verano: la caída de usuarios casi nunca es culpa del cambio. ' +
+    'Y en un blog las conversiones son pocas, así que la tasa salta por nada; las comparaciones con menos de ' +
+    MUESTRA_MINIMA + ' conversiones a un lado van marcadas.'
 
   const idx = indexarDiarias(diarias)
-  const ultima = diarias.fechas[diarias.fechas.length - 1]
+  const conDatos = new Set(diarias.paginas)
 
-  caja.innerHTML = conFecha.map((p) => {
-    const serie = idx.get(p.id)
-    if (!serie) {
-      return tarjetaRediseno(p, '<p class="vacio">Sin datos diarios para esta página.</p>', '')
-    }
-    const iRe = diarias.fechas.findIndex((f) => f >= p.rediseno)
-    const diasDespues = iRe < 0 ? 0 : diarias.fechas.length - iRe
-    const ventana = Math.min(diasDespues, iRe)
+  const grupos = [
+    { id: 'distributivas', nombre: 'Distributivas rediseñadas' },
+    { id: 'blogs-justine', nombre: 'Blogs de Justine' },
+    { id: 'blogs-samuel', nombre: 'Blogs de Samuel' }
+  ].filter((g) => estado.seccion === 'todas' || estado.seccion === g.id)
 
-    let comparativa
-    if (ventana < 3) {
-      comparativa = '<p class="vacio">El rediseño es del ' + escapar(fechaLarga(p.rediseno)) +
-        '. Con ' + diasDespues + ' día' + (diasDespues === 1 ? '' : 's') + ' de datos todavía no se puede comparar nada: ' +
-        'vuelve dentro de una semana.</p>'
+  const html = grupos.map((g) => {
+    const paginas = D.paginas.paginas
+      .filter((p) => p.seccion === g.id && conDatos.has(p.id) && referenciaDe(p))
+      .sort((a, b) => referenciaDe(b).fecha.localeCompare(referenciaDe(a).fecha))
+    if (!paginas.length) return ''
+
+    const tarjetas = paginas.map((p) => tarjetaCambio(p, idx.get(p.id), diarias))
+    const medibles = tarjetas.filter((t) => t.medible)
+    const mejoran = medibles.filter((t) => t.mejoraConversion).length
+
+    let resumen
+    if (!medibles.length) {
+      resumen = 'Ninguna tiene todavía datos suficientes a los dos lados del cambio.'
     } else {
-      const despues = acumulaDiario(serie, iRe, iRe + ventana)
-      const antes = acumulaDiario(serie, iRe - ventana, iRe)
+      // El recuento de páginas que mejoran engaña: en un post con 300 sesiones
+      // y dos conversiones, la tasa salta por nada. El agregado del grupo pesa
+      // cada página por su tamaño y es lo que de verdad dice si esto funciona.
+      const t = medibles.reduce((a, m) => {
+        a.sesAntes += m.antes.sesiones; a.sesDespues += m.despues.sesiones
+        a.convAntes += m.antes.conversiones; a.convDespues += m.despues.conversiones
+        a.usuAntes += m.antes.usuarios; a.usuDespues += m.despues.usuarios
+        return a
+      }, { sesAntes: 0, sesDespues: 0, convAntes: 0, convDespues: 0, usuAntes: 0, usuDespues: 0 })
+
+      const cAntes = t.sesAntes ? t.convAntes / t.sesAntes : 0
+      const cDespues = t.sesDespues ? t.convDespues / t.sesDespues : 0
+
+      resumen = medibles.length + ' de ' + paginas.length + ' ya tienen datos suficientes. ' +
+        'Sumando todas: usuarios ' + num(t.usuAntes) + ' → ' + num(t.usuDespues) + ', ' +
+        'conversiones ' + num(t.convAntes) + ' → ' + num(t.convDespues) + ', ' +
+        'conversión ' + pct(cAntes) + ' → ' + pct(cDespues) + '. ' +
+        'Página a página mejora en ' + mejoran + ' y empeora en ' + (medibles.length - mejoran) + '.'
+    }
+
+    return '<section class="bloque">' +
+      '<div class="bloque__cabecera">' +
+        '<h3 class="bloque__titulo">' + escapar(g.nombre) + '</h3>' +
+        '<p class="bloque__nota">' + escapar(resumen) + '</p>' +
+      '</div>' + tarjetas.map((t) => t.html).join('') + '</section>'
+  }).join('')
+
+  caja.innerHTML = html || '<p class="vacio">Ninguna página de este filtro tiene fecha de cambio.</p>'
+}
+
+function tarjetaCambio (p, serie, diarias) {
+  const ref = referenciaDe(p)
+  let comparativa = ''
+  let medible = false
+  let mejoraConversion = false
+  let iRef = -1
+  let antes = null
+  let despues = null
+
+  if (!serie) {
+    comparativa = '<p class="vacio">Sin datos diarios para esta página.</p>'
+  } else {
+    iRef = diarias.fechas.findIndex((f) => f >= ref.fecha)
+    const diasDespues = iRef < 0 ? 0 : diarias.fechas.length - iRef
+    const ventana = Math.min(diasDespues, iRef, VENTANA_MAXIMA)
+
+    if (ventana < 7) {
+      comparativa = '<p class="vacio">' + escapar(ref.verbo.toLowerCase() === 'rediseñada' ? 'Rediseñada' : 'Publicada') +
+        ' el ' + escapar(fechaLarga(ref.fecha)) + '. Con ' + diasDespues + ' día' + (diasDespues === 1 ? '' : 's') +
+        ' de datos todavía no se puede comparar: hacen falta siete a cada lado.</p>'
+    } else {
+      medible = true
+      despues = acumulaDiario(serie, iRef, iRef + ventana)
+      antes = acumulaDiario(serie, iRef - ventana, iRef)
+      const convAntes = antes.sesiones ? antes.conversiones / antes.sesiones : 0
+      const convDespues = despues.sesiones ? despues.conversiones / despues.sesiones : 0
+      mejoraConversion = convDespues > convAntes
+
+      const pocaMuestra = Math.min(antes.conversiones, despues.conversiones) < MUESTRA_MINIMA
       comparativa =
-        '<p class="dato-pie">Ventana de ' + ventana + ' días a cada lado del ' + escapar(fechaLarga(p.rediseno)) + '.</p>' +
+        '<p class="dato-pie">Ventana de ' + ventana + ' días a cada lado del ' + escapar(fechaLarga(ref.fecha)) + '.' +
+        (pocaMuestra ? ' <span class="sello sello--aviso">Muestra pequeña</span>' : '') + '</p>' +
         '<div class="comparativa">' +
+          '<div class="comparativa__linea"><span class="comparativa__que"></span>' +
+            '<span class="comparativa__valor dato-pie">antes</span>' +
+            '<span class="comparativa__valor dato-pie">después</span>' +
+            '<span class="comparativa__delta"></span></div>' +
           lineaComparativa('Usuarios', antes.usuarios, despues.usuarios, num) +
           lineaComparativa('Sesiones', antes.sesiones, despues.sesiones, num) +
           lineaComparativa('Conversiones', antes.conversiones, despues.conversiones, dec) +
-          lineaComparativa('Conversión', antes.sesiones ? antes.conversiones / antes.sesiones : 0,
-                           despues.sesiones ? despues.conversiones / despues.sesiones : 0, pct) +
+          lineaComparativa('Conversión', convAntes, convDespues, pct) +
         '</div>'
     }
+  }
 
-    const grafico = grLinea({
+  const grafico = serie
+    ? leyenda([{ nombre: 'Usuarios al día', color: COLOR.usuarios }]) + grLinea({
       etiquetas: diarias.fechas, etiquetaX: diaCorto, titulo: 'Usuarios diarios de ' + p.titulo,
       series: [{ nombre: 'Usuarios', color: COLOR.usuarios, valores: serie.map((d) => d.usuarios) }],
-      hito: iRe >= 0 ? { indice: iRe, texto: 'rediseño' } : null,
+      hito: iRef >= 0 ? { indice: iRef, texto: ref.motivo } : null,
       claseX: 'dia'
     })
+    : ''
 
-    return tarjetaRediseno(p, comparativa,
-      leyenda([{ nombre: 'Usuarios al día', color: COLOR.usuarios }]) + grafico, ultima)
-  }).join('')
-}
-
-function tarjetaRediseno (p, comparativa, grafico) {
-  return '<article class="tarjeta rediseno">' +
+  const html = '<article class="tarjeta rediseno">' +
     '<div class="rediseno__alto">' +
       '<span class="rediseno__nombre">' + escapar(p.titulo) + '</span>' +
-      '<span class="dato-pie">Rediseñada el ' + escapar(fechaLarga(p.rediseno)) + '</span>' +
+      '<span class="dato-pie">' + escapar(ref.verbo) + ' el ' + escapar(fechaLarga(ref.fecha)) +
+      (p.publicado && p.publicado !== ref.fecha ? ' · original del ' + escapar(fechaLarga(p.publicado)) : '') +
+      '</span>' +
     '</div>' +
     '<div class="rediseno__rejilla"><div>' + comparativa + '</div><div>' + grafico + '</div></div>' +
     '</article>'
+
+  return { html, medible, mejoraConversion, antes, despues }
 }
 
 function lineaComparativa (que, antes, despues, formato) {
@@ -656,8 +787,11 @@ function pintarEstado () {
   const sello = esDemo
     ? '<span class="sello sello--aviso">Datos de ejemplo</span>'
     : '<span class="sello sello--real">GA4 · ' + escapar(m.propiedad || 'conectado') + '</span>'
+  const selloDeals = DEALS_REALES
+    ? '<span class="sello sello--real">Deals reales de Zoho</span>'
+    : '<span class="sello sello--aviso">Deals estimados</span>'
   const periodo = m.meses ? mesCorto(m.meses[0]) + ' – ' + mesCorto(m.meses[m.meses.length - 1]) + ' ' + m.meses[0].slice(0, 4) : ''
-  document.getElementById('estado').innerHTML = sello +
+  document.getElementById('estado').innerHTML = sello + selloDeals +
     '<p class="dato-pie">' + escapar(periodo) + ' · ' + D.paginas.paginas.length + ' páginas · 5 idiomas</p>' +
     '<p class="dato-pie">Actualizado el ' + escapar(fechaLarga(m.actualizado || D.paginas.generado)) + '</p>'
 }
@@ -684,11 +818,16 @@ function pintarMetodologia () {
      'El evento «' + (m.eventoClave || '—') + '» de GA4 sobre esa misma página de destino. No se usa la métrica keyEvents, ' +
      'porque en esta propiedad está marcada sobre session_start y blog_pageview, que no son conversiones de nada.'],
     ['Qué parte del sitio cubre esto', cobertura],
-    ['Deals e ingresos',
-     'Way Ops aporta los deals cerrados de cada mes (exactos) y el ticket medio' +
-     (deals.ticketMedio ? ' (' + euro(deals.ticketMedio) + ', estimado por tramos de precio)' : '') +
-     '. Way Ops no guarda la URL de origen, así que esos deals se reparten entre las páginas en proporción a sus conversiones de GA4. ' +
-     'Son estimaciones de atribución, no cifras contables.'],
+    ['Deals e ingresos', DEALS_REALES
+      ? 'Zoho, con el campo de URL de cada deal: cada venta va a la página que la trajo, sin repartos ni estimaciones. ' +
+        'El dinero solo cuenta cuando el stage dice que se ganó' +
+        (deals.cobertura ? '. De ' + num(deals.cobertura.total) + ' deals exportados, ' +
+          num(deals.cobertura.ganados) + ' están ganados y ' + num(deals.cobertura.atribuidos) +
+          ' se han podido colgar de una página del catálogo' : '') + '.'
+      : 'Provisional, hasta conectar Zoho. Way Ops da los deals cerrados de cada mes (exactos) y el ticket medio' +
+        (deals.ticketMedio ? ' (' + euro(deals.ticketMedio) + ', estimado por tramos de precio)' : '') +
+        ', pero no guarda la URL de origen, así que esos deals se reparten entre las páginas en proporción a sus ' +
+        'conversiones de GA4. Son estimaciones de atribución, no cifras contables.'],
     ['Idiomas',
      'Cada página se sigue en sus cinco URLs. El mapa de traducciones sale del selector de idioma de la web y se regenera con ' +
      'tools/descubrir-urls.mjs. Way Ops no da el idioma, así que el reparto por idioma viene del peso de cada uno en los leads de GA4.'],
@@ -889,10 +1028,9 @@ function montarGlobo () {
 // ── Pintado general ────────────────────────────────────────
 
 function pintar () {
-  cacheFactor.clear()
   if (estado.vista === 'resumen') { pintarKpis(); pintarSecciones(); pintarRepartos() }
   else if (estado.vista === 'paginas') pintarTabla()
-  else pintarRedisenos()
+  else pintarCambios()
 }
 
 // ── Arranque ───────────────────────────────────────────────
@@ -912,6 +1050,7 @@ cargar().then((datos) => {
       '<code>node radar-blogs/tools/generar-demo.mjs</code> o carga los reales siguiendo ACTUALIZAR.md.</p>'
     return
   }
+  DEALS = indexarDeals()
   montarFiltros()
   montarPestanas()
   montarTabla()

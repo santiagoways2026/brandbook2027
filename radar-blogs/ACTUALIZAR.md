@@ -45,10 +45,49 @@ toca volver al paso 3.
 > casi dos millones de «conversiones» al año. Para ver qué eventos hay:
 > `python radar-blogs/scripts/ga4.py eventos`.
 
-## 2. Way Ops · a mano, por MCP
+## 2. Deals · Zoho, con atribución real
 
-Way Ops no tiene script porque se consulta por MCP desde Claude, no por HTTP.
-Son unas quince llamadas y se resumen en un archivo pequeño.
+Los deals de Zoho llevan el campo de URL y el de stage, así que cada venta se
+cuelga de la página que la trajo y el dinero solo cuenta cuando está ganada. Sin
+repartos ni estimaciones.
+
+Exporta de Zoho los deals del periodo con, al menos, estas cuatro columnas:
+nombre del campo de URL, stage, importe y fecha de cierre. Después:
+
+```powershell
+node radar-blogs/tools/importar-deals.mjs ruta\al\export.csv --columnas
+```
+
+Eso solo imprime las cabeceras del CSV. Copia los nombres exactos al bloque
+`zoho` de `datos/config.json`:
+
+```json
+"zoho": {
+  "columnas": { "url": "URL", "stage": "Stage", "importe": "Amount", "fecha": "Closing Date" },
+  "stagesGanados": ["Closed Won"]
+}
+```
+
+Y ya con el mapeo puesto:
+
+```powershell
+node radar-blogs/tools/importar-deals.mjs ruta\al\export.csv
+```
+
+Escribe `datos/deals.json` con fuente `zoho` y el panel deja de estimar: la
+cabecera pasa a decir «Deals reales de Zoho».
+
+El importador aguanta punto y coma, coma o tabulador; importes en formato
+español o inglés; fechas `aaaa-mm-dd` o `dd/mm/aaaa`; y quita el dominio y los
+parámetros de las URLs, así que un `?utm_source=...` no estorba. Al terminar
+dice cuántos deals no ha podido colgar de ninguna página y cuáles son las URLs
+huérfanas más repetidas: si alguna debería seguirse, se añade al catálogo
+(paso 3).
+
+## 2b. Way Ops · solo mientras no haya Zoho
+
+Esto es el plan B, y produce estimaciones. Mientras `deals.json` tenga fuente
+`wayops`, el panel avisa con un sello naranja.
 
 Pídeselo a Claude así:
 
@@ -90,8 +129,14 @@ distributiva:
 2. Lanza `node radar-blogs/tools/descubrir-urls.mjs`.
 
 Lee los sitemaps, clasifica cada URL en español y pide cada página para sacar su
-título y sus cuatro traducciones del selector de idioma. Son unas 260 peticiones
-y tarda un minuto largo. Reescribe `datos/paginas.json`.
+título, sus cuatro traducciones y sus fechas de publicación y de última
+modificación. Son unas 260 peticiones y tarda un minuto largo. Reescribe
+`datos/paginas.json`.
+
+**Las fechas no hay que meterlas a mano.** La de curación de cada post sale del
+`article:modified_time` de la propia página, así que vuelve a leerse sola en cada
+pasada. Solo las fechas de rediseño de las distributivas se escriben en
+`catalogo-base.json`, porque un rediseño no cambia la fecha de modificación.
 
 Después hay que volver al paso 1, porque `metricas.json` guarda las páginas por
 posición: si cambia el catálogo, los datos viejos apuntan a otra página.

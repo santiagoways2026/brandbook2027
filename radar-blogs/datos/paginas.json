@@ -65,7 +65,9 @@
     "it": "https://santiagoways.com/it/cammino-finisterre-tappe/",
     "pt": "https://santiagoways.com/pt/caminho-finisterre-etapas/"
    },
-   "titulo": "Camino de Santiago a Finisterre en 5 etapas: hasta Muxía"
+   "titulo": "Camino de Santiago a Finisterre en 5 etapas: hasta Muxía",
+   "publicado": "2026-11-05",
+   "actualizado": "2026-11-13"
   },
   {
    "id": "camino-primitivo-etapas",
@@ -77,7 +79,9 @@
     "it": "https://santiagoways.com/it/cammino-primitivo-tappe/",
     "pt": "https://santiagoways.com/pt/caminho-primitivo-etapas/"
    },
-   "titulo": "Etapas del Camino Primitivo: recorrido de Oviedo a Santiago"
+   "titulo": "Etapas del Camino Primitivo: recorrido de Oviedo a Santiago",
+   "publicado": "2026-10-09",
+   "actualizado": "2026-11-26"
   },
   {
    "id": "camino-santiago-diciembre",
@@ -89,7 +93,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-dicembre/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-dezembro/"
    },
-   "titulo": "Camino de Santiago en diciembre: rutas, tiempo y consejos"
+   "titulo": "Camino de Santiago en diciembre: rutas, tiempo y consejos",
+   "publicado": "2026-11-27",
+   "actualizado": "2026-11-27"
   },
   {
    "id": "camino-santiago-noviembre",
@@ -101,7 +107,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-novembre/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-novembro/"
    },
-   "titulo": "Camino de Santiago en noviembre: guía para viajar fuera de temporada"
+   "titulo": "Camino de Santiago en noviembre: guía para viajar fuera de temporada",
+   "publicado": "2026-10-20",
+   "actualizado": "2026-10-20"
   },
   {
    "id": "guia-camino-primitivo",
@@ -113,7 +121,9 @@
     "it": "https://santiagoways.com/it/guida-camino-primitivo/",
     "pt": "https://santiagoways.com/pt/guia-camino-primitivo/"
    },
-   "titulo": "Guía completa del Camino Primitivo"
+   "titulo": "Guía completa del Camino Primitivo",
+   "publicado": "2026-11-17",
+   "actualizado": "2026-11-26"
   },
   {
    "id": "hacer-el-camino-de-santiago-en-pareja",
@@ -125,7 +135,9 @@
     "it": "https://santiagoways.com/it/fate-il-cammino-di-santiago-in-coppia-viva-lamore/",
     "pt": "https://santiagoways.com/pt/faz-o-caminho-de-santiago-em-casal-viva-o-amor/"
    },
-   "titulo": "Hacer el Camino de Santiago en pareja"
+   "titulo": "Hacer el Camino de Santiago en pareja",
+   "publicado": "2026-11-12",
+   "actualizado": "2026-11-13"
   },
   {
    "id": "alojamiento-camino-de-santiago-albergues-hostales-hoteles",
@@ -137,7 +149,9 @@
     "it": "https://santiagoways.com/it/alloggi-sul-cammino-di-santiago-ostelli-locande-e-hotel/",
     "pt": "https://santiagoways.com/pt/alojamento-no-caminho-de-santiago-albergues-albergues-e-hoteis/"
    },
-   "titulo": "Alojamiento en el Camino de Santiago: albergues, hostales y hoteles"
+   "titulo": "Alojamiento en el Camino de Santiago: albergues, hostales y hoteles",
+   "publicado": "2026-02-28",
+   "actualizado": "2026-07-30"
   },
   {
    "id": "alojamientos-camino-frances-desde-sarria",
@@ -149,7 +163,9 @@
     "it": "https://santiagoways.com/it/dove-dormire-cammino-francese-da-sarria/",
     "pt": "https://santiagoways.com/pt/onde-dormir-caminho-frances-sarria/"
    },
-   "titulo": "Dónde dormir en el Camino de Santiago desde Sarria: alojamiento etapa por etapa"
+   "titulo": "Dónde dormir en el Camino de Santiago desde Sarria: alojamiento etapa por etapa",
+   "publicado": "2026-06-16",
+   "actualizado": "2026-08-25"
   },
   {
    "id": "apostol-santiago-el-mayor",
@@ -161,7 +177,9 @@
     "it": "https://santiagoways.com/it/storia-di-san-giacomo-apostolo/",
     "pt": "https://santiagoways.com/pt/historia-de-sao-tiago-apostolo/"
    },
-   "titulo": "Historia del Apóstol Santiago"
+   "titulo": "Historia del Apóstol Santiago",
+   "publicado": "2026-02-16",
+   "actualizado": "2026-09-25"
   },
   {
    "id": "calzado-camino-de-santiago",
@@ -173,7 +191,9 @@
     "it": "https://santiagoways.com/it/scarpe-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/calcado-caminho-de-santiago/"
    },
-   "titulo": "Qué calzado usar en el Camino de Santiago (2026)"
+   "titulo": "Qué calzado usar en el Camino de Santiago (2026)",
+   "publicado": "2026-03-30",
+   "actualizado": "2026-09-28"
   },
   {
    "id": "camino-de-santiago-corriendo",
@@ -185,7 +205,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-correndo/",
     "pt": "https://santiagoways.com/pt/correr-caminho-de-santiago/"
    },
-   "titulo": "Hacer el Camino de Santiago corriendo: guía completa"
+   "titulo": "Hacer el Camino de Santiago corriendo: guía completa",
+   "publicado": "2026-04-10",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "camino-de-santiago-mujeres-sola-seguridad",
@@ -197,7 +219,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-da-sola-donna/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-sozinha-mulher/"
    },
-   "titulo": "Camino de Santiago para mujeres: cómo hacerlo sola y con seguridad"
+   "titulo": "Camino de Santiago para mujeres: cómo hacerlo sola y con seguridad",
+   "publicado": "2026-02-18",
+   "actualizado": "2026-07-30"
   },
   {
    "id": "camino-de-santiago-organizado-o-por-libre",
@@ -209,7 +233,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-organizzato-o-fai-da-te/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-organizado-ou-por-conta-propria/"
    },
-   "titulo": "Camino de Santiago organizado o por libre: ventajas, diferencias y cuál elegir"
+   "titulo": "Camino de Santiago organizado o por libre: ventajas, diferencias y cuál elegir",
+   "publicado": "2026-04-20",
+   "actualizado": "2026-09-22"
   },
   {
    "id": "camino-de-santiago-para-principiantes",
@@ -221,7 +247,9 @@
     "it": "https://santiagoways.com/it/consigli-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/conselhos-caminho-de-santiago/"
    },
-   "titulo": "Camino de Santiago para principiantes: consejos esenciales"
+   "titulo": "Camino de Santiago para principiantes: consejos esenciales",
+   "publicado": "2026-05-04",
+   "actualizado": "2026-07-28"
   },
   {
    "id": "camino-de-santiago-sarria-o-tui",
@@ -233,7 +261,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-sarria-o-tui/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-sarria-ou-tui/"
    },
-   "titulo": "Camino de Santiago desde Sarria o Tui: cuál elegir en 2026"
+   "titulo": "Camino de Santiago desde Sarria o Tui: cuál elegir en 2026",
+   "publicado": "2026-05-14",
+   "actualizado": "2026-08-31"
   },
   {
    "id": "camino-de-santiago-solo-o-acompanado",
@@ -245,7 +275,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-da-soli-o-in-compagnia/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-sozinho-ou-acompanhado/"
    },
-   "titulo": "Camino de Santiago solo o acompañado: qué opción es mejor para ti"
+   "titulo": "Camino de Santiago solo o acompañado: qué opción es mejor para ti",
+   "publicado": "2026-05-25",
+   "actualizado": "2026-07-28"
   },
   {
    "id": "camino-frances-o-portugues",
@@ -257,7 +289,9 @@
     "it": "https://santiagoways.com/it/cammino-francese-vs-portoghese/",
     "pt": "https://santiagoways.com/pt/caminho-frances-vs-portugues/"
    },
-   "titulo": "Camino Portugués o Camino Francés: cuál elegir"
+   "titulo": "Camino Portugués o Camino Francés: cuál elegir",
+   "publicado": "2026-04-13",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "camino-portugues-central-o-costa",
@@ -269,7 +303,9 @@
     "it": "https://santiagoways.com/it/cammino-portoghese-centrale-o-della-costa/",
     "pt": "https://santiagoways.com/pt/caminho-portugues-central-ou-da-costa/"
    },
-   "titulo": "Camino Portugués Central o Costa: ¿Cuál Elegir?"
+   "titulo": "Camino Portugués Central o Costa: ¿Cuál Elegir?",
+   "publicado": "2026-01-26",
+   "actualizado": "2026-09-16"
   },
   {
    "id": "camino-santiago-dolor-rodillas",
@@ -281,7 +317,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-dolore-ginocchia/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-dores-joelhos/"
    },
-   "titulo": "Dolor de rodillas en el Camino de Santiago: cómo evitar lesiones"
+   "titulo": "Dolor de rodillas en el Camino de Santiago: cómo evitar lesiones",
+   "publicado": "2026-02-23",
+   "actualizado": "2026-09-16"
   },
   {
    "id": "como-ir-pamplona-saint-jean-pied-de-port",
@@ -293,7 +331,9 @@
     "it": "https://santiagoways.com/it/come-andare-da-pamplona-a-saint-jean-pied-de-port/",
     "pt": "https://santiagoways.com/pt/como-ir-de-pamplona-a-saint-jean-pied-de-port/"
    },
-   "titulo": "Cómo ir de Pamplona a Saint-Jean-Pied-de-Port"
+   "titulo": "Cómo ir de Pamplona a Saint-Jean-Pied-de-Port",
+   "publicado": "2026-07-21",
+   "actualizado": "2026-09-16"
   },
   {
    "id": "como-llegar-a-sarria",
@@ -305,7 +345,9 @@
     "it": "https://santiagoways.com/it/come-arrivare-a-sarria/",
     "pt": "https://santiagoways.com/pt/como-chegas-a-sarria/"
    },
-   "titulo": "Cómo llegar a Sarria para empezar el Camino de Santiago"
+   "titulo": "Cómo llegar a Sarria para empezar el Camino de Santiago",
+   "publicado": "2026-07-27",
+   "actualizado": "2026-08-19"
   },
   {
    "id": "como-llegar-a-tui",
@@ -317,7 +359,9 @@
     "it": "https://santiagoways.com/it/come-arrivare-a-tui/",
     "pt": "https://santiagoways.com/pt/como-chegar-a-tui/"
    },
-   "titulo": "Cómo llegar a Tui para empezar el Camino Portugués"
+   "titulo": "Cómo llegar a Tui para empezar el Camino Portugués",
+   "publicado": "2026-08-25",
+   "actualizado": "2026-09-07"
   },
   {
    "id": "coste-camino-frances-desde-sarria",
@@ -329,7 +373,9 @@
     "it": "https://santiagoways.com/it/costo-cammino-francese-da-sarria/",
     "pt": "https://santiagoways.com/pt/custo-caminho-frances-sarria/"
    },
-   "titulo": "Cuánto cuesta hacer el Camino de Santiago desde Sarria"
+   "titulo": "Cuánto cuesta hacer el Camino de Santiago desde Sarria",
+   "publicado": "2026-04-27",
+   "actualizado": "2026-09-16"
   },
   {
    "id": "credencial-del-peregrino",
@@ -341,7 +387,9 @@
     "it": "https://santiagoways.com/it/credenziale-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/credencial-do-caminho-de-santiago/"
    },
-   "titulo": "Credencial del Camino de Santiago: qué es, dónde conseguirla y cómo funciona"
+   "titulo": "Credencial del Camino de Santiago: qué es, dónde conseguirla y cómo funciona",
+   "publicado": "2026-07-22",
+   "actualizado": "2026-08-20"
   },
   {
    "id": "dificultad-camino-del-norte",
@@ -353,7 +401,9 @@
     "it": "https://santiagoways.com/it/difficolta-camino-del-norte/",
     "pt": "https://santiagoways.com/pt/dificuldade-camino-del-norte/"
    },
-   "titulo": "Dificultad del Camino del Norte: qué debes saber antes de hacerlo"
+   "titulo": "Dificultad del Camino del Norte: qué debes saber antes de hacerlo",
+   "publicado": "2026-05-11",
+   "actualizado": "2026-07-28"
   },
   {
    "id": "estar-en-forma-camino-de-santiago",
@@ -365,7 +415,9 @@
     "it": "https://santiagoways.com/it/essere-allenati-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/estar-em-forma-caminho-de-santiago/"
    },
-   "titulo": "¿Hay que estar en forma para hacer el Camino de Santiago?"
+   "titulo": "¿Hay que estar en forma para hacer el Camino de Santiago?",
+   "publicado": "2026-02-12",
+   "actualizado": "2026-09-16"
   },
   {
    "id": "etapas-camino-del-norte",
@@ -377,7 +429,9 @@
     "it": "https://santiagoways.com/it/tappe-cammino-del-nord/",
     "pt": "https://santiagoways.com/pt/etapas-caminho-do-norte/"
    },
-   "titulo": "Etapas del Camino del Norte: distancias y recorrido completo"
+   "titulo": "Etapas del Camino del Norte: distancias y recorrido completo",
+   "publicado": "2026-08-17",
+   "actualizado": "2026-11-24"
   },
   {
    "id": "etapas-camino-frances-desde-saint-jean-pied-de-port",
@@ -389,7 +443,9 @@
     "it": "https://santiagoways.com/it/tappe-cammino-francese-da-saint-jean-pied-de-port/",
     "pt": "https://santiagoways.com/pt/etapas-caminho-frances-de-saint-jean-pied-de-port/"
    },
-   "titulo": "Etapas del Camino Francés desde Saint-Jean-Pied-de-Port hasta Santiago"
+   "titulo": "Etapas del Camino Francés desde Saint-Jean-Pied-de-Port hasta Santiago",
+   "publicado": "2026-06-23",
+   "actualizado": "2026-08-25"
   },
   {
    "id": "etapas-camino-frances-desde-sarria",
@@ -401,7 +457,9 @@
     "it": "https://santiagoways.com/it/tappe-cammino-francese-da-sarria/",
     "pt": "https://santiagoways.com/pt/etapas-caminho-frances-sarria/"
    },
-   "titulo": "Etapas del Camino Francés desde Sarria: recorrido completo hasta Santiago"
+   "titulo": "Etapas del Camino Francés desde Sarria: recorrido completo hasta Santiago",
+   "publicado": "2026-04-03",
+   "actualizado": "2026-09-28"
   },
   {
    "id": "etapas-camino-ingles",
@@ -413,7 +471,9 @@
     "it": "https://santiagoways.com/it/tappe-cammino-inglese/",
     "pt": "https://santiagoways.com/pt/etapas-caminho-ingles/"
    },
-   "titulo": "Etapas del Camino Inglés: caminando por la Galicia rural"
+   "titulo": "Etapas del Camino Inglés: caminando por la Galicia rural",
+   "publicado": "2026-05-22",
+   "actualizado": "2026-11-20"
   },
   {
    "id": "etapas-camino-portugues-desde-tui",
@@ -425,7 +485,9 @@
     "it": "https://santiagoways.com/it/tappe-cammino-portoghese-da-tui/",
     "pt": "https://santiagoways.com/pt/etapas-caminho-portugues-tui/"
    },
-   "titulo": "Etapas del Camino Portugués desde Tui: recorrido hasta Santiago"
+   "titulo": "Etapas del Camino Portugués desde Tui: recorrido hasta Santiago",
+   "publicado": "2026-05-06",
+   "actualizado": "2026-11-19"
   },
   {
    "id": "etapas-camino-portugues-por-la-costa",
@@ -437,7 +499,9 @@
     "it": "https://santiagoways.com/it/tappe-cammino-portoghese-della-costa/",
     "pt": "https://santiagoways.com/pt/etapas-caminho-portugues-da-costa/"
    },
-   "titulo": "Etapas del Camino Portugués por la Costa: distancias, dificultad y planificación"
+   "titulo": "Etapas del Camino Portugués por la Costa: distancias, dificultad y planificación",
+   "publicado": "2026-06-08",
+   "actualizado": "2026-09-15"
   },
   {
    "id": "guia-camino-de-santiago",
@@ -449,7 +513,9 @@
     "it": "https://santiagoways.com/it/guida-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/guia-caminho-de-santiago/"
    },
-   "titulo": "Camino de Santiago: guía completa para organizar tu viaje"
+   "titulo": "Camino de Santiago: guía completa para organizar tu viaje",
+   "publicado": "2026-09-02",
+   "actualizado": "2026-11-26"
   },
   {
    "id": "guia-camino-del-norte",
@@ -461,7 +527,9 @@
     "it": "https://santiagoways.com/it/guida-cammino-del-nord/",
     "pt": "https://santiagoways.com/pt/guia-caminho-do-norte/"
    },
-   "titulo": "Guía del Camino del Norte: etapas, dificultad y consejos"
+   "titulo": "Guía del Camino del Norte: etapas, dificultad y consejos",
+   "publicado": "2026-06-25",
+   "actualizado": "2026-08-24"
   },
   {
    "id": "guia-camino-frances-desde-sarria",
@@ -473,7 +541,9 @@
     "it": "https://santiagoways.com/it/guida-cammino-francese-da-sarria/",
     "pt": "https://santiagoways.com/pt/guia-caminho-frances-sarria/"
    },
-   "titulo": "Guía Completa del Camino Francés desde Sarria"
+   "titulo": "Guía Completa del Camino Francés desde Sarria",
+   "publicado": "2026-05-01",
+   "actualizado": "2026-11-26"
   },
   {
    "id": "guia-camino-portugues-desde-tui",
@@ -485,7 +555,9 @@
     "it": "https://santiagoways.com/it/guida-cammino-portoghese-da-tui/",
     "pt": "https://santiagoways.com/pt/guia-caminho-portugues-tui/"
    },
-   "titulo": "Guía Completa del Camino Portugués desde Tui"
+   "titulo": "Guía Completa del Camino Portugués desde Tui",
+   "publicado": "2026-05-29",
+   "actualizado": "2026-11-26"
   },
   {
    "id": "guia-camino-santiago-desde-baiona",
@@ -497,7 +569,9 @@
     "it": "https://santiagoways.com/it/guida-cammino-di-santiago-baiona/",
     "pt": "https://santiagoways.com/pt/guia-caminho-de-santiago-desde-baiona/"
    },
-   "titulo": "Guía completa del Camino de Santiago desde Baiona"
+   "titulo": "Guía completa del Camino de Santiago desde Baiona",
+   "publicado": "2026-08-05",
+   "actualizado": "2026-11-26"
   },
   {
    "id": "imprescindibles-camino-de-santiago",
@@ -509,7 +583,9 @@
     "it": "https://santiagoways.com/it/essenziali-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/essenciais-caminho-de-santiago/"
    },
-   "titulo": "Imprescindibles para el Camino de Santiago: los básicos que no pueden faltar"
+   "titulo": "Imprescindibles para el Camino de Santiago: los básicos que no pueden faltar",
+   "publicado": "2026-07-31",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "mejor-epoca-camino-frances-desde-sarria",
@@ -521,7 +597,9 @@
     "it": "https://santiagoways.com/it/periodo-migliore-cammino-francese-da-sarria/",
     "pt": "https://santiagoways.com/pt/melhor-epoca-caminho-frances-desde-sarria/"
    },
-   "titulo": "¿Cuál es la mejor época para el Camino Francés desde Sarria?"
+   "titulo": "¿Cuál es la mejor época para el Camino Francés desde Sarria?",
+   "publicado": "2026-06-05",
+   "actualizado": "2026-09-22"
   },
   {
    "id": "opiniones",
@@ -533,7 +611,9 @@
     "it": "https://santiagoways.com/it/recensioni/",
     "pt": "https://santiagoways.com/pt/opinioes/"
    },
-   "titulo": "Opiniones de Santiago Ways: valoraciones reales de nuestros clientes"
+   "titulo": "Opiniones de Santiago Ways: valoraciones reales de nuestros clientes",
+   "publicado": "2026-10-23",
+   "actualizado": "2026-11-24"
   },
   {
    "id": "planificar-camino-de-santiago",
@@ -545,7 +625,9 @@
     "it": "https://santiagoways.com/it/pianificare-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/planear-caminho-de-santiago/"
    },
-   "titulo": "Cómo Planificar tu Camino de Santiago Paso a Paso"
+   "titulo": "Cómo Planificar tu Camino de Santiago Paso a Paso",
+   "publicado": "2026-05-18",
+   "actualizado": "2026-09-22"
   },
   {
    "id": "que-camino-de-santiago-elegir",
@@ -557,7 +639,9 @@
     "it": "https://santiagoways.com/it/quale-percorso-scegliere/",
     "pt": "https://santiagoways.com/pt/qual-o-caminho-a-escolher/"
    },
-   "titulo": "Qué Camino de Santiago elegir en 2026"
+   "titulo": "Qué Camino de Santiago elegir en 2026",
+   "publicado": "2026-04-06",
+   "actualizado": "2026-09-25"
   },
   {
    "id": "que-llevar-camino-de-santiago",
@@ -569,7 +653,9 @@
     "it": "https://santiagoways.com/it/cosa-portare-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/o-que-levar-caminho-de-santiago/"
    },
-   "titulo": "Qué llevar al Camino de Santiago: checklist 2026"
+   "titulo": "Qué llevar al Camino de Santiago: checklist 2026",
+   "publicado": "2026-04-17",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "ropa-camino-santiago",
@@ -581,7 +667,9 @@
     "it": "https://santiagoways.com/it/abbigliamento-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/roupa-caminho-de-santiago/"
    },
-   "titulo": "Ropa para el Camino de Santiago: épocas del año"
+   "titulo": "Ropa para el Camino de Santiago: épocas del año",
+   "publicado": "2026-02-28",
+   "actualizado": "2026-07-30"
   },
   {
    "id": "seguridad-camino-de-santiago",
@@ -593,7 +681,9 @@
     "it": "https://santiagoways.com/it/sicuro-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/seguro-caminho-de-santiago/"
    },
-   "titulo": "¿Es seguro hacer el Camino de Santiago? Seguridad real, riesgos y cómo prevenirlos"
+   "titulo": "¿Es seguro hacer el Camino de Santiago? Seguridad real, riesgos y cómo prevenirlos",
+   "publicado": "2026-06-15",
+   "actualizado": "2026-08-31"
   },
   {
    "id": "seniors-camino-de-santiago",
@@ -605,7 +695,9 @@
     "it": "https://santiagoways.com/it/anziani-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/senior-caminho-de-santiago/"
    },
-   "titulo": "Camino de Santiago para seniors: mejores rutas, consejos y cómo hacerlo con comodidad"
+   "titulo": "Camino de Santiago para seniors: mejores rutas, consejos y cómo hacerlo con comodidad",
+   "publicado": "2026-03-02",
+   "actualizado": "2026-07-29"
   },
   {
    "id": "transporte-de-mochilas-en-el-camino-de-santiago",
@@ -617,7 +709,9 @@
     "it": "https://santiagoways.com/it/trasporto-bagagli-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/transporte-bagagem-caminho-de-santiago/"
    },
-   "titulo": "Transporte de mochilas en el Camino de Santiago: precio, funcionamiento y consejos"
+   "titulo": "Transporte de mochilas en el Camino de Santiago: precio, funcionamiento y consejos",
+   "publicado": "2026-06-15",
+   "actualizado": "2026-08-31"
   },
   {
    "id": "xacobeo",
@@ -629,7 +723,9 @@
     "it": "https://santiagoways.com/it/xacobeo/",
     "pt": "https://santiagoways.com/pt/xacobeo/"
    },
-   "titulo": "Xacobeo 2027: guía completa del Año Santo Compostelano"
+   "titulo": "Xacobeo 2027: guía completa del Año Santo Compostelano",
+   "publicado": "2026-08-06",
+   "actualizado": "2026-11-27"
   },
   {
    "id": "10-razones-para-hacer-el-camino-de-santiago",
@@ -641,7 +737,9 @@
     "it": "https://santiagoways.com/it/10-motivi-per-fare-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/10-razoes-para-fazeres-o-caminho-de-santiago/"
    },
-   "titulo": "10 razones para hacer el Camino de Santiago"
+   "titulo": "10 razones para hacer el Camino de Santiago",
+   "publicado": "2016-05-19",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "5-consejos-para-hacer-el-camino-de-santiago",
@@ -653,7 +751,9 @@
     "it": "https://santiagoways.com/it/5-consigli-per-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/5-dicas-para-o-caminho-de-santiago/"
    },
-   "titulo": "5 consejos para hacer el Camino de Santiago"
+   "titulo": "5 consejos para hacer el Camino de Santiago",
+   "publicado": "2016-10-10",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "5-razones-para-hacer-el-camino-de-santiago",
@@ -665,7 +765,9 @@
     "it": "https://santiagoways.com/it/5-motivi-per-fare-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/5-razoes-para-fazeres-o-caminho-de-santiago/"
    },
-   "titulo": "5 razones para hacer el Camino de Santiago"
+   "titulo": "5 razones para hacer el Camino de Santiago",
+   "publicado": "2016-10-07",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "5-situaciones-que-muestran-que-hiciste-el-camino-de-santiago",
@@ -677,7 +779,9 @@
     "it": "https://santiagoways.com/it/5-situazioni-che-dimostrano-che-avete-fatto-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/5-situacoes-que-demonstram-que-fizeste-o-caminho-de-santiago/"
    },
-   "titulo": "5 situaciones que muestran que hiciste el Camino de Santiago"
+   "titulo": "5 situaciones que muestran que hiciste el Camino de Santiago",
+   "publicado": "2016-06-11",
+   "actualizado": "2026-05-04"
   },
   {
    "id": "7-verdades-sobre-el-camino-de-santiago",
@@ -689,7 +793,9 @@
     "it": "https://santiagoways.com/it/7-verita-sul-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/7-verdades-sobre-o-caminho-de-santiago/"
    },
-   "titulo": "7 verdades sobre el Camino de Santiago"
+   "titulo": "7 verdades sobre el Camino de Santiago",
+   "publicado": "2016-05-30",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "actividades-en-el-camino-de-santiago",
@@ -701,7 +807,9 @@
     "it": "https://santiagoways.com/it/attivita-sul-cammino-di-santiago-non-ci-sono-scuse-per-annoiarsi/",
     "pt": "https://santiagoways.com/pt/actividades-no-caminho-de-santiago-nao-ha-desculpa-para-te-aborreceres/"
    },
-   "titulo": "Actividades en el Camino de Santiago, ¡no hay excusa para aburrirse!"
+   "titulo": "Actividades en el Camino de Santiago, ¡no hay excusa para aburrirse!",
+   "publicado": "2017-10-02",
+   "actualizado": "2026-05-04"
   },
   {
    "id": "agencias-del-camino-de-santiago-cual-es-la-mejor",
@@ -713,7 +821,9 @@
     "it": "https://santiagoways.com/it/agenzie-del-cammino-di-santiago-qual-migliore/",
     "pt": "https://santiagoways.com/pt/agencias-do-caminho-de-santiago-qual-melhor/"
    },
-   "titulo": "Agencias del Camino de Santiago: ¿cuál es la mejor?"
+   "titulo": "Agencias del Camino de Santiago: ¿cuál es la mejor?",
+   "publicado": "2020-02-20",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "aparcar-santiago-compostela-sarria-otros",
@@ -725,7 +835,9 @@
     "it": "https://santiagoways.com/it/dove-parcheggiare-per-il-cammino-di-santiago-santiago-de-compostela-sarria-e-altri-punti-di-partenza-tradizionali/",
     "pt": "https://santiagoways.com/pt/onde-estacionar-para-o-caminho-de-santiago-santiago-de-compostela-sarria-e-outros-pontos-de-partida-tradicionais/"
    },
-   "titulo": "Dónde aparcar para hacer el Camino de Santiago: Santiago de Compostela, Sarria y otros pun"
+   "titulo": "Dónde aparcar para hacer el Camino de Santiago: Santiago de Compostela, Sarria y otros pun",
+   "publicado": "2019-10-15",
+   "actualizado": "2026-09-11"
   },
   {
    "id": "aprende-a-preparar-el-camino-de-santiago",
@@ -737,7 +849,9 @@
     "it": "https://santiagoways.com/it/imparare-a-prepararsi-per-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/aprende-a-preparar-te-para-o-caminho-de-santiago/"
    },
-   "titulo": "Aprende a preparar el Camino de Santiago"
+   "titulo": "Aprende a preparar el Camino de Santiago",
+   "publicado": "2016-06-19",
+   "actualizado": "2026-09-11"
   },
   {
    "id": "arzua-localidad-camino-de-santiago",
@@ -749,7 +863,9 @@
     "it": "https://santiagoways.com/it/arzua-unaffascinante-cittadina-sul-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/arzua-uma-vila-encantadora-no-caminho-de-santiago/"
    },
-   "titulo": "Arzúa: una localidad con encanto en el Camino de Santiago"
+   "titulo": "Arzúa: una localidad con encanto en el Camino de Santiago",
+   "publicado": "2016-12-22",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "botafumeiro-santiago-compostela",
@@ -761,7 +877,9 @@
     "it": "https://santiagoways.com/it/il-botafumeiro-di-santiago-de-compostela/",
     "pt": "https://santiagoways.com/pt/o-botafumeiro-de-santiago-de-compostela/"
    },
-   "titulo": "El Botafumeiro de Santiago de Compostela"
+   "titulo": "El Botafumeiro de Santiago de Compostela",
+   "publicado": "2019-09-04",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "calabaza-del-peregrino-camino-de-santiago",
@@ -773,7 +891,9 @@
     "it": "https://santiagoways.com/it/la-zucca-del-pellegrino-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/a-cabaca-do-peregrino-do-caminho-de-santiago/"
    },
-   "titulo": "La Calabaza del Peregrino del Camino de Santiago"
+   "titulo": "La Calabaza del Peregrino del Camino de Santiago",
+   "publicado": "2019-09-10",
+   "actualizado": "2026-04-09"
   },
   {
    "id": "camino-de-finisterre-ruta-fin-del-mundo",
@@ -785,7 +905,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-finisterre-la-rotta-verso-la-fine-del-mondo/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-finisterra-a-rota-para-o-fim-do-mundo/"
    },
-   "titulo": "El Camino de Finisterre: La ruta hacia el fin del mundo"
+   "titulo": "El Camino de Finisterre: La ruta hacia el fin del mundo",
+   "publicado": "2018-01-09",
+   "actualizado": "2026-09-11"
   },
   {
    "id": "camino-de-invierno-rutas-camino-santiago",
@@ -797,7 +919,9 @@
     "it": "https://santiagoways.com/it/il-fascino-del-cammino-dinverno-uno-degli-itinerari-piu-particolari-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/os-encantos-do-caminho-de-inverno-uma-das-rotas-mais-especiais-do-caminho-de-santiago/"
    },
-   "titulo": "Los encantos del Camino de Invierno: una de las rutas más especiales del Camino de Santiag"
+   "titulo": "Los encantos del Camino de Invierno: una de las rutas más especiales del Camino de Santiag",
+   "publicado": "2018-01-23",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "camino-de-la-costa",
@@ -809,7 +933,9 @@
     "it": "https://santiagoways.com/it/camino-de-la-costa-mare-montagna-e-gastronomia-in-un-ambiente-unico/",
     "pt": "https://santiagoways.com/pt/camino-de-la-costa-mar-montanha-e-gastronomia-num-ambiente-unico/"
    },
-   "titulo": "Camino de la Costa: mar, montaña y gastronomía en un entorno único"
+   "titulo": "Camino de la Costa: mar, montaña y gastronomía en un entorno único",
+   "publicado": "2017-06-18",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "camino-de-santiago-2021-jubileo",
@@ -821,7 +947,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-nel-2021/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-2021/"
    },
-   "titulo": "Camino de Santiago en 2021"
+   "titulo": "Camino de Santiago en 2021",
+   "publicado": "2020-01-22",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "camino-de-santiago-a-caballo",
@@ -833,7 +961,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-a-cavallo-unaltra-via-di-pellegrinaggio/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-a-cavalo-outra-forma-de-peregrinacao/"
    },
-   "titulo": "El Camino de Santiago a caballo: otra forma de peregrinar"
+   "titulo": "El Camino de Santiago a caballo: otra forma de peregrinar",
+   "publicado": "2019-10-07",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "camino-de-santiago-bici-guia-del-bicigrino",
@@ -845,7 +975,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-in-bicicletta-una-guida-per-ciclisti/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-bicicleta-um-guia-para-ciclistas/"
    },
-   "titulo": "Camino de Santiago en bici: guía del bicigrino"
+   "titulo": "Camino de Santiago en bici: guía del bicigrino",
+   "publicado": "2019-08-07",
+   "actualizado": "2026-05-04"
   },
   {
    "id": "camino-de-santiago-con-bebe",
@@ -857,7 +989,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-con-un-bambino/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-com-um-bebe/"
    },
-   "titulo": "El Camino de Santiago con un bebé"
+   "titulo": "El Camino de Santiago con un bebé",
+   "publicado": "2020-01-14",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "camino-de-santiago-con-uno-o-dos-bastones",
@@ -869,7 +1003,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-con-uno-o-due-bastoni-da-trekking/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-com-uma-ou-duas-bengalas/"
    },
-   "titulo": "Camino de Santiago con uno o dos bastones"
+   "titulo": "Camino de Santiago con uno o dos bastones",
+   "publicado": "2020-01-21",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "camino-de-santiago-desde-barcelona",
@@ -881,7 +1017,9 @@
     "it": "https://santiagoways.com/it/il-cammino-catalano-il-cammino-di-santiago-da-barcellona/",
     "pt": "https://santiagoways.com/pt/o-caminho-da-catalunha-o-caminho-de-santiago-desde-barcelona/"
    },
-   "titulo": "Camino Catalán: el Camino de Santiago desde Barcelona"
+   "titulo": "Camino Catalán: el Camino de Santiago desde Barcelona",
+   "publicado": "2019-08-23",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-de-santiago-desde-salamanca",
@@ -893,7 +1031,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-da-salamanca/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-desde-salamanca/"
    },
-   "titulo": "Camino de Santiago desde Salamanca"
+   "titulo": "Camino de Santiago desde Salamanca",
+   "publicado": "2019-08-09",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-de-santiago-desde-sevilla",
@@ -905,7 +1045,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-da-siviglia/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-a-partir-de-sevilha/"
    },
-   "titulo": "Camino de Santiago desde Sevilla"
+   "titulo": "Camino de Santiago desde Sevilla",
+   "publicado": "2019-09-07",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "camino-de-santiago-en-bici-que-llevar",
@@ -917,7 +1059,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-in-bicicletta-cosa-portare/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-de-bicicleta-o-que-deves-levar/"
    },
-   "titulo": "Camino de Santiago en bici, ¿qué llevar?"
+   "titulo": "Camino de Santiago en bici, ¿qué llevar?",
+   "publicado": "2019-10-21",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-de-santiago-en-cinco-dias",
@@ -929,7 +1073,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-in-cinque-giorni/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-cinco-dias/"
    },
-   "titulo": "Hacer el Camino de Santiago en cinco días: ¡sí, es posible!"
+   "titulo": "Hacer el Camino de Santiago en cinco días: ¡sí, es posible!",
+   "publicado": "2017-11-20",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-de-santiago-en-moto",
@@ -941,7 +1087,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-in-moto/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-de-mota/"
    },
-   "titulo": "Camino de Santiago en moto"
+   "titulo": "Camino de Santiago en moto",
+   "publicado": "2020-01-31",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-de-santiago-en-una-semana-7-dias",
@@ -953,7 +1101,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-una-settimana-7-giorni-di-esperienze-intense/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-numa-semana-7-dias-de-experiencias-intensas/"
    },
-   "titulo": "El Camino de Santiago en una semana: 7 días de intensas experiencias"
+   "titulo": "El Camino de Santiago en una semana: 7 días de intensas experiencias",
+   "publicado": "2019-07-29",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-de-santiago-informacion",
@@ -965,7 +1115,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-informazioni/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-informacoes/"
    },
-   "titulo": "Camino de Santiago: información"
+   "titulo": "Camino de Santiago: información",
+   "publicado": "2019-08-01",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-de-santiago-japones",
@@ -977,7 +1129,9 @@
     "it": "https://santiagoways.com/it/cammino-giapponese-di-santiago/",
     "pt": "https://santiagoways.com/pt/caminho-japones-de-santiago/"
    },
-   "titulo": "Camino de Santiago Japonés"
+   "titulo": "Camino de Santiago Japonés",
+   "publicado": "2020-01-21",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "camino-de-santiago-jubilados-mayores",
@@ -989,7 +1143,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-per-pensionati-e-anziani/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-para-reformados-e-idosos/"
    },
-   "titulo": "Camino de Santiago para jubilados y personas mayores"
+   "titulo": "Camino de Santiago para jubilados y personas mayores",
+   "publicado": "2020-01-22",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-de-santiago-para-hombres",
@@ -1001,7 +1157,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-per-uomini/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-para-homens/"
    },
-   "titulo": "Camino de Santiago para hombres"
+   "titulo": "Camino de Santiago para hombres",
+   "publicado": "2020-02-03",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "camino-de-santiago-para-jovenes",
@@ -1013,7 +1171,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-per-i-giovani/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-para-jovens/"
    },
-   "titulo": "Camino de Santiago para jóvenes"
+   "titulo": "Camino de Santiago para jóvenes",
+   "publicado": "2020-02-27",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "camino-de-santiago-patrimonio-humanidad-unesco",
@@ -1025,7 +1185,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-patrimonio-mondiale-dellunesco/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-patrimonio-mundial-da-unesco/"
    },
-   "titulo": "Camino de Santiago: Patrimonio de la Humanidad por la Unesco"
+   "titulo": "Camino de Santiago: Patrimonio de la Humanidad por la Unesco",
+   "publicado": "2019-10-08",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "camino-de-santiago-por-una-buena-causa",
@@ -1037,7 +1199,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-per-una-buona-causa-mille-storie-di-superamento-delle-avversita/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-por-uma-boa-causa-mil-historias-de-superacao/"
    },
-   "titulo": "Camino de Santiago por una buena causa: mil historias de superación"
+   "titulo": "Camino de Santiago por una buena causa: mil historias de superación",
+   "publicado": "2017-09-11",
+   "actualizado": "2026-09-10"
   },
   {
    "id": "camino-de-santiago-presupuesto",
@@ -1049,7 +1213,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-organizzate-il-vostro-budget/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-organiza-o-teu-orcamento/"
    },
-   "titulo": "Hacer el Camino de Santiago ¡Organiza tu presupuesto!"
+   "titulo": "Hacer el Camino de Santiago ¡Organiza tu presupuesto!",
+   "publicado": "2018-01-15",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-de-santiago-reservas",
@@ -1061,7 +1227,9 @@
     "it": "https://santiagoways.com/it/prenotazioni-per-il-cammino-di-santiago-e-necessario-farle/",
     "pt": "https://santiagoways.com/pt/reservas-para-o-caminho-de-santiago-e-necessario-faze-las/"
    },
-   "titulo": "Camino de Santiago reservas: ¿es necesario hacerlas?"
+   "titulo": "Camino de Santiago reservas: ¿es necesario hacerlas?",
+   "publicado": "2020-02-03",
+   "actualizado": "2026-05-20"
   },
   {
    "id": "camino-de-santiago-ultimos-100-km",
@@ -1073,7 +1241,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-ultimi-100-km/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-ultimos-100-km/"
    },
-   "titulo": "Camino de Santiago: últimos 100 km"
+   "titulo": "Camino de Santiago: últimos 100 km",
+   "publicado": "2019-08-12",
+   "actualizado": "2026-09-04"
   },
   {
    "id": "camino-de-santiago-ultimos-200-km",
@@ -1085,7 +1255,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-ultimi-200-km/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-ultimos-200-km/"
    },
-   "titulo": "Camino de Santiago: últimos 200 km"
+   "titulo": "Camino de Santiago: últimos 200 km",
+   "publicado": "2019-08-22",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "camino-de-ucles",
@@ -1097,7 +1269,9 @@
     "it": "https://santiagoways.com/it/camino-de-ucles-recupero-di-un-cammino-dal-cuore-di-madrid/",
     "pt": "https://santiagoways.com/pt/caminho-de-ucles-recuperacao-de-uma-caminhada-a-partir-do-coracao-de-madrid/"
    },
-   "titulo": "Camino de Uclés, recuperación de un paseo desde el corazón de Madrid"
+   "titulo": "Camino de Uclés, recuperación de un paseo desde el corazón de Madrid",
+   "publicado": "2017-07-31",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-del-salvador-leon-oviedo",
@@ -1109,7 +1283,9 @@
     "it": "https://santiagoways.com/it/il-cammino-del-salvatore-da-leon-a-oviedo/",
     "pt": "https://santiagoways.com/pt/o-caminho-do-salvador-de-leon-a-oviedo/"
    },
-   "titulo": "Camino del Salvador: de León a Oviedo"
+   "titulo": "Camino del Salvador: de León a Oviedo",
+   "publicado": "2019-08-08",
+   "actualizado": "2026-09-18"
   },
   {
    "id": "camino-ebro",
@@ -1121,7 +1297,9 @@
     "it": "https://santiagoways.com/it/la-via-dellebro/",
     "pt": "https://santiagoways.com/pt/o-caminho-do-ebro/"
    },
-   "titulo": "Camino del Ebro"
+   "titulo": "Camino del Ebro",
+   "publicado": "2020-04-05",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "camino-lebaniego-en-el-2017-ano-jubilar",
@@ -1133,7 +1311,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-lebaniego-anno-giubilare-2017/",
     "pt": "https://santiagoways.com/pt/o-caminho-lebaniego-ano-jubilar-2017/"
    },
-   "titulo": "Camino Lebaniego, Año Jubilar 2017"
+   "titulo": "Camino Lebaniego, Año Jubilar 2017",
+   "publicado": "2016-12-14",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-levante",
@@ -1145,7 +1325,9 @@
     "it": "https://santiagoways.com/it/camino-de-levante-un-percorso-da-valencia/",
     "pt": "https://santiagoways.com/pt/camino-de-levante-uma-rota-a-partir-de-valencia/"
    },
-   "titulo": "Camino de Levante: una ruta desde Valencia"
+   "titulo": "Camino de Levante: una ruta desde Valencia",
+   "publicado": "2020-04-19",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "camino-sanabres",
@@ -1157,7 +1339,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-sanabres-la-fine-dellitinerario-dargento/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-sanabres-o-fim-da-rota-da-prata/"
    },
-   "titulo": "Camino Sanabrés: el final de la Vía de la Plata"
+   "titulo": "Camino Sanabrés: el final de la Vía de la Plata",
+   "publicado": "2019-08-03",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-10-dias",
@@ -1169,7 +1353,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-10-giorni-piu-di-una-semplice-vacanza/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-10-dias-mais-do-que-umas-ferias/"
    },
-   "titulo": "El Camino de Santiago en 10 días: más que unas vacaciones"
+   "titulo": "El Camino de Santiago en 10 días: más que unas vacaciones",
+   "publicado": "2019-08-01",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-santiago-20-dias",
@@ -1181,7 +1367,9 @@
     "it": "https://santiagoways.com/it/20-giorni-sul-cammino-di-santiago-un-lusso-per-pochi/",
     "pt": "https://santiagoways.com/pt/20-dias-no-caminho-de-santiago-um-luxo-para-poucos/"
    },
-   "titulo": "20 días en el Camino de Santiago: un lujo para pocos"
+   "titulo": "20 días en el Camino de Santiago: un lujo para pocos",
+   "publicado": "2019-08-02",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-2020",
@@ -1193,7 +1381,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-nel-2020/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-2020/"
    },
-   "titulo": "Camino de Santiago en 2020"
+   "titulo": "Camino de Santiago en 2020",
+   "publicado": "2020-01-20",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "camino-santiago-3-dias",
@@ -1205,7 +1395,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-3-giorni-sfruttare-al-meglio-qualsiasi-weekend-lungo/",
     "pt": "https://santiagoways.com/pt/faz-o-caminho-de-santiago-em-3-dias-aproveita-ao-maximo-qualquer-fim-de-semana-prolongado/"
    },
-   "titulo": "Hacer el Camino de Santiago en 3 días: aprovecha cualquier puente"
+   "titulo": "Hacer el Camino de Santiago en 3 días: aprovecha cualquier puente",
+   "publicado": "2019-07-24",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "camino-santiago-4-dias",
@@ -1217,7 +1409,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-4-giorni-organizzare-una-fuga/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-4-dias-organiza-uma-escapadela/"
    },
-   "titulo": "El Camino de Santiago en 4 días: organiza una escapada"
+   "titulo": "El Camino de Santiago en 4 días: organiza una escapada",
+   "publicado": "2019-07-27",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-6-dias",
@@ -1229,7 +1423,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-6-giorni-staccare-la-spina/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-6-dias-desliga-te-de-tudo/"
    },
-   "titulo": "El Camino de Santiago en 6 días: desconecta de todo"
+   "titulo": "El Camino de Santiago en 6 días: desconecta de todo",
+   "publicado": "2019-07-29",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-santiago-8-dias",
@@ -1241,7 +1437,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-8-giorni-il-viaggio-perfetto/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-8-dias-a-viagem-perfeita/"
    },
-   "titulo": "Hacer el Camino de Santiago en 8 días: el viaje perfecto"
+   "titulo": "Hacer el Camino de Santiago en 8 días: el viaje perfecto",
+   "publicado": "2019-07-30",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-9-dias",
@@ -1253,7 +1451,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-9-giorni-un-buon-piano/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-9-dias-um-bom-plano/"
    },
-   "titulo": "El Camino de Santiago en 9 días: ¡un buen plan!"
+   "titulo": "El Camino de Santiago en 9 días: ¡un buen plan!",
+   "publicado": "2019-07-30",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-abril",
@@ -1265,7 +1465,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-in-aprile-inizio-dellalta-stagione/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-abril-inicio-da-epoca-alta/"
    },
-   "titulo": "Hacer el Camino de Santiago en abril: comienzo de la temporada alta"
+   "titulo": "Hacer el Camino de Santiago en abril: comienzo de la temporada alta",
+   "publicado": "2019-07-15",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-agosto",
@@ -1277,7 +1479,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-agosto-il-mese-con-il-maggior-afflusso-di-pellegrini/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-agosto-o-mes-com-maior-afluencia-de-peregrinos/"
    },
-   "titulo": "Hacer el Camino de Santiago en agosto: el mes de mayor afluencia de peregrinos"
+   "titulo": "Hacer el Camino de Santiago en agosto: el mes de mayor afluencia de peregrinos",
+   "publicado": "2019-07-17",
+   "actualizado": "2026-05-13"
   },
   {
    "id": "camino-santiago-aragones",
@@ -1289,7 +1493,9 @@
     "it": "https://santiagoways.com/it/il-cammino-aragonese-di-santiago-tappe/",
     "pt": "https://santiagoways.com/pt/o-caminho-aragones-de-santiago-etapas/"
    },
-   "titulo": "Camino de Santiago Aragonés: etapas"
+   "titulo": "Camino de Santiago Aragonés: etapas",
+   "publicado": "2020-04-26",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "camino-santiago-bici-una-aventura-ruedas",
@@ -1301,7 +1507,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-bicicletta-unavventura-su-ruote/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-bicicleta-uma-aventura-sobre-rodas/"
    },
-   "titulo": "El Camino de Santiago en bici ¡Una aventura sobre ruedas!"
+   "titulo": "El Camino de Santiago en bici ¡Una aventura sobre ruedas!",
+   "publicado": "2017-12-18",
+   "actualizado": "2026-09-16"
   },
   {
    "id": "camino-santiago-enero",
@@ -1313,7 +1521,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-gennaio-un-buon-modo-per-iniziare-il-nuovo-anno/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-janeiro-uma-boa-maneira-de-comecar-o-novo-ano/"
    },
-   "titulo": "Hacer el Camino de Santiago en enero: una buena forma de empezar el año"
+   "titulo": "Hacer el Camino de Santiago en enero: una buena forma de empezar el año",
+   "publicado": "2019-07-09",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-febrero",
@@ -1325,7 +1535,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-febbraio-carnevali-e-altro-ancora/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-fevereiro-carnavais-e-muito-mais/"
    },
-   "titulo": "Hacer el Camino de Santiago en febrero: carnavales y más"
+   "titulo": "Hacer el Camino de Santiago en febrero: carnavales y más",
+   "publicado": "2019-07-10",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "camino-santiago-gato",
@@ -1337,7 +1549,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-con-un-gatto/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-com-um-gato/"
    },
-   "titulo": "Camino de Santiago con gato"
+   "titulo": "Camino de Santiago con gato",
+   "publicado": "2019-10-10",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-santiago-invierno-ruta-tranquilidad",
@@ -1349,7 +1563,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-inverno-litinerario-della-tranquillita/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-no-inverno-a-rota-da-tranquilidade/"
    },
-   "titulo": "El Camino de Santiago en invierno: la ruta de la tranquilidad"
+   "titulo": "El Camino de Santiago en invierno: la ruta de la tranquilidad",
+   "publicado": "2017-12-12",
+   "actualizado": "2026-09-04"
   },
   {
    "id": "camino-santiago-julio",
@@ -1361,7 +1577,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-a-luglio-caldo-e-festeggiamenti/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-julho-calor-e-festa/"
    },
-   "titulo": "Hacer el Camino de Santiago en julio: calor y fiestas"
+   "titulo": "Hacer el Camino de Santiago en julio: calor y fiestas",
+   "publicado": "2019-07-16",
+   "actualizado": "2026-09-16"
   },
   {
    "id": "camino-santiago-junio",
@@ -1373,7 +1591,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-giugno-uno-dei-mesi-migliori-per-un-pellegrinaggio/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-junho-um-dos-melhores-meses-para-uma-peregrinacao/"
    },
-   "titulo": "Hacer el Camino de Santiago en junio: uno de los mejores meses para peregrinar"
+   "titulo": "Hacer el Camino de Santiago en junio: uno de los mejores meses para peregrinar",
+   "publicado": "2019-07-16",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-kayak",
@@ -1385,7 +1605,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-in-kayak/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-caiaque/"
    },
-   "titulo": "Camino de Santiago en kayak"
+   "titulo": "Camino de Santiago en kayak",
+   "publicado": "2019-12-18",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "camino-santiago-marzo",
@@ -1397,7 +1619,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-marzo-lultimo-mese-di-calma/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-marco-o-ultimo-mes-de-calma/"
    },
-   "titulo": "Hacer el Camino de Santiago en marzo: el último mes de calma"
+   "titulo": "Hacer el Camino de Santiago en marzo: el último mes de calma",
+   "publicado": "2019-07-15",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "camino-santiago-mayo",
@@ -1409,7 +1633,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-maggio-uno-dei-momenti-piu-belli-dellanno/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-maio-uma-das-epocas-mais-bonitas-do-ano/"
    },
-   "titulo": "Hacer el Camino de Santiago en mayo: una de las épocas más bonitas"
+   "titulo": "Hacer el Camino de Santiago en mayo: una de las épocas más bonitas",
+   "publicado": "2019-07-15",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-octubre",
@@ -1421,7 +1647,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-ottobre-godersi-il-colore-ocra-dei-suoi-paesaggi/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-outubro-aprecia-a-cor-ocre-das-suas-paisagens/"
    },
-   "titulo": "Hacer el Camino de Santiago en octubre: disfrutar del color ocre de sus paisajes"
+   "titulo": "Hacer el Camino de Santiago en octubre: disfrutar del color ocre de sus paisajes",
+   "publicado": "2019-07-17",
+   "actualizado": "2026-05-13"
   },
   {
    "id": "camino-santiago-otono",
@@ -1433,7 +1661,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-autunno-consigli-e-itinerari/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-no-outono-dicas-e-percursos/"
    },
-   "titulo": "Hacer el Camino de Santiago en otoño: consejos y rutas"
+   "titulo": "Hacer el Camino de Santiago en otoño: consejos y rutas",
+   "publicado": "2019-07-23",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "camino-santiago-primavera",
@@ -1445,7 +1675,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-primavera-uno-dei-momenti-piu-belli-dellanno/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-na-primavera-uma-das-epocas-mais-bonitas-do-ano/"
    },
-   "titulo": "Hacer el Camino de Santiago en primavera: una de las épocas más bonitas"
+   "titulo": "Hacer el Camino de Santiago en primavera: una de las épocas más bonitas",
+   "publicado": "2019-07-23",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-santiago-rutas",
@@ -1457,7 +1689,9 @@
     "it": "https://santiagoways.com/it/tutti-gli-itinerari-del-cammino-di-santiago-percorsi-di-pellegrinaggio/",
     "pt": "https://santiagoways.com/pt/todos-os-itinerarios-do-caminho-de-santiago-rotas-de-peregrinacao/"
    },
-   "titulo": "Todos los itinerarios del Camino de Santiago: rutas de peregrinación"
+   "titulo": "Todos los itinerarios del Camino de Santiago: rutas de peregrinación",
+   "publicado": "2018-01-02",
+   "actualizado": "2026-09-07"
   },
   {
    "id": "camino-santiago-septiembre",
@@ -1469,7 +1703,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-settembre-lultimo-mese-di-alta-stagione/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-setembro-o-ultimo-mes-da-epoca-alta/"
    },
-   "titulo": "Hacer el Camino de Santiago en septiembre: el último mes de temporada alta"
+   "titulo": "Hacer el Camino de Santiago en septiembre: el último mes de temporada alta",
+   "publicado": "2019-07-17",
+   "actualizado": "2026-05-13"
   },
   {
    "id": "camino-santiago-singles",
@@ -1481,7 +1717,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-per-single/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-para-solteiros/"
    },
-   "titulo": "Camino de Santiago para singles"
+   "titulo": "Camino de Santiago para singles",
+   "publicado": "2019-10-28",
+   "actualizado": "2026-05-04"
   },
   {
    "id": "camino-santiago-valladolid",
@@ -1493,7 +1731,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-da-valladolid-scegli-il-tuo-percorso/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-desde-valladolid-escolhe-a-tua-rota/"
    },
-   "titulo": "Camino de Santiago desde Valladolid: elige tu ruta"
+   "titulo": "Camino de Santiago desde Valladolid: elige tu ruta",
+   "publicado": "2020-03-27",
+   "actualizado": "2026-09-10"
   },
   {
    "id": "camino-santiago-vip-lujo-hoteles",
@@ -1505,7 +1745,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-vip-pellegrinaggio-di-lusso-dormendo-in-hotel/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-vip-peregrinacao-de-luxo-dormindo-em-hoteis/"
    },
-   "titulo": "Camino de Santiago VIP: peregrinar de lujo durmiendo en hoteles"
+   "titulo": "Camino de Santiago VIP: peregrinar de lujo durmiendo en hoteles",
+   "publicado": "2019-10-30",
+   "actualizado": "2026-05-20"
   },
   {
    "id": "camino-sureste",
@@ -1517,7 +1759,9 @@
     "it": "https://santiagoways.com/it/cammino-del-sureste-un-itinerario-da-alicante/",
     "pt": "https://santiagoways.com/pt/camino-del-sureste-uma-rota-a-partir-de-alicante/"
    },
-   "titulo": "Camino del Sureste: una ruta desde Alicante"
+   "titulo": "Camino del Sureste: una ruta desde Alicante",
+   "publicado": "2020-03-22",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "codice-calixtino",
@@ -1529,7 +1773,9 @@
     "it": "https://santiagoways.com/it/codex-calixtinus-il-libro-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/codex-calixtinus-o-livro-do-caminho-de-santiago/"
    },
-   "titulo": "Códice Calixtino: el libro del Camino de Santiago"
+   "titulo": "Códice Calixtino: el libro del Camino de Santiago",
+   "publicado": "2019-08-08",
+   "actualizado": "2026-04-08"
   },
   {
    "id": "comer-en-el-camino-de-santiago-consejos-basicos",
@@ -1541,7 +1787,9 @@
     "it": "https://santiagoways.com/it/mangiare-sul-cammino-di-santiago-consigli-di-base/",
     "pt": "https://santiagoways.com/pt/comer-no-caminho-de-santiago-conselhos-basicos/"
    },
-   "titulo": "Comer en el Camino de Santiago: consejos básicos"
+   "titulo": "Comer en el Camino de Santiago: consejos básicos",
+   "publicado": "2016-10-07",
+   "actualizado": "2026-09-22"
   },
   {
    "id": "como-llegar-roncesvalles-desde-pamplona-donde-dormir",
@@ -1553,7 +1801,9 @@
     "it": "https://santiagoways.com/it/andare-a-roncesvalles-come-arrivare-da-pamplona-e-dove-dormire/",
     "pt": "https://santiagoways.com/pt/ir-a-roncesvalles-como-chegar-a-partir-de-pamplona-e-onde-dormir/"
    },
-   "titulo": "Ir a Roncesvalles: cómo llegar desde Pamplona y dónde dormir"
+   "titulo": "Ir a Roncesvalles: cómo llegar desde Pamplona y dónde dormir",
+   "publicado": "2019-10-31",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "companeros-para-hacer-el-camino-de-santiago",
@@ -1565,7 +1815,9 @@
     "it": "https://santiagoways.com/it/persone-che-vogliono-fare-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/pessoas-para-fazer-o-caminho-de-santiago/"
    },
-   "titulo": "Gente para hacer el Camino de Santiago"
+   "titulo": "Gente para hacer el Camino de Santiago",
+   "publicado": "2019-12-19",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "concha-vieira-camino-santiago",
@@ -1577,7 +1829,9 @@
     "it": "https://santiagoways.com/it/la-conchiglia-del-cammino-di-santiago-simbolo-del-pellegrinaggio/",
     "pt": "https://santiagoways.com/pt/a-vieira-do-caminho-de-santiago-o-simbolo-da-peregrinacao/"
    },
-   "titulo": "La concha de Vieira del Camino de Santiago: el símbolo del peregrino"
+   "titulo": "La concha de Vieira del Camino de Santiago: el símbolo del peregrino",
+   "publicado": "2019-08-28",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "consejos-clave-para-hacer-el-camino-de-santiago",
@@ -1589,7 +1843,9 @@
     "it": "https://santiagoways.com/it/consigli-fondamentali-per-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/dicas-importantes-para-o-caminho-de-santiago/"
    },
-   "titulo": "Consejos clave para hacer el Camino de Santiago"
+   "titulo": "Consejos clave para hacer el Camino de Santiago",
+   "publicado": "2016-05-16",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "costumbres-y-tradiciones-del-camino-de-santiago-eres-un-fenix",
@@ -1601,7 +1857,9 @@
     "it": "https://santiagoways.com/it/usanze-e-tradizioni-del-cammino-di-santiago-sei-una-fenice/",
     "pt": "https://santiagoways.com/pt/costumes-e-tradicoes-do-caminho-de-santiago-es-uma-fenix/"
    },
-   "titulo": "Costumbres y tradiciones del Camino de Santiago, ¿eres un fénix?"
+   "titulo": "Costumbres y tradiciones del Camino de Santiago, ¿eres un fénix?",
+   "publicado": "2017-10-16",
+   "actualizado": "2026-05-13"
   },
   {
    "id": "cuanto-cuesta-hacer-el-camino-de-santiago",
@@ -1613,7 +1871,9 @@
     "it": "https://santiagoways.com/it/quanto-costa-percorrere-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/quanto-custa-percorrer-o-caminho-de-santiago/"
    },
-   "titulo": "Cuánto cuesta hacer el Camino de Santiago"
+   "titulo": "Cuánto cuesta hacer el Camino de Santiago",
+   "publicado": "2016-10-07",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "cuanto-tiempo-se-tarda-en-hacer-el-camino-de-santiago",
@@ -1625,7 +1885,9 @@
     "it": "https://santiagoways.com/it/quanto-tempo-ci-vuole-per-percorrere-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/quanto-tempo-demora-a-fazer-o-caminho-de-santiago/"
    },
-   "titulo": "¿Cuánto tiempo se tarda en hacer el Camino de Santiago?"
+   "titulo": "¿Cuánto tiempo se tarda en hacer el Camino de Santiago?",
+   "publicado": "2018-03-27",
+   "actualizado": "2026-09-22"
   },
   {
    "id": "curiosidades-del-camino-de-santiago",
@@ -1637,7 +1899,9 @@
     "it": "https://santiagoways.com/it/curiosita-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/curiosidades-do-caminho-de-santiago/"
    },
-   "titulo": "Curiosidades del Camino de Santiago"
+   "titulo": "Curiosidades del Camino de Santiago",
+   "publicado": "2019-08-10",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "desconecta-de-la-tecnologia-con-el-camino-de-santiago",
@@ -1649,7 +1913,9 @@
     "it": "https://santiagoways.com/it/staccare-la-spina-dalla-tecnologia-con-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/desliga-te-da-tecnologia-com-o-caminho-de-santiago/"
    },
-   "titulo": "Desconecta de la tecnología con el Camino de Santiago"
+   "titulo": "Desconecta de la tecnología con el Camino de Santiago",
+   "publicado": "2016-05-25",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "donde-comer-santiago-compostela",
@@ -1661,7 +1927,9 @@
     "it": "https://santiagoways.com/it/dove-mangiare-a-santiago-de-compostela-in-modo-economico-e-sano/",
     "pt": "https://santiagoways.com/pt/onde-comer-em-santiago-de-compostela-barato-e-bem/"
    },
-   "titulo": "Dónde comer en Santiago de Compostela barato y bien"
+   "titulo": "Dónde comer en Santiago de Compostela barato y bien",
+   "publicado": "2020-05-19",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "donde-empieza-camino-santiago",
@@ -1673,7 +1941,9 @@
     "it": "https://santiagoways.com/it/dove-inizia-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/onde-comeca-o-caminho-de-santiago/"
    },
-   "titulo": "Dónde comienza el Camino de Santiago"
+   "titulo": "Dónde comienza el Camino de Santiago",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-22"
   },
   {
    "id": "el-autentico-camino-de-santiago",
@@ -1685,7 +1955,9 @@
     "it": "https://santiagoways.com/it/il-vero-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/o-verdadeiro-caminho-de-santiago/"
    },
-   "titulo": "El auténtico Camino de Santiago"
+   "titulo": "El auténtico Camino de Santiago",
+   "publicado": "2016-11-17",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "el-camino-de-santiago-al-reves",
@@ -1697,7 +1969,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-senso-inverso-da-faro-a-faro/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-sentido-inverso-de-farol-em-farol/"
    },
-   "titulo": "El Camino de Santiago al revés, de faro en faro"
+   "titulo": "El Camino de Santiago al revés, de faro en faro",
+   "publicado": "2017-10-09",
+   "actualizado": "2026-09-24"
   },
   {
    "id": "el-camino-de-santiago-con-ninos",
@@ -1709,7 +1983,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-con-i-bambini-unavventura-in-famiglia/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-com-criancas-uma-aventura-em-familia/"
    },
-   "titulo": "El Camino de Santiago con niños, ¡aventura en familia!"
+   "titulo": "El Camino de Santiago con niños, ¡aventura en familia!",
+   "publicado": "2016-10-07",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "el-camino-de-santiago-en-solitario",
@@ -1721,7 +1997,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-da-solo/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-sozinho/"
    },
-   "titulo": "El Camino de Santiago solo"
+   "titulo": "El Camino de Santiago solo",
+   "publicado": "2016-10-10",
+   "actualizado": "2026-04-08"
   },
   {
    "id": "el-camino-de-santiago-para-vagos",
@@ -1733,7 +2011,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-per-i-pigri/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-para-os-preguicosos/"
    },
-   "titulo": "El Camino de Santiago para vagos"
+   "titulo": "El Camino de Santiago para vagos",
+   "publicado": "2016-06-19",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "el-camino-de-santiago-sin-mochila",
@@ -1745,7 +2025,9 @@
     "it": "https://santiagoways.com/it/percorrere-il-cammino-di-santiago-senza-zaino-e-unopzione/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-sem-mochila-e-uma-opcao/"
    },
-   "titulo": "Hacer el Camino de Santiago sin mochila es una opción"
+   "titulo": "Hacer el Camino de Santiago sin mochila es una opción",
+   "publicado": "2016-10-07",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "el-mar-en-el-camino-del-norte",
@@ -1757,7 +2039,9 @@
     "it": "https://santiagoways.com/it/il-mare-sul-cammino-del-nord-da-gijon-a-ribadeo/",
     "pt": "https://santiagoways.com/pt/o-mar-no-caminho-do-norte-de-gijon-a-ribadeo/"
    },
-   "titulo": "El mar en el Camino del Norte ¡De Gijón a Ribadeo!"
+   "titulo": "El mar en el Camino del Norte ¡De Gijón a Ribadeo!",
+   "publicado": "2017-08-20",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "ensenanzas-del-camino-santiago",
@@ -1769,7 +2053,9 @@
     "it": "https://santiagoways.com/it/lezioni-dal-cammino-di-santiago-una-vita-per-camminare/",
     "pt": "https://santiagoways.com/pt/licoes-do-caminho-de-santiago-uma-vida-para-caminhar/"
    },
-   "titulo": "Enseñanzas del Camino de Santiago: una vida para caminar"
+   "titulo": "Enseñanzas del Camino de Santiago: una vida para caminar",
+   "publicado": "2017-07-10",
+   "actualizado": "2026-05-04"
   },
   {
    "id": "entrenamiento-fisico-y-mental-para-hacer-el-camino-de-santiago",
@@ -1781,7 +2067,9 @@
     "it": "https://santiagoways.com/it/come-allenarsi-per-il-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/como-treinar-para-o-caminho-de-santiago/"
    },
-   "titulo": "Cómo entrenar para el Camino de Santiago"
+   "titulo": "Cómo entrenar para el Camino de Santiago",
+   "publicado": "2018-04-30",
+   "actualizado": "2026-05-04"
   },
   {
    "id": "epilogo-del-camino-de-santiago",
@@ -1793,7 +2081,9 @@
     "it": "https://santiagoways.com/it/epilogo-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/epilogo-do-caminho-de-santiago/"
    },
-   "titulo": "Epílogo del Camino de Santiago"
+   "titulo": "Epílogo del Camino de Santiago",
+   "publicado": "2019-09-05",
+   "actualizado": "2026-09-22"
   },
   {
    "id": "etapas-kilometros-diarios-camino-santiago",
@@ -1805,7 +2095,9 @@
     "it": "https://santiagoways.com/it/tappe-e-chilometri-giornalieri-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/etapas-e-quilometros-diarios-do-caminho-de-santiago/"
    },
-   "titulo": "Etapas y kilómetros diarios del Camino de Santiago"
+   "titulo": "Etapas y kilómetros diarios del Camino de Santiago",
+   "publicado": "2019-09-05",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "fechas-interesantes-para-llegar-a-santiago",
@@ -1817,7 +2109,9 @@
     "it": "https://santiagoways.com/it/date-interessanti-per-arrivare-a-santiago-la-festa-e-in-corso/",
     "pt": "https://santiagoways.com/pt/datas-interessantes-para-chegar-a-santiago-a-festa-esta-a-comecar/"
    },
-   "titulo": "Fechas interesantes para llegar a Santiago, ¡la fiesta está servida!"
+   "titulo": "Fechas interesantes para llegar a Santiago, ¡la fiesta está servida!",
+   "publicado": "2017-12-16",
+   "actualizado": "2026-09-16"
   },
   {
    "id": "foros-del-camino-de-santiago",
@@ -1829,7 +2123,9 @@
     "it": "https://santiagoways.com/it/forum-sul-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/foruns-do-caminho-de-santiago/"
    },
-   "titulo": "Foros del Camino de Santiago"
+   "titulo": "Foros del Camino de Santiago",
+   "publicado": "2019-10-30",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "fotos-camino-de-santiago",
@@ -1841,7 +2137,9 @@
     "it": "https://santiagoways.com/it/15-foto-che-mostrano-la-magia-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/15-fotos-que-mostram-a-magia-do-caminho-de-santiago/"
    },
-   "titulo": "15 fotos que muestran la magia del Camino de Santiago"
+   "titulo": "15 fotos que muestran la magia del Camino de Santiago",
+   "publicado": "2016-05-15",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "gracias-por-un-2019-lleno-de-ilusion",
@@ -1853,7 +2151,9 @@
     "it": "https://santiagoways.com/it/grazie-per-un-2019-entusiasmante/",
     "pt": "https://santiagoways.com/pt/obrigado-por-um-2019-emocionante/"
    },
-   "titulo": "¡Gracias por un 2019 lleno de ilusión!"
+   "titulo": "¡Gracias por un 2019 lleno de ilusión!",
+   "publicado": "2019-12-10",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "guia-camino-lebaniego",
@@ -1865,7 +2165,9 @@
     "it": "https://santiagoways.com/it/guida-al-cammino-lebaniego/",
     "pt": "https://santiagoways.com/pt/guia-do-caminho-lebaniego/"
    },
-   "titulo": "Guía del Camino Lebaniego"
+   "titulo": "Guía del Camino Lebaniego",
+   "publicado": "2019-08-28",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "guia-del-camino-primitivo",
@@ -1877,7 +2179,9 @@
     "it": "https://santiagoways.com/it/guida-alla-via-primitiva/",
     "pt": "https://santiagoways.com/pt/guia-para-o-caminho-primitivo/"
    },
-   "titulo": "Guía del Camino Primitivo"
+   "titulo": "Guía del Camino Primitivo",
+   "publicado": "2019-09-27",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "hacer-camino-santiago-adolescentes",
@@ -1889,7 +2193,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-con-gli-adolescenti/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-com-adolescentes/"
    },
-   "titulo": "Hacer el Camino de Santiago con adolescentes"
+   "titulo": "Hacer el Camino de Santiago con adolescentes",
+   "publicado": "2019-10-10",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "hacer-camino-santiago-grupo-organizado",
@@ -1901,7 +2207,9 @@
     "it": "https://santiagoways.com/it/gruppi-per-il-cammino-di-santiago-unisciti-e-divertiti/",
     "pt": "https://santiagoways.com/pt/grupos-para-fazer-o-caminho-de-santiago-participa-e-desfruta/"
    },
-   "titulo": "Grupos para hacer el Camino de Santiago ¡Únete y disfruta!"
+   "titulo": "Grupos para hacer el Camino de Santiago ¡Únete y disfruta!",
+   "publicado": "2017-12-27",
+   "actualizado": "2026-07-16"
   },
   {
    "id": "hacer-el-camino-de-santiago-a-pie",
@@ -1913,7 +2221,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-piedi-i-consigli-dellaefi/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-a-pe-recomendacoes-da-aefi/"
    },
-   "titulo": "Hacer el Camino de Santiago a pie: recomendaciones de la AEFI"
+   "titulo": "Hacer el Camino de Santiago a pie: recomendaciones de la AEFI",
+   "publicado": "2016-10-07",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "hacer-el-camino-de-santiago-adelgaza",
@@ -1925,7 +2235,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-fa-dimagrire/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-emagrece-te/"
    },
-   "titulo": "Hacer el Camino de Santiago adelgaza"
+   "titulo": "Hacer el Camino de Santiago adelgaza",
+   "publicado": "2020-01-31",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "hacer-el-camino-de-santiago-con-perro",
@@ -1937,7 +2249,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-con-un-cane/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-com-um-cao/"
    },
-   "titulo": "Hacer el Camino de Santiago con perro: guía completa (rutas, alojamientos y consejos)"
+   "titulo": "Hacer el Camino de Santiago con perro: guía completa (rutas, alojamientos y consejos)",
+   "publicado": "2018-01-29",
+   "actualizado": "2026-08-27"
   },
   {
    "id": "hacer-el-camino-de-santiago-con-una-agencia",
@@ -1949,7 +2263,9 @@
     "it": "https://santiagoways.com/it/cosa-significa-fare-il-cammino-di-santiago-con-unagenzia/",
     "pt": "https://santiagoways.com/pt/o-que-significa-fazer-o-caminho-de-santiago-com-uma-agencia/"
    },
-   "titulo": "Hacer el Camino de Santiago con una agencia, ¿qué implica?"
+   "titulo": "Hacer el Camino de Santiago con una agencia, ¿qué implica?",
+   "publicado": "2016-11-28",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "hacer-el-camino-de-santiago-desde-madrid",
@@ -1961,7 +2277,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-da-madrid/",
     "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-desde-madrid/"
    },
-   "titulo": "El Camino de Santiago desde Madrid"
+   "titulo": "El Camino de Santiago desde Madrid",
+   "publicado": "2019-08-21",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "hacer-el-camino-de-santiago-embarazada",
@@ -1973,7 +2291,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-gravidanza/",
     "pt": "https://santiagoways.com/pt/fazendo-o-caminho-de-santiago-gravida/"
    },
-   "titulo": "Hacer el Camino de Santiago embarazada"
+   "titulo": "Hacer el Camino de Santiago embarazada",
+   "publicado": "2020-01-30",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "hacer-el-camino-de-santiago-en-bici",
@@ -1985,7 +2305,9 @@
     "it": "https://santiagoways.com/it/consigli-per-percorrere-il-camino-de-santiago-in-bicicletta/",
     "pt": "https://santiagoways.com/pt/conselhos-para-fazer-o-caminho-de-santiago-de-bicicleta/"
    },
-   "titulo": "Consejos para hacer el Camino de santiago en Bici"
+   "titulo": "Consejos para hacer el Camino de santiago en Bici",
+   "publicado": "2016-10-14",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "hacer-el-camino-de-santiago-en-invierno",
@@ -1997,7 +2319,9 @@
     "it": "https://santiagoways.com/it/perche-non-fare-il-cammino-di-santiago-in-inverno/",
     "pt": "https://santiagoways.com/pt/porque-nao-fazes-o-caminho-de-santiago-no-inverno/"
    },
-   "titulo": "Hacer el Camino de Santiago en invierno ¿por qué no?"
+   "titulo": "Hacer el Camino de Santiago en invierno ¿por qué no?",
+   "publicado": "2016-11-10",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "hacer-el-camino-de-santiago-en-semana-santa",
@@ -2009,7 +2333,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-pasqua/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-na-pascoa/"
    },
-   "titulo": "Hacer el Camino de Santiago en Semana Santa"
+   "titulo": "Hacer el Camino de Santiago en Semana Santa",
+   "publicado": "2018-02-19",
+   "actualizado": "2026-09-24"
   },
   {
    "id": "hacer-el-camino-de-santiago-en-verano",
@@ -2021,7 +2347,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-in-estate/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-no-verao/"
    },
-   "titulo": "Hacer el Camino de Santiago en verano"
+   "titulo": "Hacer el Camino de Santiago en verano",
+   "publicado": "2017-04-08",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "hacer-el-camino-de-santiago-por-tramos",
@@ -2033,7 +2361,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago-a-tappe-la-magia-e-nel-cammino/",
     "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-trocos-a-magia-esta-no-caminho/"
    },
-   "titulo": "Hacer el Camino de Santiago por tramos: la magia está en el Camino"
+   "titulo": "Hacer el Camino de Santiago por tramos: la magia está en el Camino",
+   "publicado": "2020-02-14",
+   "actualizado": "2026-05-20"
   },
   {
    "id": "hacer-el-camino-primitivo-en-bicicleta-informate",
@@ -2045,7 +2375,9 @@
     "it": "https://santiagoways.com/it/fare-il-cammino-primitivo-di-santiago-in-bicicletta/",
     "pt": "https://santiagoways.com/pt/faz-o-caminho-de-santiago-primitivo-de-bicicleta/"
    },
-   "titulo": "Hacer el Camino de Santiago primitivo en bicicleta"
+   "titulo": "Hacer el Camino de Santiago primitivo en bicicleta",
+   "publicado": "2016-10-14",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "hacer-la-via-de-la-plata-en-verano",
@@ -2057,7 +2389,9 @@
     "it": "https://santiagoways.com/it/percorrere-litinerario-dargento-in-estate-raccomandazioni-per-i-pellegrini-estivi/",
     "pt": "https://santiagoways.com/pt/fazer-a-rota-de-prata-no-verao-recomendacoes-para-os-peregrinos-de-verao/"
    },
-   "titulo": "Hacer la Vía de la Plata en verano: recomendaciones para el peregrino veraniego"
+   "titulo": "Hacer la Vía de la Plata en verano: recomendaciones para el peregrino veraniego",
+   "publicado": "2017-07-16",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "historia-catedral-santiago-compostela",
@@ -2069,7 +2403,9 @@
     "it": "https://santiagoways.com/it/storia-della-cattedrale-di-santiago-de-compostela/",
     "pt": "https://santiagoways.com/pt/historia-da-catedral-de-santiago-de-compostela/"
    },
-   "titulo": "Historia de la Catedral de Santiago de Compostela"
+   "titulo": "Historia de la Catedral de Santiago de Compostela",
+   "publicado": "2019-09-05",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "historia-del-camino-de-finisterre",
@@ -2081,7 +2417,9 @@
     "it": "https://santiagoways.com/it/storia-del-camino-de-finisterre-la-magica-via-per-la-fine-del-mondo/",
     "pt": "https://santiagoways.com/pt/historia-do-caminho-de-finisterra-a-rota-magica-para-o-fim-do-mundo/"
    },
-   "titulo": "Historia del Camino de Finisterre, ruta mágica hacia el fin del mundo"
+   "titulo": "Historia del Camino de Finisterre, ruta mágica hacia el fin del mundo",
+   "publicado": "2017-07-03",
+   "actualizado": "2026-04-08"
   },
   {
    "id": "historia-del-camino-de-santiago",
@@ -2093,7 +2431,9 @@
     "it": "https://santiagoways.com/it/storia-del-cammino-di-santiago-un-antico-percorso/",
     "pt": "https://santiagoways.com/pt/historia-do-caminho-de-santiago-uma-rota-antiga/"
    },
-   "titulo": "Historia del Camino de Santiago: una ruta milenaria"
+   "titulo": "Historia del Camino de Santiago: una ruta milenaria",
+   "publicado": "2019-08-27",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "historias-del-camino-de-santiago",
@@ -2105,7 +2445,9 @@
     "it": "https://santiagoways.com/it/storie-dal-cammino-di-santiago-la-fontana-e-lombra/",
     "pt": "https://santiagoways.com/pt/historias-do-caminho-de-santiago-a-fonte-e-a-sombra/"
    },
-   "titulo": "Historias del Camino de Santiago: la fuente y la sombra"
+   "titulo": "Historias del Camino de Santiago: la fuente y la sombra",
+   "publicado": "2017-05-16",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "hornillos-del-camino",
@@ -2117,7 +2459,9 @@
     "it": "https://santiagoways.com/it/hornillos-del-camino-tappa-consigliata-del-caminho-frances/",
     "pt": "https://santiagoways.com/pt/hornillos-del-camino-paragem-recomendada-no-camino-frances/"
    },
-   "titulo": "Hornillos del Camino: parada recomendada en el Camino Francés"
+   "titulo": "Hornillos del Camino: parada recomendada en el Camino Francés",
+   "publicado": "2017-08-26",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "inicio-del-camino-de-santiago-frances",
@@ -2129,7 +2473,9 @@
     "it": "https://santiagoways.com/it/inizio-del-cammino-frances-saint-jean-pied-de-port-o-roncisvalle/",
     "pt": "https://santiagoways.com/pt/inicio-do-caminho-frances-de-santiago-saint-jean-pied-de-port-ou-roncesvalles/"
    },
-   "titulo": "Inicio del Camino de Santiago Francés... ¿Saint Jean Pied de Port o Roncesvalles?"
+   "titulo": "Inicio del Camino de Santiago Francés... ¿Saint Jean Pied de Port o Roncesvalles?",
+   "publicado": "2016-12-28",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "inspirarse-para-el-camino-de-santiago",
@@ -2141,7 +2487,9 @@
     "it": "https://santiagoways.com/it/ispirarsi-al-cammino-di-santiago-con-libri-film-e-documentari/",
     "pt": "https://santiagoways.com/pt/inspira-te-para-o-caminho-de-santiago-com-livros-filmes-e-documentarios/"
    },
-   "titulo": "Inspirarse para el Camino de Santiago con libros, películas y documentales"
+   "titulo": "Inspirarse para el Camino de Santiago con libros, películas y documentales",
+   "publicado": "2017-09-04",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "juego-oca-camino-santiago",
@@ -2153,7 +2501,9 @@
     "it": "https://santiagoways.com/it/il-gioco-delloca-sul-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/o-jogo-do-ganso-no-caminho-de-santiago/"
    },
-   "titulo": "El Juego de la Oca del Camino de Santiago"
+   "titulo": "El Juego de la Oca del Camino de Santiago",
+   "publicado": "2019-09-16",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "lecciones-peregrino-santiago-ways",
@@ -2165,7 +2515,9 @@
     "it": "https://santiagoways.com/it/lezioni-di-un-pellegrino-dei-cammini-di-santiago-non-chiedete-nulla-al-camino-il-camino-vi-dara-cio-di-cui-avete-bisogno/",
     "pt": "https://santiagoways.com/pt/licoes-de-um-peregrino-dos-caminhos-de-santiago-nao-pecas-nada-ao-caminho-o-caminho-dar-te-a-o-que-necessitas/"
    },
-   "titulo": "Lecciones de un peregrino de Santiago Ways: “No le pidas nada al Camino, el Camino te dará"
+   "titulo": "Lecciones de un peregrino de Santiago Ways: “No le pidas nada al Camino, el Camino te dará",
+   "publicado": "2019-11-14",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "leyendas-del-camino-de-santiago",
@@ -2177,7 +2529,9 @@
     "it": "https://santiagoways.com/it/leggende-del-cammino-di-santiago-galizia-terra-meiga/",
     "pt": "https://santiagoways.com/pt/lendas-do-caminho-de-santiago-galiza-terra-meiga/"
    },
-   "titulo": "Leyendas del Camino de Santiago: Galicia, terra meiga"
+   "titulo": "Leyendas del Camino de Santiago: Galicia, terra meiga",
+   "publicado": "2017-05-07",
+   "actualizado": "2026-04-08"
   },
   {
    "id": "longitud-camino-de-santiago-mas-corto-mas-largo",
@@ -2189,7 +2543,9 @@
     "it": "https://santiagoways.com/it/lunghezza-del-cammino-di-santiago-dal-piu-breve-al-piu-lungo/",
     "pt": "https://santiagoways.com/pt/comprimento-do-caminho-de-santiago-do-mais-curto-ao-mais-longo/"
    },
-   "titulo": "Longitud del Camino de Santiago: del más corto al más largo"
+   "titulo": "Longitud del Camino de Santiago: del más corto al más largo",
+   "publicado": "2019-09-16",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "mapa-camino-de-santiago",
@@ -2201,7 +2557,9 @@
     "it": "https://santiagoways.com/it/mappa-del-cammino-di-santiago-e-dei-suoi-diversi-percorsi/",
     "pt": "https://santiagoways.com/pt/mapa-do-caminho-de-santiago-e-das-suas-diferentes-rotas/"
    },
-   "titulo": "Mapa de las rutas del Camino de Santiago: guía oficial para elegir itinerario"
+   "titulo": "Mapa de las rutas del Camino de Santiago: guía oficial para elegir itinerario",
+   "publicado": "2026-04-24",
+   "actualizado": "2026-11-09"
   },
   {
    "id": "mejor-epoca-para-hacer-camino-de-santiago",
@@ -2213,7 +2571,9 @@
     "it": "https://santiagoways.com/it/quando-e-il-momento-migliore-per-fare-il-cammino-di-santiago-trova-la-tua-data/",
     "pt": "https://santiagoways.com/pt/qual-e-a-melhor-altura-para-fazer-o-caminho-de-santiago-encontra-a-tua-data/"
    },
-   "titulo": "¿Cuándo es la mejor época para hacer el Camino de Santiago? Encuentra tu fecha"
+   "titulo": "¿Cuándo es la mejor época para hacer el Camino de Santiago? Encuentra tu fecha",
+   "publicado": "2019-07-25",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "opiniones-experiencias-camino-santiago-frances-portugues-norte",
@@ -2225,7 +2585,9 @@
     "it": "https://santiagoways.com/it/opinioni-ed-esperienze-sul-caminho-frances-francese-portoghese-nord-e-altri-percorsi/",
     "pt": "https://santiagoways.com/pt/opinioes-e-experiencias-sobre-o-caminho-de-santiago-camino-frances-portugues-norte-e-outros-percursos/"
    },
-   "titulo": "Opiniones y experiencias del Camino de Santiago: Francés, Portugués, del Norte y otras rut"
+   "titulo": "Opiniones y experiencias del Camino de Santiago: Francés, Portugués, del Norte y otras rut",
+   "publicado": "2019-10-21",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "pilgrim-o-peregrino",
@@ -2237,7 +2599,9 @@
     "it": "https://santiagoways.com/it/pellegrino-o-pellegrina-lesperienza-di-camminare-verso-santiago-da-un-altro-paese/",
     "pt": "https://santiagoways.com/pt/peregrino-ou-peregrina-a-experiencia-de-caminhar-ate-santiago-a-partir-de-outro-pais/"
    },
-   "titulo": "Pilgrim o peregrino: la experiencia de caminar a Santiago siendo de otro país"
+   "titulo": "Pilgrim o peregrino: la experiencia de caminar a Santiago siendo de otro país",
+   "publicado": "2017-11-17",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "playas-del-camino-del-norte-encanto-del-cantabrico",
@@ -2249,7 +2613,9 @@
     "it": "https://santiagoways.com/it/le-spiagge-del-camino-del-norte-il-fascino-del-mar-cantabrico/",
     "pt": "https://santiagoways.com/pt/as-praias-do-caminho-do-norte-o-encanto-do-mar-cantabrico/"
    },
-   "titulo": "Las playas del Camino del Norte, el encanto del cantábrico"
+   "titulo": "Las playas del Camino del Norte, el encanto del cantábrico",
+   "publicado": "2017-08-14",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "portomarin-principio-camino-santiago",
@@ -2261,7 +2627,9 @@
     "it": "https://santiagoways.com/it/portomarin-un-villaggio-allinizio-o-alla-fine-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/portomarin-uma-aldeia-no-inicio-ou-no-fim-do-caminho-de-santiago/"
    },
-   "titulo": "Portomarín, un pueblo al principio (o al final) del Camino de Santiago"
+   "titulo": "Portomarín, un pueblo al principio (o al final) del Camino de Santiago",
+   "publicado": "2017-04-22",
+   "actualizado": "2026-09-04"
   },
   {
    "id": "que-hacer-si-llueve-en-el-camino-de-santiago",
@@ -2273,7 +2641,9 @@
     "it": "https://santiagoways.com/it/cosa-fare-in-caso-di-pioggia-sul-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/o-que-fazer-se-chover-no-caminho-de-santiago/"
    },
-   "titulo": "Qué hacer si llueve en el Camino de Santiago"
+   "titulo": "Qué hacer si llueve en el Camino de Santiago",
+   "publicado": "2017-05-02",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "que-lecciones-aprenderas-en-el-camino-de-santiago",
@@ -2285,7 +2655,9 @@
     "it": "https://santiagoways.com/it/quali-lezioni-imparerete-sul-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/que-licoes-aprenderas-no-caminho-de-santiago/"
    },
-   "titulo": "Qué lecciones aprenderás en el Camino de Santiago"
+   "titulo": "Qué lecciones aprenderás en el Camino de Santiago",
+   "publicado": "2016-05-31",
+   "actualizado": "2026-05-04"
   },
   {
    "id": "que-ver-en-la-catedral-de-santiago",
@@ -2297,7 +2669,9 @@
     "it": "https://santiagoways.com/it/cosa-vedere-nella-cattedrale-di-santiago-tutti-i-segreti-da-non-perdere/",
     "pt": "https://santiagoways.com/pt/o-que-ver-na-catedral-de-santiago-todos-os-segredos-que-nao-vais-querer-perder/"
    },
-   "titulo": "Qué ver en la Catedral de Santiago: todos los secretos que no te quieres perder"
+   "titulo": "Qué ver en la Catedral de Santiago: todos los secretos que no te quieres perder",
+   "publicado": "2017-09-25",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "que-ver-en-la-via-la-plata",
@@ -2309,7 +2683,9 @@
     "it": "https://santiagoways.com/it/cosa-vedere-sulla-via-dellargento-un-tour-tra-cultura-e-gastronomia/",
     "pt": "https://santiagoways.com/pt/o-que-ver-na-rota-da-prata-um-passeio-pela-cultura-e-pela-gastronomia/"
    },
-   "titulo": "Qué ver en la ruta de la Plata: un recorrido de cultura y gastronomía"
+   "titulo": "Qué ver en la ruta de la Plata: un recorrido de cultura y gastronomía",
+   "publicado": "2017-07-21",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "ruta-de-tapas-por-galicia",
@@ -2321,7 +2697,9 @@
     "it": "https://santiagoways.com/it/itinerario-delle-tapas-in-galizia-il-camino-e-da-mangiare/",
     "pt": "https://santiagoways.com/pt/rota-das-tapas-pela-galiza-o-caminho-e-para-comer/"
    },
-   "titulo": "Ruta de tapas por Galicia, ¡el Camino está para comérselo!"
+   "titulo": "Ruta de tapas por Galicia, ¡el Camino está para comérselo!",
+   "publicado": "2017-09-18",
+   "actualizado": "2026-04-08"
   },
   {
    "id": "ruta-lana",
@@ -2333,7 +2711,9 @@
     "it": "https://santiagoways.com/it/ruta-de-la-lana-desde-valencia-o-alicante/",
     "pt": "https://santiagoways.com/pt/ruta-de-la-lana-a-partir-de-valencia-ou-alicante/"
    },
-   "titulo": "Ruta de la Lana: desde Valencia o Alicante"
+   "titulo": "Ruta de la Lana: desde Valencia o Alicante",
+   "publicado": "2020-05-04",
+   "actualizado": "2026-09-23"
   },
   {
    "id": "ruta-oficial-del-camino-de-santiago",
@@ -2345,7 +2725,9 @@
     "it": "https://santiagoways.com/it/il-percorso-ufficiale-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/o-itinerario-oficial-do-caminho-de-santiago/"
    },
-   "titulo": "La ruta oficial del Camino de Santiago"
+   "titulo": "La ruta oficial del Camino de Santiago",
+   "publicado": "2019-10-08",
+   "actualizado": "2026-11-24"
   },
   {
    "id": "santiago-de-compostela-final-del-camino",
@@ -2357,7 +2739,9 @@
     "it": "https://santiagoways.com/it/santiago-de-compostela-fine-del-cammino/",
     "pt": "https://santiagoways.com/pt/santiago-de-compostela-fim-do-caminho/"
    },
-   "titulo": "Santiago de Compostela, final del Camino"
+   "titulo": "Santiago de Compostela, final del Camino",
+   "publicado": "2017-04-14",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "senales-simbolos-del-camino-de-santiago-flechas-amarillas-y-otras",
@@ -2369,7 +2753,9 @@
     "it": "https://santiagoways.com/it/simboli-del-cammino-di-santiago-frecce-gialle-cairn-smerli/",
     "pt": "https://santiagoways.com/pt/simbolos-do-caminho-de-santiago-setas-amarelas-monte-de-pedras-vieiras/"
    },
-   "titulo": "Símbolos del Camino de Santiago: flechas amarillas, mojón, vieiras"
+   "titulo": "Símbolos del Camino de Santiago: flechas amarillas, mojón, vieiras",
+   "publicado": "2019-10-01",
+   "actualizado": "2026-09-28"
   },
   {
    "id": "significado-del-camino-de-santiago",
@@ -2381,7 +2767,9 @@
     "it": "https://santiagoways.com/it/il-significato-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/significado-do-caminho-de-santiago/"
    },
-   "titulo": "Significado del Camino de Santiago"
+   "titulo": "Significado del Camino de Santiago",
+   "publicado": "2019-10-29",
+   "actualizado": "2026-09-24"
   },
   {
    "id": "tiempo-y-clima-en-el-camino-de-santiago",
@@ -2393,7 +2781,9 @@
     "it": "https://santiagoways.com/it/che-tempo-fa-sul-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/como-e-que-esta-o-tempo-no-caminho-de-santiago/"
    },
-   "titulo": "¿Qué tiempo hace en el Camino de Santiago?"
+   "titulo": "¿Qué tiempo hace en el Camino de Santiago?",
+   "publicado": "2020-01-21",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "ultima-etapa-camino-santiago",
@@ -2405,7 +2795,9 @@
     "it": "https://santiagoways.com/it/ultima-tappa-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/ultima-etapa-do-caminho-de-santiago/"
    },
-   "titulo": "Última etapa del Camino de Santiago"
+   "titulo": "Última etapa del Camino de Santiago",
+   "publicado": "2019-09-18",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "ultimos-120-km-camino-de-santiago",
@@ -2417,7 +2809,9 @@
     "it": "https://santiagoways.com/it/gli-ultimi-120-km-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/ultimos-120-km-do-caminho-de-santiago/"
    },
-   "titulo": "Últimos 120 km del Camino de Santiago"
+   "titulo": "Últimos 120 km del Camino de Santiago",
+   "publicado": "2019-08-20",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "ultreia-el-saludo-del-camino-de-santiago",
@@ -2429,7 +2823,9 @@
     "it": "https://santiagoways.com/it/ultreia-et-suseia-buon-cammino/",
     "pt": "https://santiagoways.com/pt/ultreia-et-suseia-bom-caminho/"
    },
-   "titulo": "Ultreia Et Suseia: Buen Camino"
+   "titulo": "Ultreia Et Suseia: Buen Camino",
+   "publicado": "2019-09-17",
+   "actualizado": "2026-04-06"
   },
   {
    "id": "variante-espiritual",
@@ -2441,7 +2837,9 @@
     "it": "https://santiagoways.com/it/la-variante-spirituale-del-cammino-di-santiago-portoghese/",
     "pt": "https://santiagoways.com/pt/a-variante-espiritual-do-caminho-portugues-de-santiago/"
    },
-   "titulo": "La Variante Espiritual del Camino de Santiago Portugués"
+   "titulo": "La Variante Espiritual del Camino de Santiago Portugués",
+   "publicado": "2019-08-12",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "viejo-camino-santiago-olvidado",
@@ -2453,7 +2851,9 @@
     "it": "https://santiagoways.com/it/lantico-cammino-di-santiago-dimenticato/",
     "pt": "https://santiagoways.com/pt/o-velho-e-esquecido-caminho-de-santiago/"
    },
-   "titulo": "El Viejo Camino de Santiago Olvidado"
+   "titulo": "El Viejo Camino de Santiago Olvidado",
+   "publicado": "2019-09-08",
+   "actualizado": "2026-05-21"
   },
   {
    "id": "vino-en-el-camino-de-santiago",
@@ -2465,7 +2865,9 @@
     "it": "https://santiagoways.com/it/vino-sul-cammino-di-santiago-turismo-del-vino/",
     "pt": "https://santiagoways.com/pt/vinho-no-caminho-de-santiago-enoturismo/"
    },
-   "titulo": "Vino en el Camino de Santiago, turismo enológico"
+   "titulo": "Vino en el Camino de Santiago, turismo enológico",
+   "publicado": "2017-05-21",
+   "actualizado": "2026-09-28"
   },
   {
    "id": "y-tu-por-que-peregrinas-a-santiago",
@@ -2477,7 +2879,9 @@
     "it": "https://santiagoways.com/it/e-tu-perche-vai-in-pellegrinaggio-a-santiago/",
     "pt": "https://santiagoways.com/pt/e-tu-porque-e-que-vais-em-peregrinacao-a-santiago/"
    },
-   "titulo": "Y tú… ¿por qué peregrinas a Santiago?"
+   "titulo": "Y tú… ¿por qué peregrinas a Santiago?",
+   "publicado": "2016-06-21",
+   "actualizado": "2026-05-04"
   },
   {
    "id": "yoga-camino-de-santiago",
@@ -2489,7 +2893,9 @@
     "it": "https://santiagoways.com/it/yoga-sul-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/yoga-no-caminho-de-santiago/"
    },
-   "titulo": "Yoga en el Camino de Santiago"
+   "titulo": "Yoga en el Camino de Santiago",
+   "publicado": "2019-10-09",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "zapatones-el-amuleto-del-camino-de-santiago",
@@ -2501,7 +2907,9 @@
     "it": "https://santiagoways.com/it/zapatones-lamuleto-del-cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/sapatos-o-amuleto-do-caminho-de-santiago/"
    },
-   "titulo": "Zapatones: el amuleto del Camino de Santiago"
+   "titulo": "Zapatones: el amuleto del Camino de Santiago",
+   "publicado": "2016-06-12",
+   "actualizado": "2026-04-30"
   },
   {
    "id": "news",
@@ -2525,7 +2933,9 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "El Camino de Santiago engancha: 1 de cada 4 peregrinos repite."
+   "titulo": "El Camino de Santiago engancha: 1 de cada 4 peregrinos repite.",
+   "publicado": "2026-07-01",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "news/entrevista-santiago-ways-the-objective",
@@ -2537,7 +2947,9 @@
     "it": "https://santiagoways.com/it/news/santiago-ways-intervista-the-objective/",
     "pt": "https://santiagoways.com/pt/news/santiago-ways-entrevista-the-objective/"
    },
-   "titulo": "Santiago Ways destaca el valor del Camino de Santiago en su última aparición en The Object"
+   "titulo": "Santiago Ways destaca el valor del Camino de Santiago en su última aparición en The Object",
+   "publicado": "2026-04-12",
+   "actualizado": "2026-09-14"
   },
   {
    "id": "news/equipo-santiago-ways-camino-sarria-santiago",
@@ -2549,7 +2961,9 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "Así vivió nuestro equipo el Camino de Santiago desde Sarria"
+   "titulo": "Así vivió nuestro equipo el Camino de Santiago desde Sarria",
+   "publicado": "2026-11-12",
+   "actualizado": "2026-11-13"
   },
   {
    "id": "news/featured-news-entrevista-a-jane-carson-sobre-el-camino-de-santiago-2027",
@@ -2561,7 +2975,9 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "Featured News entrevista a Jane Carson sobre el Camino de Santiago 2027"
+   "titulo": "Featured News entrevista a Jane Carson sobre el Camino de Santiago 2027",
+   "publicado": "2026-11-18",
+   "actualizado": "2026-11-25"
   },
   {
    "id": "news/nueva-app-de-santiago-ways-tu-camino-de-santiago-mas-facil-organizado-y-seguro",
@@ -2573,7 +2989,9 @@
     "it": "https://santiagoways.com/it/news/nuova-app-cammini-di-santiago-il-vostro-cammino-di-santiago-piu-facile-organizzato-e-sicuro/",
     "pt": "https://santiagoways.com/pt/news/nova-aplicacao-caminhos-de-santiago-o-teu-caminho-de-santiago-mais-facil-organizado-e-seguro/"
    },
-   "titulo": "Nueva App de Santiago Ways: tu Camino de Santiago más fácil, organizado y seguro"
+   "titulo": "Nueva App de Santiago Ways: tu Camino de Santiago más fácil, organizado y seguro",
+   "publicado": "2026-04-13",
+   "actualizado": "2026-06-18"
   },
   {
    "id": "news/observatorio-santiago-ways-el-nuevo-lujo-es-el-tiempo-y-la-desconexion",
@@ -2585,7 +3003,9 @@
     "it": "https://santiagoways.com/it/news/osservatorio-dei-cammini-di-santiago-il-nuovo-lusso-e-il-tempo-e-la-disconnessione/",
     "pt": "https://santiagoways.com/pt/news/observatorio-do-caminho-de-santiago-o-novo-luxo-e-o-tempo-e-a-desconexao/"
    },
-   "titulo": "Observatorio Santiago Ways: El nuevo lujo es el tiempo y la desconexión"
+   "titulo": "Observatorio Santiago Ways: El nuevo lujo es el tiempo y la desconexión",
+   "publicado": "2026-05-06",
+   "actualizado": "2026-06-12"
   },
   {
    "id": "news/reservas-anticipadas-xacobeo-2027",
@@ -2597,7 +3017,8 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "Santiago Ways aumenta un 55 % sus reservas anticipadas para el Xacobeo 2027"
+   "titulo": "Santiago Ways aumenta un 55 % sus reservas anticipadas para el Xacobeo 2027",
+   "publicado": "2026-10-19"
   },
   {
    "id": "news/santiago-ways-jornadas-aenaga-aguimes",
@@ -2609,7 +3030,9 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "Santiago Ways participa en las II Jornadas Empresariales de AENAGA en Agüimes"
+   "titulo": "Santiago Ways participa en las II Jornadas Empresariales de AENAGA en Agüimes",
+   "publicado": "2026-05-13",
+   "actualizado": "2026-09-24"
   },
   {
    "id": "news/santiago-ways-nueva-oficina-las-palmas-gran-canaria",
@@ -2621,7 +3044,9 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "Santiago Ways abre una nueva oficina en Las Palmas de Gran Canaria"
+   "titulo": "Santiago Ways abre una nueva oficina en Las Palmas de Gran Canaria",
+   "publicado": "2026-09-25",
+   "actualizado": "2026-09-25"
   },
   {
    "id": "news/santiago-ways-overbooking-gran-canaria-2026",
@@ -2633,7 +3058,9 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "Santiago Ways asiste a Overbooking Gran Canaria & Hosteltur Summit 2026"
+   "titulo": "Santiago Ways asiste a Overbooking Gran Canaria & Hosteltur Summit 2026",
+   "publicado": "2026-09-17",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "news/santiago-ways-webinar-internacional-400-asistentes",
@@ -2645,7 +3072,8 @@
     "it": "https://santiagoways.com/it/news/santiago-ways-webinar-internazionale-400-partecipanti/",
     "pt": "https://santiagoways.com/pt/news/santiago-ways-webinar-internacional-400-participantes/"
    },
-   "titulo": "Santiago Ways reúne a casi 400 asistentes de más de 37 nacionalidades en su último webinar"
+   "titulo": "Santiago Ways reúne a casi 400 asistentes de más de 37 nacionalidades en su último webinar",
+   "publicado": "2026-04-21"
   },
   {
    "id": "news/webinar-xacobeo-2027-las-palmas",
@@ -2657,7 +3085,9 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "Cómo preparar el Camino de Santiago en 2027: las claves de nuestro webinar"
+   "titulo": "Cómo preparar el Camino de Santiago en 2027: las claves de nuestro webinar",
+   "publicado": "2026-11-27",
+   "actualizado": "2026-11-27"
   },
   {
    "id": "camino-de-santiago/camino-de-santiago-desde-ourense",
@@ -2669,7 +3099,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-di-santiago-da-ourense/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/ourense/"
    },
-   "titulo": "Camino de Santiago desde Ourense"
+   "titulo": "Camino de Santiago desde Ourense",
+   "publicado": "2020-01-28",
+   "actualizado": "2026-09-03"
   },
   {
    "id": "camino-de-santiago/camino-del-norte/camino-de-santiago-desde-bilbao",
@@ -2681,7 +3113,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/itinerario-nord-da-bilbao/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/bilbau/"
    },
-   "titulo": "Camino del Norte desde Bilbao"
+   "titulo": "Camino del Norte desde Bilbao",
+   "publicado": "2019-12-27",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "camino-de-santiago/camino-del-norte/camino-santiago-desde-santander",
@@ -2693,7 +3127,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/santander/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/santander/"
    },
-   "titulo": "Camino del Norte desde Santander"
+   "titulo": "Camino del Norte desde Santander",
+   "publicado": "2020-01-03",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "camino-de-santiago/camino-del-norte/ribadesella",
@@ -2705,7 +3141,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/ribadesella/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/ribadesella/"
    },
-   "titulo": "Camino del Norte desde Ribadesella"
+   "titulo": "Camino del Norte desde Ribadesella",
+   "publicado": "2020-01-07",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "camino-de-santiago/camino-del-norte/san-sebastian",
@@ -2717,7 +3155,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/san-sebastian/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/san-sebastian/"
    },
-   "titulo": "Camino del Norte desde San Sebastián"
+   "titulo": "Camino del Norte desde San Sebastián",
+   "publicado": "2019-12-20",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-de-santiago/camino-del-norte/vilalba",
@@ -2729,7 +3169,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/vilalba/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/vilalba/"
    },
-   "titulo": "Camino del Norte desde Vilalba"
+   "titulo": "Camino del Norte desde Vilalba",
+   "publicado": "2020-01-09",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "camino-de-santiago/camino-desde-baiona-grupo-guia-acompanante",
@@ -2741,7 +3183,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/camminata-guidata-di-gruppo-da-baiona/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminhada-guiada-em-grupo-desde-baiona/"
    },
-   "titulo": "Camino desde Baiona en Grupo con Guía"
+   "titulo": "Camino desde Baiona en Grupo con Guía",
+   "publicado": "2020-07-01",
+   "actualizado": "2024-09-19"
   },
   {
    "id": "camino-de-santiago/camino-desde-tui-grupo-guia-acompanante",
@@ -2753,7 +3197,9 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "Camino desde Tui en Grupo con Guía"
+   "titulo": "Camino desde Tui en Grupo con Guía",
+   "publicado": "2020-07-01",
+   "actualizado": "2024-09-19"
   },
   {
    "id": "camino-de-santiago/camino-frances/burgos",
@@ -2765,7 +3211,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/burgos/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/burgos/"
    },
-   "titulo": "Camino de Santiago desde Burgos"
+   "titulo": "Camino de Santiago desde Burgos",
+   "publicado": "2019-12-03",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-frances/camino-de-santiago-desde-roncesvalles",
@@ -2777,7 +3225,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/roncesvalles/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/roncesvalles/"
    },
-   "titulo": "Camino Francés desde Roncesvalles"
+   "titulo": "Camino Francés desde Roncesvalles",
+   "publicado": "2019-12-09",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-frances/de-sarria-a-santiago",
@@ -2789,7 +3239,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/cammino-francese-da-sarria/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/sarria/"
    },
-   "titulo": "Camino Francés desde Sarria"
+   "titulo": "Camino Francés desde Sarria",
+   "publicado": "2026-10-02",
+   "actualizado": "2026-11-27"
   },
   {
    "id": "camino-de-santiago/camino-frances/leon",
@@ -2801,7 +3253,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/leon/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/leon/"
    },
-   "titulo": "Camino Francés de León a Ponferrada"
+   "titulo": "Camino Francés de León a Ponferrada",
+   "publicado": "2019-12-03",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-frances/leon-a-santiago",
@@ -2813,7 +3267,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/leon-a-santiago/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/leon-a-santiago/"
    },
-   "titulo": "Camino de Santiago desde León"
+   "titulo": "Camino de Santiago desde León",
+   "publicado": "2026-06-01",
+   "actualizado": "2026-11-30"
   },
   {
    "id": "camino-de-santiago/camino-frances/logrono",
@@ -2825,7 +3281,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/logrono/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/logrono/"
    },
-   "titulo": "Camino Francés desde Logroño"
+   "titulo": "Camino Francés desde Logroño",
+   "publicado": "2019-11-26",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-frances/pamplona",
@@ -2837,7 +3295,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/pamplona/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/pamplona/"
    },
-   "titulo": "Camino Francés desde Pamplona"
+   "titulo": "Camino Francés desde Pamplona",
+   "publicado": "2019-11-20",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-frances/ponferrada",
@@ -2849,7 +3309,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/ponferrada/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/ponferrada/"
    },
-   "titulo": "Camino Francés de Ponferrada a Sarria"
+   "titulo": "Camino Francés de Ponferrada a Sarria",
+   "publicado": "2019-12-06",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-frances/ponferrada-a-santiago",
@@ -2861,7 +3323,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/ponferrada-a-santiago/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/ponferrada-a-santiago/"
    },
-   "titulo": "Camino de Santiago desde Ponferrada"
+   "titulo": "Camino de Santiago desde Ponferrada",
+   "publicado": "2026-06-01",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-frances/sahagun",
@@ -2873,7 +3337,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/sahagun/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/sahagun/"
    },
-   "titulo": "Camino de Santiago desde Sahagún"
+   "titulo": "Camino de Santiago desde Sahagún",
+   "publicado": "2019-11-28",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-frances/st-jean-pied-de-port",
@@ -2885,7 +3351,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/st-jean-pied-de-port/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/st-jean-pied-de-port/"
    },
-   "titulo": "Camino Francés de Saint-Jean-Pied-de-Port a Pamplona"
+   "titulo": "Camino Francés de Saint-Jean-Pied-de-Port a Pamplona",
+   "publicado": "2026-04-05",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-frances/st-jean-pied-de-port-a-santiago",
@@ -2897,7 +3365,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/st-jean-pied-de-port-a-santiago/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/st-jean-pied-de-port-a-santiago/"
    },
-   "titulo": "Camino de Santiago desde Saint-Jean-Pied-de-Port"
+   "titulo": "Camino de Santiago desde Saint-Jean-Pied-de-Port",
+   "publicado": "2026-04-22",
+   "actualizado": "2026-11-27"
   },
   {
    "id": "camino-de-santiago/camino-portugues-por-la-costa/desde-baiona",
@@ -2909,7 +3379,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese-della-costa/baiona/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues-pela-costa/baiona/"
    },
-   "titulo": "Camino Portugués por la Costa desde Baiona"
+   "titulo": "Camino Portugués por la Costa desde Baiona",
+   "publicado": "2026-10-16",
+   "actualizado": "2026-11-05"
   },
   {
    "id": "camino-de-santiago/camino-portugues-por-la-costa/desde-oporto-por-la-costa",
@@ -2921,7 +3393,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese-della-costa/lungo-la-costa-da-porto/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues-pela-costa/porto/"
    },
-   "titulo": "Camino Portugués por la Costa desde Oporto"
+   "titulo": "Camino Portugués por la Costa desde Oporto",
+   "publicado": "2020-01-24",
+   "actualizado": "2026-11-18"
   },
   {
    "id": "camino-de-santiago/camino-portugues/coimbra",
@@ -2933,7 +3407,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/coimbra/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/coimbra/"
    },
-   "titulo": "Camino Portugués desde Coimbra"
+   "titulo": "Camino Portugués desde Coimbra",
+   "publicado": "2019-12-16",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-portugues/lisboa",
@@ -2945,7 +3421,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/lisbona/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/lisboa/"
    },
-   "titulo": "Camino de Santiago desde Lisboa"
+   "titulo": "Camino de Santiago desde Lisboa",
+   "publicado": "2019-12-11",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-portugues/oporto",
@@ -2957,7 +3435,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/porto/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/porto/"
    },
-   "titulo": "Camino Portugués de Oporto a Tui"
+   "titulo": "Camino Portugués de Oporto a Tui",
+   "publicado": "2019-12-17",
+   "actualizado": "2026-11-19"
   },
   {
    "id": "camino-de-santiago/camino-portugues/oporto-santiago",
@@ -2969,7 +3449,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/oporto-santiago/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/porto-santiago/"
    },
-   "titulo": "Camino de Santiago desde Oporto"
+   "titulo": "Camino de Santiago desde Oporto",
+   "publicado": "2026-10-15",
+   "actualizado": "2026-11-26"
   },
   {
    "id": "camino-de-santiago/camino-portugues/santarem",
@@ -2981,7 +3463,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/santarem/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/santarem/"
    },
-   "titulo": "Camino Portugués desde Santarém"
+   "titulo": "Camino Portugués desde Santarém",
+   "publicado": "2019-12-13",
+   "actualizado": "2026-09-29"
   },
   {
    "id": "camino-de-santiago/camino-portugues/tui",
@@ -2993,7 +3477,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/tui/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/tui/"
    },
-   "titulo": "Camino Portugués desde Tui"
+   "titulo": "Camino Portugués desde Tui",
+   "publicado": "2026-10-23",
+   "actualizado": "2026-11-23"
   },
   {
    "id": "camino-primitivo/camino-de-santiago-desde-lugo",
@@ -3005,7 +3491,9 @@
     "it": "https://santiagoways.com/it/cammino-primitivo/lugo/",
     "pt": "https://santiagoways.com/pt/caminho-primitivo/lugo/"
    },
-   "titulo": "Camino de Santiago desde Lugo"
+   "titulo": "Camino de Santiago desde Lugo",
+   "publicado": "2020-01-21",
+   "actualizado": "2026-05-20"
   },
   {
    "id": "camino-primitivo/camino-de-santiago-desde-oviedo",
@@ -3017,7 +3505,9 @@
     "it": "https://santiagoways.com/it/cammino-primitivo/oviedo/",
     "pt": "https://santiagoways.com/pt/caminho-primitivo/oviedo/"
    },
-   "titulo": "Camino Primitivo desde Oviedo"
+   "titulo": "Camino Primitivo desde Oviedo",
+   "publicado": "2020-01-22",
+   "actualizado": "2026-05-20"
   },
   {
    "id": "camino-de-santiago",
@@ -3029,7 +3519,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/"
    },
-   "titulo": "Camino de Santiago"
+   "titulo": "Camino de Santiago",
+   "publicado": "2014-10-24",
+   "actualizado": "2026-09-17"
   },
   {
    "id": "camino-de-santiago-a-finisterre",
@@ -3041,7 +3533,9 @@
     "it": "https://santiagoways.com/it/cammino-di-finisterre/",
     "pt": "https://santiagoways.com/pt/caminho-de-finisterre/"
    },
-   "titulo": "Camino a Finisterre"
+   "titulo": "Camino a Finisterre",
+   "publicado": "2020-01-16",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "camino-de-santiago/camino-del-norte",
@@ -3054,7 +3548,9 @@
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/"
    },
    "titulo": "Camino del Norte",
-   "rediseno": "2026-11-26"
+   "rediseno": "2026-11-26",
+   "publicado": "2026-11-26",
+   "actualizado": "2026-11-26"
   },
   {
    "id": "camino-de-santiago/camino-frances",
@@ -3067,7 +3563,9 @@
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/"
    },
    "titulo": "Camino Frances",
-   "rediseno": "2026-10-22"
+   "rediseno": "2026-10-22",
+   "publicado": "2026-10-22",
+   "actualizado": "2026-11-27"
   },
   {
    "id": "camino-de-santiago/camino-ingles",
@@ -3079,7 +3577,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-inglese/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-ingles/"
    },
-   "titulo": "Camino Ingles"
+   "titulo": "Camino Ingles",
+   "publicado": "2020-01-14",
+   "actualizado": "2026-11-20"
   },
   {
    "id": "camino-de-santiago/camino-lebaniego",
@@ -3091,7 +3591,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/il-cammino-lebaniego-da-santander-a-santo-toribio/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-lebaniego-de-santander-a-santo-toribio/"
    },
-   "titulo": "Camino Lebaniego"
+   "titulo": "Camino Lebaniego",
+   "publicado": "2020-01-17",
+   "actualizado": "2026-09-21"
   },
   {
    "id": "camino-de-santiago/camino-portugues",
@@ -3104,7 +3606,9 @@
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/"
    },
    "titulo": "Camino Portugues",
-   "rediseno": "2026-11-17"
+   "rediseno": "2026-11-17",
+   "publicado": "2026-11-17",
+   "actualizado": "2026-11-24"
   },
   {
    "id": "camino-de-santiago/camino-portugues-por-la-costa",
@@ -3117,7 +3621,9 @@
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues-pela-costa/"
    },
    "titulo": "Camino Portugues por la costa",
-   "rediseno": "2026-11-24"
+   "rediseno": "2026-11-24",
+   "publicado": "2026-11-24",
+   "actualizado": "2026-11-25"
   },
   {
    "id": "camino-de-santiago/via-francigena",
@@ -3129,7 +3635,9 @@
     "it": "https://santiagoways.com/it/cammino-di-santiago/via-francigena/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago/via-francigena/"
    },
-   "titulo": "Via Francigena"
+   "titulo": "Via Francigena",
+   "publicado": "2020-02-04",
+   "actualizado": "2023-12-25"
   },
   {
    "id": "camino-primitivo",
@@ -3142,7 +3650,9 @@
     "pt": "https://santiagoways.com/pt/caminho-primitivo/"
    },
    "titulo": "Camino Primitivo",
-   "rediseno": "2026-11-30"
+   "rediseno": "2026-11-30",
+   "publicado": "2017-08-09",
+   "actualizado": "2026-11-30"
   },
   {
    "id": "en-bicicleta",
@@ -3154,7 +3664,9 @@
     "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-bicicletta/",
     "pt": "https://santiagoways.com/pt/caminho-de-santiago-de-bicicleta/"
    },
-   "titulo": "En bicicleta"
+   "titulo": "En bicicleta",
+   "publicado": "2019-11-19",
+   "actualizado": "2026-11-09"
   },
   {
    "id": "home",
@@ -3166,7 +3678,9 @@
     "it": "https://santiagoways.com/it/",
     "pt": "https://santiagoways.com/pt/"
    },
-   "titulo": "Home"
+   "titulo": "Home",
+   "publicado": "2016-09-11",
+   "actualizado": "2026-11-24"
   }
  ]
 }

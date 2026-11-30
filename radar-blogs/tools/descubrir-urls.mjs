@@ -116,6 +116,17 @@ function traducciones (html) {
   return salida
 }
 
+// Fecha de publicacion y de ultima actualizacion. Para los posts curados la que
+// importa es la segunda: es el dia desde el que tiene sentido medir.
+function fechas (html) {
+  const saca = (prop) => {
+    const m = new RegExp('property="article:' + prop + '_time" content="([^"]+)"').exec(html) ||
+      new RegExp('"date' + (prop === 'published' ? 'Published' : 'Modified') + '":"([^"]+)"').exec(html)
+    return m ? m[1].slice(0, 10) : null
+  }
+  return { publicado: saca('published'), actualizado: saca('modified') }
+}
+
 function titulo (html) {
   const og = /<meta[^>]+property="og:title"[^>]+content="([^"]+)"/i.exec(html)
   const t = og || /<title[^>]*>([^<]+)<\/title>/i.exec(html)
@@ -136,6 +147,9 @@ await Promise.all(Array.from({ length: CONCURRENCIA }, async () => {
       Object.assign(p.urls, traducciones(html))
       const t = titulo(html)
       if (t && !p.titulo) p.titulo = t
+      const f = fechas(html)
+      if (f.publicado) p.publicado = f.publicado
+      if (f.actualizado) p.actualizado = f.actualizado
     }
     if (!p.titulo) p.titulo = p.id.replace(/-/g, ' ')
     if (++hechas % 25 === 0) console.log('  ' + hechas + '/' + catalogo.size)

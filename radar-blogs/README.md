@@ -39,7 +39,19 @@ usuarios y de deals, y el reparto por idioma y por dispositivo.
 despliega su evolución mes a mes, su reparto por idioma y los enlaces a sus cinco
 versiones. Hay botón de descarga en CSV.
 
-**Rediseños** · antes y después de cada distributiva rediseñada.
+**Antes y después** · para cada página que cambió en una fecha concreta, dos
+ventanas del mismo largo a cada lado de esa fecha. Las distributivas se miden
+desde su rediseño; los posts de Justine y de Samuel, desde su última fecha de
+publicación, que se lee sola del `article:modified_time` de cada página.
+
+Dos avisos van escritos en esa pestaña, porque sin ellos los números engañan. El
+Camino tiene temporada, así que una ventana de otoño siempre pierde tráfico
+contra una de verano: la caída de usuarios casi nunca es culpa del cambio. Y en
+un blog las conversiones son pocas, así que la tasa salta por nada; las
+comparaciones con menos de 30 conversiones a un lado van marcadas como muestra
+pequeña. El resumen de cada grupo suma todas las páginas, que es lo que de verdad
+dice si la curación funciona: contar en cuántas sube la tasa da el mismo peso a
+un post con 10.000 sesiones que a uno con 200.
 
 Arriba, cuatro filtros que afectan a todo: sección, idioma, periodo y búsqueda.
 
@@ -54,19 +66,16 @@ usa la métrica `keyEvents` de GA4: en esta propiedad está marcada sobre
 `session_start` y `blog_pageview`, que no son conversiones de nada, y daría casi
 dos millones de «conversiones» al año en vez de 117.232.
 
-**Deals e ingresos** · aquí está el truco, y conviene entenderlo. GA4 sabe qué
-página trajo al visitante pero no sabe cuánto dinero dejó: esta propiedad no
-tiene ecommerce, `totalRevenue` es 0. Way Ops sabe los deals cerrados y lo que
-facturan, pero no guarda la URL de origen. Ninguna de las dos sabe las dos cosas.
+**Deals e ingresos** · de Zoho, que guarda en cada deal la URL que lo originó y
+el stage. Cada venta se cuelga de su página y el dinero solo cuenta cuando el
+stage dice que está ganada. Sin repartos y sin estimaciones.
 
-Así que el panel reparte: los deals reales de cada mes en Way Ops se distribuyen
-entre las páginas en proporción a sus `generate_lead` de GA4, y cada deal se
-valora al ticket medio del periodo. El denominador son los leads de **todo** el
-sitio, no solo los del catálogo: estas 259 páginas recogen el 84,7 % de los leads,
-así que se llevan el 84,7 % de los deals, no el 100 %.
+GA4 no sirve para esto: en esta propiedad no hay ecommerce y `totalRevenue` es 0.
 
-Son estimaciones de atribución. Sirven para ordenar páginas por valor y para
-decidir dónde invertir, no para contabilidad.
+Mientras Zoho no esté conectado, el panel funciona con un plan B que sí estima:
+los deals de cada mes en Way Ops repartidos entre las páginas en proporción a sus
+`generate_lead`, valorados al ticket medio. La cabecera lo dice con un sello
+naranja, «Deals estimados», para que nadie confunda una cosa con la otra.
 
 ## Lo que hay que saber antes de usarlo
 
@@ -77,12 +86,14 @@ decidir dónde invertir, no para contabilidad.
   que el total real de la propiedad (5,7 M). Cada página por separado está bien;
   el total no.
 - **El reparto por dispositivo se da en porcentaje** por lo mismo.
-- **El ticket medio es uno para todo el año**, estimado por tramos de precio. La
-  variación mensual de ingresos viene del número de deals.
-- **Way Ops no da el idioma del viaje**, así que el corte de ingresos por idioma
-  sale del peso de cada idioma en los leads de GA4.
-- Solo se sigue la marca **Santiago Ways** (`trip_name` empieza por SW). Orbis
-  Ways queda fuera.
+- Con el plan B de Way Ops activo: **el ticket medio es uno para todo el año**,
+  estimado por tramos de precio; **Way Ops no da el idioma del viaje**, así que el
+  corte por idioma sale del peso de cada idioma en los leads; y solo se sigue la
+  marca **Santiago Ways** (`trip_name` empieza por SW). Nada de esto aplica una vez
+  que entran los deals de Zoho.
+- **Un deal solo se atribuye si su URL está en el catálogo.** El importador dice
+  en cada pasada cuántos se han quedado fuera y qué URLs son; si alguna importa,
+  se añade al catálogo.
 
 ## Actualizarlo
 
@@ -96,17 +107,18 @@ por script; Way Ops, por unas quince consultas MCP.
 index.html  radar.css  radar.js     el panel
 datos/
   catalogo-base.json                lo único que se edita a mano: autoría y rediseños
-  paginas.json                      las 259 páginas con sus 5 URLs · lo genera descubrir-urls
+  paginas.json                      las 259 páginas con sus 5 URLs y sus fechas · descubrir-urls
   metricas.json                     GA4 mensual · lo genera ga4.py
-  metricas-diarias.json             GA4 diario de las rediseñadas · lo genera ga4.py
-  wayops-crudo.json                 lo que se lee de Way Ops, a mano
-  deals.json                        deals y ticket medio · lo genera deals.mjs
-  config.json                       propiedad de GA4 y evento de conversión
+  metricas-diarias.json             GA4 diario de las 53 páginas con fecha de cambio · ga4.py
+  wayops-crudo.json                 plan B: lo que se lee de Way Ops, a mano
+  deals.json                        deals e ingresos · importar-deals.mjs (Zoho) o deals.mjs (Way Ops)
+  config.json                       propiedad de GA4, evento de conversión y mapeo de columnas de Zoho
 scripts/
   ga4.py                            baja GA4
 tools/
-  descubrir-urls.mjs                sitemaps + traducciones -> paginas.json
-  deals.mjs                         wayops-crudo.json -> deals.json
+  descubrir-urls.mjs                sitemaps + traducciones + fechas -> paginas.json
+  importar-deals.mjs                export CSV de Zoho -> deals.json con atribución real
+  deals.mjs                         plan B: wayops-crudo.json -> deals.json estimado
   empaquetar.mjs                    todo en salidas/radar-blogs.html
   generar-demo.mjs                  datos inventados, por si hace falta ver el panel sin GA4
 ```

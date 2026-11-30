@@ -1,0 +1,987 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Mirador de Posiciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Mirador de Posiciones · Santiago Ways
+   Columna unica sobre fondo claro de marca. Cabecera con las cifras que
+   importan, despues un mercado cada vez: su grafica, sus tags, sus keywords.
+   Colores del Brandbook 2027; las series de la grafica salen de una paleta
+   validada para daltonismo y van ademas etiquetadas al final de cada linea. */
+:root {
+  --bg:        #FAFAF8;
+  --papel:     #FFFFFF;
+  --brote:     #FAFFEE;
+  --tinta:     #2E2E2D;
+  --tinta-2:   #6F6F6E;
+  --niebla:    #E8E8E6;
+  --ways:      #7AA606;
+  --sendero:   #506718;
+  --sube:      #2F6B1F;
+  --baja:      #A33A2A;
+  --s1:        #506718;
+  --s2:        #2C7FB8;
+  --s3:        #B5900F;
+  --s4:        #5B3E8C;
+  --sobre-sendero: #FFFFFF;
+  --sombra:    0 8px 32px rgba(46,46,45,.10);
+  --radio:     12px;
+  --fuente:    "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #16170F; --papel: #1E2016; --brote: #232619; --tinta: #ECEDE6;
+  --tinta-2: #A2A69A; --niebla: #333629; --ways: #9BC43C; --sendero: #A8CC4E;
+  --sube: #8FC24A; --baja: #E08A74;
+  --s1: #8FBE35; --s2: #62ACE2; --s3: #CCA63F; --s4: #A382D6;
+  --sobre-sendero: #16170F;
+  --sombra: 0 8px 32px rgba(0,0,0,.45); color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #16170F; --papel: #1E2016; --brote: #232619; --tinta: #ECEDE6;
+  --tinta-2: #A2A69A; --niebla: #333629; --ways: #9BC43C; --sendero: #A8CC4E;
+  --sube: #8FC24A; --baja: #E08A74;
+  --s1: #8FBE35; --s2: #62ACE2; --s3: #CCA63F; --s4: #A382D6;
+  --sobre-sendero: #16170F;
+  --sombra: 0 8px 32px rgba(0,0,0,.45); color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--tinta); font-family: var(--fuente); line-height: 1.5 }
+.envoltura {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+h1, h2, h3 { text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.08; letter-spacing: -.01em }
+h2 { font-size: clamp(20px, 3vw, 26px); font-weight: 700; line-height: 1.2 }
+h3 { font-size: 15px; font-weight: 700 }
+.antetitulo {
+  font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--sendero); margin: 0 0 10px;
+}
+.sub { color: var(--tinta-2); font-size: 14px; margin: 10px 0 0; max-width: 62ch }
+.num { font-variant-numeric: tabular-nums }
+
+/* --- cabecera --- */
+.cabecera { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between }
+.sello { font-size: 12px; color: var(--tinta-2); text-align: right }
+.sello b { display: block; color: var(--tinta); font-size: 15px; font-weight: 700 }
+
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 28px }
+.cifra { background: var(--papel); border: 1px solid var(--niebla); border-radius: var(--radio); padding: 16px 18px }
+.cifra .v { font-size: 30px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums }
+.cifra .e { font-size: 12px; color: var(--tinta-2); margin-top: 4px }
+
+/* --- nota de fuentes --- */
+.fuentes {
+  margin-top: 28px; background: var(--brote); border: 1px solid var(--niebla);
+  border-left: 3px solid var(--ways); border-radius: var(--radio); padding: 16px 18px;
+  font-size: 13px; color: var(--tinta-2);
+}
+.fuentes b { color: var(--tinta) }
+.fuentes p { margin: 0 0 8px } .fuentes p:last-child { margin: 0 }
+
+/* --- mercados --- */
+.mercados { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 20px }
+.mercados button {
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  background: var(--papel); color: var(--tinta); border: 1px solid var(--niebla);
+  border-radius: 999px; padding: 8px 15px;
+}
+.mercados button[aria-pressed="true"] { background: var(--sendero); border-color: var(--sendero); color: var(--sobre-sendero) }
+.mercados button:focus-visible, .filtros input:focus-visible, .filtros select:focus-visible,
+.tabla th button:focus-visible { outline: 2px solid var(--ways); outline-offset: 2px }
+
+.panel { background: var(--papel); border: 1px solid var(--niebla); border-radius: var(--radio); padding: 20px; box-shadow: var(--sombra); margin-bottom: 20px }
+.panel > header { margin-bottom: 16px }
+
+.grafica { width: 100%; overflow-x: auto }
+.grafica svg { display: block; min-width: 520px; width: 100%; height: auto }
+.leyenda { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 12px; color: var(--tinta-2) }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px }
+.leyenda i { width: 14px; height: 3px; border-radius: 2px; display: inline-block }
+
+/* --- tablas --- */
+.envoltura-tabla { overflow-x: auto; margin-top: 4px }
+table.tabla { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 620px }
+.tabla th, .tabla td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--niebla); vertical-align: top }
+.tabla th { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); white-space: nowrap }
+.tabla th button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+.tabla th.n, .tabla td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.tabla tbody tr:hover { background: var(--brote) }
+.kw { font-weight: 600 }
+.kw a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--niebla) }
+.kw a:hover { border-color: var(--ways) }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px }
+.etiqueta { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--brote); border: 1px solid var(--niebla); color: var(--tinta-2); white-space: nowrap }
+.delta { font-weight: 700; font-variant-numeric: tabular-nums }
+.delta.s { color: var(--sube) } .delta.b { color: var(--baja) } .delta.x { color: var(--tinta-2); font-weight: 500 }
+.pos-fuera { color: var(--tinta-2) }
+.nueva { font-size: 10px; font-weight: 700; color: var(--tinta-2); border: 1px dashed var(--niebla); border-radius: 999px; padding: 1px 6px; margin-left: 6px; white-space: nowrap }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center }
+.filtros input, .filtros select {
+  font: inherit; font-size: 13px; padding: 8px 11px; border-radius: 8px;
+  border: 1px solid var(--niebla); background: var(--bg); color: var(--tinta);
+}
+.filtros input { flex: 1 1 220px; min-width: 0 }
+.cuenta { font-size: 12px; color: var(--tinta-2); margin-left: auto }
+
+.barra { height: 6px; border-radius: 3px; background: var(--niebla); overflow: hidden; min-width: 54px }
+.barra i { display: block; height: 100%; background: var(--ways) }
+
+.desplegar {
+  font: inherit; cursor: pointer; background: none; border: 1px solid var(--niebla);
+  border-radius: 7px; width: 26px; height: 26px; padding: 0; color: var(--tinta-2);
+  line-height: 1; display: flex; align-items: center; justify-content: center;
+}
+.desplegar:hover { border-color: var(--ways); color: var(--sendero) }
+.desplegar:focus-visible { outline: 2px solid var(--ways); outline-offset: 2px }
+.desplegar svg { width: 11px; height: 11px; transition: transform .15s ease }
+.desplegar[aria-expanded="true"] { background: var(--sendero); border-color: var(--sendero); color: var(--sobre-sendero) }
+.desplegar[aria-expanded="true"] svg { transform: rotate(90deg) }
+td.col-abrir { width: 1%; padding-right: 0 }
+tr.detalle > td { background: var(--brote); padding: 18px }
+tr.detalle:hover > td { background: var(--brote) }
+.detalle-kw h3 { margin-bottom: 4px }
+.detalle-kw .resumen { display: flex; flex-wrap: wrap; gap: 18px; margin: 10px 0 14px; font-size: 12px; color: var(--tinta-2) }
+.fuentes-kw { display: flex; gap: 6px; margin-bottom: 10px }
+.fuentes-kw button {
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  background: var(--papel); color: var(--tinta-2); border: 1px solid var(--niebla);
+  border-radius: 999px; padding: 5px 13px;
+}
+.fuentes-kw button[aria-pressed="true"] { background: var(--sendero); border-color: var(--sendero); color: var(--sobre-sendero) }
+.fuentes-kw button:focus-visible { outline: 2px solid var(--ways); outline-offset: 2px }
+.detalle-kw .resumen b { display: block; color: var(--tinta); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums }
+.interanual { margin-top: 18px; padding: 16px 18px; background: var(--brote); border: 1px solid var(--niebla); border-left: 3px solid var(--ways); border-radius: var(--radio) }
+.interanual p { margin: 0; font-size: 14px }
+.interanual .antetitulo { margin-bottom: 8px }
+.interanual .nota { font-size: 12px; color: var(--tinta-2); margin-top: 8px }
+.vacio { color: var(--tinta-2); font-size: 13px; padding: 28px 0; text-align: center }
+.cargando { color: var(--tinta-2); font-size: 14px; padding: 48px 0; text-align: center }
+
+footer.pie { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--niebla); font-size: 12px; color: var(--tinta-2) }
+footer.pie code { background: var(--brote); border: 1px solid var(--niebla); border-radius: 5px; padding: 1px 6px; font-size: 11px }
+
+@media (max-width: 560px) {
+  .cabecera { flex-direction: column; align-items: flex-start }
+  .sello { text-align: left }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+</style>
+
+<div class="envoltura">
+  <header class="cabecera">
+    <div>
+      <p class="antetitulo">Posicionamiento orgánico</p>
+      <h1>Mirador de posiciones</h1>
+      <p class="sub">Cómo ha evolucionado Santiago Ways en los buscadores desde finales de febrero, mercado a mercado, con los rivales que seguimos en Semrush.</p>
+    </div>
+    <div class="sello" id="sello"></div>
+  </header>
+
+  <div class="cifras" id="cifras"></div>
+
+  <div class="fuentes">
+    <p><b>Dos fuentes que no se mezclan.</b> <b>Semrush</b> da la posición exacta del día y la de los rivales, pero solo desde que cada keyword entró en el seguimiento: 559 de las 617 se añadieron después de febrero, así que su histórico empieza tarde.</p>
+    <p><b>Search Console</b> cubre ese hueco, porque guarda 16 meses de cualquier búsqueda con impresiones. Su posición es una media mensual ponderada por impresiones y mezcla móvil y escritorio, así que sale siempre algo peor que la de Semrush. Son dos series distintas y aquí nunca se suman.</p>
+  </div>
+
+  <nav class="mercados" id="mercados" aria-label="Mercados"></nav>
+
+  <div id="contenido"><p class="cargando">Cargando los datos…</p></div>
+
+  <footer class="pie" id="pie"></footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PAIS = { es: "ESP", uk: "GBR", us: "USA", de: "DEU", it: "ITA", pt: "PRT" };
+  var SERIES = ["--s1", "--s2", "--s3", "--s4"];
+  var MESES = { "01": "ene", "02": "feb", "03": "mar", "04": "abr", "05": "may", "06": "jun",
+                "07": "jul", "08": "ago", "09": "sep", "10": "oct", "11": "nov", "12": "dic" };
+
+  var plat = null, gsc = null, mercadoActivo = null;
+  var filtro = { texto: "", tag: "", estado: "", orden: "salto", asc: false };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, clase, texto) {
+    var n = document.createElement(tag);
+    if (clase) n.className = clase;
+    if (texto !== undefined && texto !== null) n.textContent = String(texto);
+    return n;
+  }
+  function fechaCorta(aaaammdd) {
+    if (!aaaammdd) return "";
+    return Number(aaaammdd.slice(6, 8)) + " " + MESES[aaaammdd.slice(4, 6)] + " " + aaaammdd.slice(0, 4);
+  }
+  function mesCorto(aaaa_mm) {
+    var p = aaaa_mm.split("-");
+    return MESES[p[1]] + (p[1] === "01" ? " " + p[0].slice(2) : "");
+  }
+  function color(tok) {
+    return getComputedStyle(document.documentElement).getPropertyValue(tok).trim() || "#888";
+  }
+
+  // --- carga ---------------------------------------------------------------
+  Promise.all([
+    fetch("datos/plataforma.json").then(function (r) { return r.json(); }),
+    fetch("datos/gsc-historico.json").then(function (r) { return r.json(); }).catch(function () { return null; })
+  ]).then(function (res) {
+    plat = res[0]; gsc = res[1];
+    mercadoActivo = plat.mercados[0].cod;
+    pintaCabecera(); pintaMercados(); pintaPie(); pinta();
+  }).catch(function (e) {
+    $("contenido").innerHTML = "";
+    var p = el("p", "vacio", "No he podido cargar los datos: " + e.message);
+    $("contenido").appendChild(p);
+  });
+
+  // --- cabecera ------------------------------------------------------------
+  function pintaCabecera() {
+    var s = $("sello");
+    s.appendChild(el("b", null, "Datos del " + fechaCorta(plat.rango.fin)));
+    s.appendChild(el("div", null, "Semrush, proyecto Santiago Ways"));
+    if (gsc) s.appendChild(el("div", null, "Search Console hasta " + mesCorto(gsc.meses[gsc.meses.length - 1]) + "."));
+
+    var t = plat.total;
+    var top10Antes = t.top10Ini, top10Ahora = t.top10;
+    var cifras = [
+      [t.kw, "keywords seguidas en 6 mercados"],
+      [top10Ahora, "en el top 10 hoy"],
+      [(top10Ahora - top10Antes >= 0 ? "+" : "") + (top10Ahora - top10Antes), "top 10 ganados desde febrero, según Semrush"],
+      [plat.rivales.length, "rivales vigilados"]
+    ];
+    var cont = $("cifras");
+    cifras.forEach(function (c) {
+      var d = el("div", "cifra");
+      d.appendChild(el("div", "v", c[0]));
+      d.appendChild(el("div", "e", c[1]));
+      cont.appendChild(d);
+    });
+  }
+
+  function pintaMercados() {
+    var nav = $("mercados");
+    plat.mercados.forEach(function (m) {
+      var b = el("button", null, m.nombre + " · " + m.resumen.kw);
+      b.setAttribute("aria-pressed", m.cod === mercadoActivo ? "true" : "false");
+      b.addEventListener("click", function () {
+        mercadoActivo = m.cod;
+        filtro.tag = ""; filtro.texto = ""; filtro.estado = "";
+        Array.prototype.forEach.call(nav.children, function (o) { o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        pinta();
+      });
+      nav.appendChild(b);
+    });
+  }
+
+  function pintaPie() {
+    var p = $("pie");
+    p.appendChild(el("div", null,
+      "Semrush no cobra créditos de API por estos datos: se leen de la propia sesión del navegador. " +
+      "Para actualizar, pídeselo a Claude con el prompt de rankings/AGENTE.md."));
+    var d = el("div");
+    d.style.marginTop = "6px";
+    d.appendChild(document.createTextNode("Origen: "));
+    d.appendChild(el("code", null, plat.origen));
+    d.appendChild(document.createTextNode(" · generado el " + (plat.generado || "").slice(0, 10)));
+    p.appendChild(d);
+  }
+
+  function mercado() {
+    for (var i = 0; i < plat.mercados.length; i++) {
+      if (plat.mercados[i].cod === mercadoActivo) return plat.mercados[i];
+    }
+    return plat.mercados[0];
+  }
+
+  // --- pintado principal ---------------------------------------------------
+  function pinta() {
+    var m = mercado(), cont = $("contenido");
+    cont.innerHTML = "";
+    cont.appendChild(panelVisibilidad(m));
+    if (gsc) cont.appendChild(panelDesdeFebrero(m));
+    cont.appendChild(panelTags(m));
+    cont.appendChild(panelKeywords(m));
+  }
+
+  // --- panel 1: visibilidad frente a rivales (Semrush) ---------------------
+  function panelVisibilidad(m) {
+    var p = el("div", "panel");
+    var h = el("header");
+    h.appendChild(el("p", "antetitulo", "Semrush · " + m.nombre));
+    h.appendChild(el("h2", null, "Visibilidad frente a los rivales"));
+    var r = m.resumen;
+    h.appendChild(el("p", "sub",
+      "La visibilidad resume cuánto apareces en el top 100 de las keywords seguidas, ponderado por volumen. " +
+      "Sube también cuando se añaden keywords al seguimiento, así que conviene leerla junto a la posición media: " +
+      r.posIni + " en febrero, " + r.posFin + " ahora."));
+    p.appendChild(h);
+
+    var fechas = m.serie.fechas;
+    var series = [];
+    var nombres = [plat.nuestro].concat(plat.rivales);
+    nombres.forEach(function (dom, i) {
+      var d = m.serie.doms[dom];
+      if (!d) return;
+      series.push({ nombre: dom, valores: d.vis, color: color(SERIES[i % SERIES.length]), nuestro: dom === plat.nuestro });
+    });
+
+    p.appendChild(lineas(fechas, series, "%", function (f) { return fechaCorta(f); }));
+    p.appendChild(leyenda(series));
+    return p;
+  }
+
+  // --- panel 2: evolucion real desde febrero (Search Console) --------------
+  function panelDesdeFebrero(m) {
+    var p = el("div", "panel");
+    var h = el("header");
+    h.appendChild(el("p", "antetitulo", "Search Console · " + m.nombre));
+    h.appendChild(el("h2", null, "Posición media mes a mes"));
+    h.appendChild(el("p", "sub",
+      "Esta es la serie que Semrush no puede dar, porque casi todas las keywords entraron en el seguimiento después. " +
+      "Es la media de las posiciones de nuestras keywords en este mercado. El eje va invertido, como en una " +
+      "clasificación: cuanto más arriba, mejor posición. La línea vertical marca cuándo empezamos a trabajar. " +
+      "Ojo con la estacionalidad: el Camino se busca " +
+      "en primavera y verano, así que conviene comparar un mes con el mismo mes del año anterior."));
+    p.appendChild(h);
+
+    var pais = PAIS[m.cod];
+    var serie = mediaMensual(m, pais);
+    if (!serie.puntos.some(function (v) { return v !== null; })) {
+      p.appendChild(el("p", "vacio", "Search Console no tiene impresiones de estas keywords en este mercado."));
+      return p;
+    }
+    p.appendChild(lineas(gsc.meses, [{
+      nombre: "Posición media", valores: serie.puntos, color: color("--s1"), nuestro: true, invertir: true
+    }], "", mesCorto, true, { indice: gsc.meses.indexOf("2026-02"), texto: "empezamos" }));
+    p.appendChild(el("p", "sub", "Calculada sobre " + serie.cuenta + " keywords de este mercado con impresiones en Search Console."));
+
+    var inter = interanual(m, pais);
+    if (inter) {
+      var caja = el("div", "interanual");
+      caja.appendChild(el("p", "antetitulo", "Mismo mes, año anterior"));
+      var frase = el("p");
+      frase.appendChild(document.createTextNode("En " + mesLargo(inter.antes) + " la posición media era "));
+      frase.appendChild(el("b", null, inter.posAntes));
+      frase.appendChild(document.createTextNode("; en " + mesLargo(inter.ahora) + " es "));
+      frase.appendChild(el("b", null, inter.posAhora));
+      frase.appendChild(document.createTextNode(". "));
+      var mejor = inter.posAhora < inter.posAntes;
+      var veredicto = el("b", "delta " + (mejor ? "s" : "b"),
+        mejor ? "Mejora de " + inter.salto + " posiciones." : "Empeora " + inter.salto + " posiciones.");
+      frase.appendChild(veredicto);
+      caja.appendChild(frase);
+      caja.appendChild(el("p", "nota",
+        "Comparadas las " + inter.kw + " keywords con impresiones en los dos meses, para que la estacionalidad no " +
+        "falsee el resultado. Clics de esas keywords: " + inter.clicsAntes.toLocaleString("es-ES") + " frente a " +
+        inter.clicsAhora.toLocaleString("es-ES") + ". El último mes puede estar incompleto."));
+      p.appendChild(caja);
+    }
+    return p;
+  }
+
+  function mesLargo(aaaa_mm) {
+    var p = aaaa_mm.split("-");
+    return MESES[p[1]] + " de " + p[0];
+  }
+
+  // Mismo mes del año anterior, sobre las keywords presentes en ambos. Es la
+  // unica comparacion honesta: el Camino se busca mucho mas en primavera y
+  // verano, asi que febrero contra noviembre mezcla trabajo con temporada.
+  function interanual(m, pais) {
+    var ahora = gsc.meses[gsc.meses.length - 1];
+    var antes = (parseInt(ahora.slice(0, 4), 10) - 1) + ahora.slice(4);
+    if (gsc.meses.indexOf(antes) === -1) return null;
+    var sa = 0, sb = 0, n = 0, ca = 0, cb = 0;
+    m.keywords.forEach(function (k) {
+      var d = gsc.datos[k.kw.toLowerCase()];
+      if (!d || !d[pais]) return;
+      var a = d[pais][antes], b = d[pais][ahora];
+      if (!a || !b) return;
+      sa += a[0]; sb += b[0]; ca += a[2]; cb += b[2]; n++;
+    });
+    if (n < 5) return null;
+    var pa = Math.round(sa / n * 10) / 10, pb = Math.round(sb / n * 10) / 10;
+    return { antes: antes, ahora: ahora, posAntes: pa, posAhora: pb,
+             salto: Math.round(Math.abs(pa - pb) * 10) / 10, kw: n, clicsAntes: ca, clicsAhora: cb };
+  }
+
+  function mediaMensual(m, pais, soloTag) {
+    var puntos = [], cuenta = 0, vistas = {};
+    gsc.meses.forEach(function (mes) {
+      var suma = 0, n = 0;
+      m.keywords.forEach(function (k) {
+        if (soloTag && k.tags.indexOf(soloTag) === -1) return;
+        var d = gsc.datos[k.kw.toLowerCase()];
+        if (!d || !d[pais] || !d[pais][mes]) return;
+        suma += d[pais][mes][0]; n++; vistas[k.kw] = 1;
+      });
+      puntos.push(n ? Math.round(suma / n * 100) / 100 : null);
+    });
+    for (var x in vistas) if (Object.prototype.hasOwnProperty.call(vistas, x)) cuenta++;
+    return { puntos: puntos, cuenta: cuenta };
+  }
+
+  // --- panel 3: tags -------------------------------------------------------
+  function panelTags(m) {
+    var p = el("div", "panel");
+    var h = el("header");
+    h.appendChild(el("p", "antetitulo", "Por tag · " + m.nombre));
+    h.appendChild(el("h2", null, "Qué camino va mejor"));
+    h.appendChild(el("p", "sub", "Los tags son los del proyecto de Semrush. Pulsa un tag para filtrar las keywords de abajo."));
+    p.appendChild(h);
+
+    if (!m.tags.length) { p.appendChild(el("p", "vacio", "Este mercado no tiene keywords etiquetadas.")); return p; }
+
+    var maxVol = Math.max.apply(null, m.tags.map(function (t) { return t.vol; }));
+    var env = el("div", "envoltura-tabla");
+    var tb = el("table", "tabla");
+    tb.appendChild(cabeceraTabla([
+      ["Tag", ""], ["Keywords", "n"], ["Top 10", "n"], ["Pos. feb", "n"],
+      ["Pos. hoy", "n"], ["Salto", "n"], ["Volumen", "n"], ["", ""]
+    ]));
+    var cuerpo = el("tbody");
+    m.tags.forEach(function (t) {
+      var tr = el("tr");
+      var c0 = el("td", "kw");
+      var a = el("a", null, t.tag);
+      a.href = "#"; a.addEventListener("click", function (ev) {
+        ev.preventDefault(); filtro.tag = t.tag; pinta();
+        var dest = document.getElementById("keywords"); if (dest) dest.scrollIntoView({ behavior: "smooth" });
+      });
+      c0.appendChild(a);
+      if (t.nuevas) { var n = el("span", "nueva", t.nuevas + " nuevas"); c0.appendChild(n); }
+      tr.appendChild(c0);
+      tr.appendChild(el("td", "n", t.kw));
+      tr.appendChild(el("td", "n", t.enTop10));
+      tr.appendChild(el("td", "n", t.posIni === null ? "—" : t.posIni));
+      tr.appendChild(el("td", "n", t.posFin === null ? "—" : t.posFin));
+      tr.appendChild(celdaSalto(t.salto));
+      tr.appendChild(el("td", "n", t.vol.toLocaleString("es-ES")));
+      var cb = el("td");
+      var b = el("div", "barra"); var i = el("i");
+      i.style.width = Math.round(t.vol / maxVol * 100) + "%";
+      b.appendChild(i); cb.appendChild(b); tr.appendChild(cb);
+      cuerpo.appendChild(tr);
+    });
+    tb.appendChild(cuerpo);
+    env.appendChild(tb);
+    p.appendChild(env);
+    p.appendChild(el("p", "sub", "«Pos. feb» y «Pos. hoy» son de Semrush y solo promedian las keywords que ya se seguían en cada fecha, por eso un tag recién creado sale sin dato de febrero."));
+    return p;
+  }
+
+  // --- panel 4: keywords ---------------------------------------------------
+  function panelKeywords(m) {
+    var p = el("div", "panel"); p.id = "keywords";
+    var h = el("header");
+    h.appendChild(el("p", "antetitulo", "Detalle · " + m.nombre));
+    h.appendChild(el("h2", null, "Keyword a keyword"));
+    p.appendChild(h);
+
+    var f = el("div", "filtros");
+    var busca = el("input");
+    busca.type = "search"; busca.id = "f-busca"; busca.placeholder = "Buscar keyword…";
+    busca.value = filtro.texto;
+    busca.addEventListener("input", function () { filtro.texto = busca.value; refrescaCuerpo(m); });
+    f.appendChild(busca);
+
+    var selTag = el("select"); selTag.id = "f-tag";
+    selTag.appendChild(new Option("Todos los tags", ""));
+    m.tags.forEach(function (t) { selTag.appendChild(new Option(t.tag + " (" + t.kw + ")", t.tag)); });
+    selTag.value = filtro.tag;
+    selTag.addEventListener("change", function () { filtro.tag = selTag.value; refrescaCuerpo(m); });
+    f.appendChild(selTag);
+
+    var selEstado = el("select"); selEstado.id = "f-estado";
+    [["", "Todas"], ["mejora", "Han subido"], ["baja", "Han bajado"], ["igual", "Sin cambio"],
+     ["entra", "Entran nuevas"], ["fuera", "Fuera del top 100"]].forEach(function (o) {
+      selEstado.appendChild(new Option(o[1], o[0]));
+    });
+    selEstado.value = filtro.estado;
+    selEstado.addEventListener("change", function () { filtro.estado = selEstado.value; refrescaCuerpo(m); });
+    f.appendChild(selEstado);
+
+    f.appendChild(el("span", "cuenta", ""));
+    p.appendChild(f);
+
+    var env = el("div", "envoltura-tabla");
+    var tb = el("table", "tabla"); tb.id = "tabla-kw";
+    tb.appendChild(cabeceraTabla([
+      ["", "col-abrir", null], ["Keyword", "", null], ["Pos. feb", "n", "posIni"], ["Pos. hoy", "n", "posFin"],
+      ["Salto", "n", "salto"], ["Volumen", "n", "vol"], ["Dific.", "n", "kd"], ["Mejor rival", "n", null]
+    ], m));
+    tb.appendChild(el("tbody"));
+    env.appendChild(tb);
+    p.appendChild(env);
+    setTimeout(function () { refrescaCuerpo(m); }, 0);
+    return p;
+  }
+
+  function cabeceraTabla(cols, m) {
+    var th = el("thead"), tr = el("tr");
+    cols.forEach(function (c) {
+      var t = el("th", c[1]);
+      if (c[2] && m) {
+        var b = el("button", null, c[0] + (filtro.orden === c[2] ? (filtro.asc ? " ↑" : " ↓") : ""));
+        b.addEventListener("click", function () {
+          if (filtro.orden === c[2]) filtro.asc = !filtro.asc; else { filtro.orden = c[2]; filtro.asc = false; }
+          pinta();
+          var dest = document.getElementById("keywords"); if (dest) dest.scrollIntoView();
+        });
+        t.appendChild(b);
+      } else {
+        t.textContent = c[0];
+      }
+      tr.appendChild(t);
+    });
+    th.appendChild(tr);
+    return th;
+  }
+
+  function refrescaCuerpo(m) {
+    var tb = document.getElementById("tabla-kw");
+    if (!tb) return;
+    var cuerpo = tb.querySelector("tbody");
+    cuerpo.innerHTML = "";
+
+    var texto = filtro.texto.trim().toLowerCase();
+    var filas = m.keywords.filter(function (k) {
+      if (texto && k.kw.toLowerCase().indexOf(texto) === -1) return false;
+      if (filtro.tag && k.tags.indexOf(filtro.tag) === -1) return false;
+      if (filtro.estado) {
+        if (filtro.estado === "fuera") { if (k.estado !== "fuera" && k.estado !== "sale") return false; }
+        else if (k.estado !== filtro.estado) return false;
+      }
+      return true;
+    });
+
+    var campo = filtro.orden, asc = filtro.asc;
+    filas.sort(function (a, b) {
+      var va = a[campo], vb = b[campo];
+      if (va === null || va === undefined) return 1;
+      if (vb === null || vb === undefined) return -1;
+      return asc ? va - vb : vb - va;
+    });
+
+    var cuenta = document.querySelector("#keywords .cuenta");
+    if (cuenta) cuenta.textContent = filas.length + " de " + m.keywords.length + (filtro.tag ? " · tag «" + filtro.tag + "»" : "");
+
+    if (!filas.length) {
+      var tr0 = el("tr"); var td0 = el("td", "vacio", "Ninguna keyword con esos filtros.");
+      td0.colSpan = 8; tr0.appendChild(td0); cuerpo.appendChild(tr0); return;
+    }
+
+    filas.slice(0, 400).forEach(function (k) {
+      var tr = el("tr");
+      tr.appendChild(celdaAbrir(k, m, tr));
+      var c0 = el("td", "kw");
+      if (k.url) {
+        var a = el("a", null, k.kw);
+        a.href = k.url; a.target = "_blank"; a.rel = "noopener";
+        c0.appendChild(a);
+      } else {
+        c0.appendChild(document.createTextNode(k.kw));
+      }
+      if (k.nueva) c0.appendChild(el("span", "nueva", "alta " + mesDeAlta(k.alta)));
+      if (k.tags.length) {
+        var tags = el("div", "etiquetas");
+        k.tags.forEach(function (t) { tags.appendChild(el("span", "etiqueta", t)); });
+        c0.appendChild(tags);
+      }
+      tr.appendChild(c0);
+
+      tr.appendChild(celdaPos(k.posIni, k.nueva ? "sin seguir" : "fuera"));
+      tr.appendChild(celdaPos(k.posFin, "fuera"));
+      tr.appendChild(celdaSalto(k.salto, k.estado));
+      tr.appendChild(el("td", "n", k.vol ? k.vol.toLocaleString("es-ES") : "—"));
+      tr.appendChild(el("td", "n", k.kd === null || k.kd === undefined ? "—" : k.kd));
+
+      var mejor = null, quien = "";
+      for (var d in k.rivales) {
+        if (!Object.prototype.hasOwnProperty.call(k.rivales, d)) continue;
+        var v = k.rivales[d];
+        if (v && (mejor === null || v < mejor)) { mejor = v; quien = d; }
+      }
+      var cr = el("td", "n");
+      if (mejor === null) { cr.appendChild(el("span", "pos-fuera", "—")); }
+      else {
+        cr.appendChild(document.createTextNode(String(mejor)));
+        var q = el("div"); q.style.fontSize = "10px"; q.style.color = "var(--tinta-2)";
+        q.textContent = quien.replace(/\.(com|es)$/, "");
+        cr.appendChild(q);
+      }
+      tr.appendChild(cr);
+      cuerpo.appendChild(tr);
+    });
+
+    if (filas.length > 400) {
+      var tr1 = el("tr");
+      var td1 = el("td", "vacio", "Se muestran las 400 primeras de " + filas.length + ". Afina con el buscador o los filtros.");
+      td1.colSpan = 8; tr1.appendChild(td1); cuerpo.appendChild(tr1);
+    }
+  }
+
+  function celdaAbrir(k, m, tr) {
+    var td = el("td", "col-abrir");
+    var b = el("button", "desplegar");
+    b.type = "button";
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-label", "Ver la evolución de " + k.kw);
+    b.title = "Ver la evolución mes a mes";
+
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 10 10");
+    svg.setAttribute("aria-hidden", "true");
+    var pa = document.createElementNS(ns, "path");
+    pa.setAttribute("d", "M3.5 1.5 L7 5 L3.5 8.5");
+    pa.setAttribute("fill", "none");
+    pa.setAttribute("stroke", "currentColor");
+    pa.setAttribute("stroke-width", "1.8");
+    pa.setAttribute("stroke-linecap", "round");
+    pa.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(pa);
+    b.appendChild(svg);
+
+    b.addEventListener("click", function () {
+      if (b.getAttribute("aria-expanded") === "true") {
+        var sig = tr.nextSibling;
+        if (sig && sig.className === "detalle") sig.parentNode.removeChild(sig);
+        b.setAttribute("aria-expanded", "false");
+        return;
+      }
+      var fila = el("tr", "detalle");
+      var celda = el("td");
+      celda.colSpan = 8;
+      celda.appendChild(detalleKeyword(k, m));
+      fila.appendChild(celda);
+      tr.parentNode.insertBefore(fila, tr.nextSibling);
+      b.setAttribute("aria-expanded", "true");
+    });
+
+    td.appendChild(b);
+    return td;
+  }
+
+  // La grafica es la de Semrush, que es la posicion que se mira a diario. Para
+  // las keywords que entraron tarde en el seguimiento, Semrush arranca vacia:
+  // ahi Search Console es lo unico que sabe de donde veniamos, y esta a un clic.
+  function detalleKeyword(k, m) {
+    var caja = el("div", "detalle-kw");
+    caja.appendChild(el("h3", null, k.kw));
+
+    var res = el("div", "resumen");
+    function dato(valor, etiqueta) {
+      var d = el("div");
+      d.appendChild(el("b", null, valor));
+      d.appendChild(document.createTextNode(etiqueta));
+      return d;
+    }
+    res.appendChild(dato(k.posFin === null ? ">100" : k.posFin, "posición hoy, Semrush"));
+    res.appendChild(dato(k.posIni === null ? (k.nueva ? "no se seguía" : ">100") : k.posIni, "en febrero, Semrush"));
+    res.appendChild(dato(k.vol ? k.vol.toLocaleString("es-ES") : "—", "búsquedas al mes"));
+
+    // Semrush: una foto del ultimo rastreo de cada mes.
+    var hitos = m.hitos || [];
+    var semrush = (k.hist && k.hist.some(function (v) { return v !== null; })) ? k.hist : null;
+    var mejorS = null, mejorSf = "";
+    if (semrush) {
+      semrush.forEach(function (v, i) {
+        if (v !== null && (mejorS === null || v < mejorS)) { mejorS = v; mejorSf = hitos[i]; }
+      });
+      res.appendChild(dato(mejorS, "mejor posición, " + MESES[mejorSf.slice(4, 6)] + " " + mejorSf.slice(0, 4)));
+    }
+
+    // Search Console: media mensual ponderada por impresiones.
+    var pais = PAIS[m.cod];
+    var serieG = (gsc && gsc.datos[k.kw.toLowerCase()]) ? gsc.datos[k.kw.toLowerCase()][pais] : null;
+    var puntosG = null, clics = 0, imp = 0;
+    if (serieG) {
+      puntosG = [];
+      gsc.meses.forEach(function (mes) {
+        var v = serieG[mes];
+        if (v) { puntosG.push(v[0]); imp += v[1]; clics += v[2]; } else { puntosG.push(null); }
+      });
+      if (!puntosG.some(function (v) { return v !== null; })) puntosG = null;
+    }
+    if (puntosG) {
+      res.appendChild(dato(clics.toLocaleString("es-ES"), "clics acumulados"));
+      res.appendChild(dato(imp.toLocaleString("es-ES"), "impresiones"));
+    }
+    caja.appendChild(res);
+
+    if (!semrush && !puntosG) {
+      caja.appendChild(el("p", "vacio",
+        "Ni Semrush ni Search Console tienen histórico de esta keyword en " + m.nombre + ". " +
+        "Suele significar que nunca hemos llegado a aparecer."));
+      return caja;
+    }
+
+    var fuentes = el("div", "fuentes-kw");
+    var lienzo = el("div");
+    var botones = {};
+
+    function pinta(cual) {
+      lienzo.innerHTML = "";
+      Object.keys(botones).forEach(function (n) {
+        botones[n].setAttribute("aria-pressed", n === cual ? "true" : "false");
+      });
+      if (cual === "semrush") {
+        lienzo.appendChild(lineas(
+          hitos,
+          [{ nombre: "Posición", valores: semrush, color: color("--s1"), nuestro: true }],
+          "", function (f) { return MESES[f.slice(4, 6)]; }, true, null,
+          { W: 900, H: 210, ML: 42, MR: 104, MT: 14, MB: 30 }
+        ));
+        lienzo.appendChild(el("p", "sub",
+          "Posición en Semrush el último día que rastreó de cada mes, de " +
+          MESES[hitos[0].slice(4, 6)] + " a " + MESES[hitos[hitos.length - 1].slice(4, 6)] + ". " +
+          "Cuanto más arriba, mejor. Es la foto de un día concreto, así que un mal día puntual se nota; " +
+          "los tramos sin línea son meses en los que la keyword no estaba en seguimiento o no entraba en el top 100."));
+      } else {
+        lienzo.appendChild(lineas(
+          gsc.meses,
+          [{ nombre: "Posición", valores: puntosG, color: color("--s2"), nuestro: true }],
+          "", mesCorto, true,
+          { indice: gsc.meses.indexOf("2026-02"), texto: "empezamos" },
+          { W: 900, H: 210, ML: 42, MR: 104, MT: 14, MB: 30 }
+        ));
+        lienzo.appendChild(el("p", "sub",
+          "Media mensual de Search Console, de " + mesLargo(gsc.meses[0]) + " a " +
+          mesLargo(gsc.meses[gsc.meses.length - 1]) + ", ponderada por impresiones. " +
+          "Llega más atrás que Semrush y es más estable, pero no es el mismo número: mezcla móvil y escritorio."));
+      }
+    }
+
+    function anade(id, texto, activo) {
+      var b = el("button", null, texto);
+      b.type = "button";
+      b.setAttribute("aria-pressed", activo ? "true" : "false");
+      b.addEventListener("click", function () { pinta(id); });
+      botones[id] = b;
+      fuentes.appendChild(b);
+    }
+
+    var inicial = semrush ? "semrush" : "gsc";
+    if (semrush) anade("semrush", "Semrush", inicial === "semrush");
+    if (puntosG) anade("gsc", "Search Console", inicial === "gsc");
+    if (Object.keys(botones).length > 1) caja.appendChild(fuentes);
+    caja.appendChild(lienzo);
+    pinta(inicial);
+
+    if (!semrush) {
+      caja.appendChild(el("p", "sub",
+        "Semrush no tiene histórico de esta keyword: entró en el seguimiento más tarde."));
+    }
+    return caja;
+  }
+
+  function mesDeAlta(a) { return a ? MESES[a.slice(4, 6)] + " " + a.slice(2, 4) : ""; }
+
+  function celdaPos(v, vacio) {
+    var td = el("td", "n");
+    if (v === null || v === undefined) td.appendChild(el("span", "pos-fuera", vacio === "sin seguir" ? "—" : ">100"));
+    else td.textContent = v;
+    return td;
+  }
+
+  function celdaSalto(v, estado) {
+    var td = el("td", "n");
+    if (v === null || v === undefined) {
+      var txt = estado === "entra" ? "entra" : (estado === "sale" ? "sale" : "—");
+      td.appendChild(el("span", "delta x", txt));
+      return td;
+    }
+    var clase = v > 0 ? "delta s" : (v < 0 ? "delta b" : "delta x");
+    td.appendChild(el("span", clase, (v > 0 ? "+" : "") + v));
+    return td;
+  }
+
+  function leyenda(series) {
+    var l = el("div", "leyenda");
+    series.forEach(function (s) {
+      var sp = el("span");
+      var i = el("i"); i.style.background = s.color; i.style.height = s.nuestro ? "4px" : "3px";
+      sp.appendChild(i);
+      sp.appendChild(document.createTextNode(s.nombre + (s.nuestro ? " (nosotros)" : "")));
+      l.appendChild(sp);
+    });
+    return l;
+  }
+
+  // --- grafica de lineas en SVG -------------------------------------------
+  function lineas(etiquetas, series, sufijo, fmtX, invertir, marca, opts) {
+    opts = opts || {};
+    var env = el("div", "grafica");
+    var W = opts.W || 960, H = opts.H || 320, ML = opts.ML || 48,
+        MR = opts.MR || 130, MT = opts.MT || 16, MB = opts.MB || 34;
+    var ancho = W - ML - MR, alto = H - MT - MB;
+
+    var todos = [];
+    series.forEach(function (s) { s.valores.forEach(function (v) { if (v !== null && v !== undefined) todos.push(v); }); });
+    if (!todos.length) return el("p", "vacio", "Sin datos para este tramo.");
+    var min = Math.min.apply(null, todos), max = Math.max.apply(null, todos);
+    if (invertir) { var t = min; min = max; max = t; }
+    var lo = Math.min(min, max), hi = Math.max(min, max);
+    var pad = (hi - lo) * 0.12 || 1;
+    // En un eje de posiciones el mejor valor posible es 1: un eje que empieza
+    // en 0 promete un puesto que no existe.
+    lo = Math.max(invertir ? 1 : 0, lo - pad); hi = hi + pad;
+
+    function x(i) { return ML + (etiquetas.length === 1 ? ancho / 2 : i * ancho / (etiquetas.length - 1)); }
+    function y(v) {
+      var frac = (v - lo) / (hi - lo);
+      return invertir ? MT + frac * alto : MT + alto - frac * alto;
+    }
+
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+    function nodo(tipo, attrs) {
+      var n = document.createElementNS(ns, tipo);
+      for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]);
+      return n;
+    }
+
+    var tinta2 = color("--tinta-2"), niebla = color("--niebla");
+
+    // rejilla y eje Y
+    var pasos = 4;
+    for (var g = 0; g <= pasos; g++) {
+      var val = lo + (hi - lo) * g / pasos;
+      var yy = y(val);
+      svg.appendChild(nodo("line", { x1: ML, y1: yy, x2: ML + ancho, y2: yy, stroke: niebla, "stroke-width": 1 }));
+      var et = nodo("text", { x: ML - 8, y: yy + 4, "text-anchor": "end", fill: tinta2, "font-size": 11, "font-family": "inherit" });
+      et.textContent = (Math.round(val * 10) / 10) + sufijo;
+      svg.appendChild(et);
+    }
+
+    // eje X
+    var cada = Math.max(1, Math.ceil(etiquetas.length / 8));
+    etiquetas.forEach(function (e, i) {
+      if (i % cada !== 0 && i !== etiquetas.length - 1) return;
+      var tx = nodo("text", { x: x(i), y: H - 12, "text-anchor": "middle", fill: tinta2, "font-size": 11, "font-family": "inherit" });
+      tx.textContent = fmtX(e);
+      svg.appendChild(tx);
+    });
+
+    // Marca vertical: el mes en que empezamos a trabajar. Sin ella, el lector
+    // no sabe que parte de la serie es «antes» y que parte es «despues».
+    if (marca && marca.indice >= 0 && marca.indice < etiquetas.length) {
+      var mx = x(marca.indice);
+      svg.appendChild(nodo("line", { x1: mx, y1: MT, x2: mx, y2: MT + alto,
+        stroke: color("--ways"), "stroke-width": 2, "stroke-dasharray": "5 4" }));
+      var mt = nodo("text", { x: mx + 6, y: MT + 12, fill: color("--sendero"),
+        "font-size": 11, "font-weight": 700, "font-family": "inherit" });
+      mt.textContent = marca.texto;
+      svg.appendChild(mt);
+    }
+
+    // series
+    var etiquetasFin = [];
+    series.forEach(function (s) {
+      var d = "", abierto = false, ultimo = -1;
+      s.valores.forEach(function (v, i) {
+        if (v === null || v === undefined) { abierto = false; return; }
+        d += (abierto ? " L" : " M") + x(i) + "," + y(v);
+        abierto = true; ultimo = i;
+      });
+      if (!d) return;
+      svg.appendChild(nodo("path", {
+        d: d.trim(), fill: "none", stroke: s.color,
+        "stroke-width": s.nuestro ? 3 : 2, "stroke-linejoin": "round", "stroke-linecap": "round",
+        "stroke-dasharray": s.nuestro ? "" : "1 0"
+      }));
+      if (ultimo >= 0) {
+        var vf = s.valores[ultimo];
+        svg.appendChild(nodo("circle", { cx: x(ultimo), cy: y(vf), r: s.nuestro ? 5 : 4, fill: s.color,
+          stroke: color("--papel"), "stroke-width": 2 }));
+        etiquetasFin.push({
+          x: x(ultimo) + 10, y: y(vf), color: s.color, nuestro: s.nuestro,
+          texto: s.nombre.replace(/\.(com|es)$/, "") + " " + (Math.round(vf * 10) / 10) + sufijo
+        });
+      }
+    });
+
+    // Etiqueta directa al final de cada linea: es lo que da identidad cuando
+    // dos series tienen colores que un ojo daltonico no separa. Por eso, si se
+    // pisan, se apartan en vez de dejar que se solapen.
+    etiquetasFin.sort(function (a, b) { return a.y - b.y; });
+    var MIN = 14;
+    for (var e = 1; e < etiquetasFin.length; e++) {
+      if (etiquetasFin[e].y - etiquetasFin[e - 1].y < MIN) {
+        etiquetasFin[e].y = etiquetasFin[e - 1].y + MIN;
+      }
+    }
+    var desborde = etiquetasFin.length ? etiquetasFin[etiquetasFin.length - 1].y - (MT + alto) : 0;
+    if (desborde > 0) etiquetasFin.forEach(function (t) { t.y -= desborde; });
+    etiquetasFin.forEach(function (t) {
+      var lab = nodo("text", { x: t.x, y: t.y + 4, fill: t.color,
+        "font-size": 11, "font-weight": t.nuestro ? 700 : 600, "font-family": "inherit" });
+      lab.textContent = t.texto;
+      svg.appendChild(lab);
+    });
+
+    // capa de lectura
+    var foco = nodo("line", { x1: 0, y1: MT, x2: 0, y2: MT + alto, stroke: tinta2, "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0 });
+    svg.appendChild(foco);
+    var caja = nodo("g", { opacity: 0 });
+    var cajaFondo = nodo("rect", { rx: 7, fill: color("--papel"), stroke: niebla, "stroke-width": 1 });
+    caja.appendChild(cajaFondo);
+    svg.appendChild(caja);
+
+    var zona = nodo("rect", { x: ML, y: MT, width: ancho, height: alto, fill: "transparent" });
+    svg.appendChild(zona);
+
+    zona.addEventListener("mousemove", function (ev) {
+      var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      var loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      var i = Math.round((loc.x - ML) / (ancho / Math.max(1, etiquetas.length - 1)));
+      i = Math.max(0, Math.min(etiquetas.length - 1, i));
+      foco.setAttribute("x1", x(i)); foco.setAttribute("x2", x(i)); foco.setAttribute("opacity", 1);
+
+      while (caja.childNodes.length > 1) caja.removeChild(caja.lastChild);
+      var filas = [fmtX(etiquetas[i])];
+      series.forEach(function (s) {
+        var v = s.valores[i];
+        if (v !== null && v !== undefined) filas.push(s.nombre.replace(/\.(com|es)$/, "") + ": " + (Math.round(v * 100) / 100) + sufijo);
+      });
+      var anchoCaja = 0;
+      filas.forEach(function (txt, n) {
+        var t = nodo("text", { "font-size": 11, "font-family": "inherit", "font-weight": n === 0 ? 700 : 400,
+          fill: color("--tinta") });
+        t.textContent = txt;
+        caja.appendChild(t);
+        anchoCaja = Math.max(anchoCaja, txt.length * 6.1);
+      });
+      var hCaja = filas.length * 15 + 10;
+      var px = x(i) + 12, py = MT + 10;
+      if (px + anchoCaja + 16 > W) px = x(i) - anchoCaja - 26;
+      cajaFondo.setAttribute("x", px - 8); cajaFondo.setAttribute("y", py - 14);
+      cajaFondo.setAttribute("width", anchoCaja + 18); cajaFondo.setAttribute("height", hCaja);
+      var n2 = 0;
+      Array.prototype.forEach.call(caja.childNodes, function (c) {
+        if (c.tagName !== "text") return;
+        c.setAttribute("x", px); c.setAttribute("y", py + n2 * 15); n2++;
+      });
+      caja.setAttribute("opacity", 1);
+    });
+    zona.addEventListener("mouseleave", function () { foco.setAttribute("opacity", 0); caja.setAttribute("opacity", 0); });
+
+    env.appendChild(svg);
+    return env;
+  }
+})();
+</script>

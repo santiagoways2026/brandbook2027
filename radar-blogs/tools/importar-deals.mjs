@@ -62,13 +62,36 @@ function detectaSeparador (texto) {
   return puntos > comas ? ';' : ','
 }
 
-const filas = analiza(await readFile(resolve(ruta), 'utf8'))
-if (!filas.length) { console.error('El CSV está vacío.'); process.exit(1) }
+// Dos entradas, misma lógica: un CSV exportado a mano, o un JSON con los deals
+// tal como los devuelve el conector de Zoho por MCP (un array de objetos). Lo
+// segundo evita la exportación manual cuando el conector está disponible.
 
-const cabeceras = filas[0].map((c) => c.trim())
+const bruto = await readFile(resolve(ruta), 'utf8')
+let cabeceras
+let filas
+
+if (ruta.toLowerCase().endsWith('.json')) {
+  const doc = JSON.parse(bruto)
+  const registros = Array.isArray(doc) ? doc : (doc.data || doc.deals || doc.records)
+  if (!Array.isArray(registros) || !registros.length) {
+    console.error('El JSON tiene que ser un array de deals, o un objeto con "data", "deals" o "records".')
+    process.exit(1)
+  }
+  // La unión de claves: Zoho omite los campos vacíos en unos registros y no en otros.
+  cabeceras = [...new Set(registros.flatMap((r) => Object.keys(r)))]
+  filas = [cabeceras, ...registros.map((r) => cabeceras.map((c) => {
+    const v = r[c]
+    if (v === null || v === undefined) return ''
+    return typeof v === 'object' ? (v.name ?? v.id ?? JSON.stringify(v)) : String(v)
+  }))]
+} else {
+  filas = analiza(bruto)
+  if (!filas.length) { console.error('El archivo está vacío.'); process.exit(1) }
+  cabeceras = filas[0].map((c) => c.trim())
+}
 
 if (soloColumnas) {
-  console.log('Columnas del CSV (' + cabeceras.length + '):\n')
+  console.log('Campos encontrados (' + cabeceras.length + '):\n')
   cabeceras.forEach((c, i) => console.log('  ' + String(i).padStart(3) + '  ' + c))
   console.log('\nPon los nombres que toquen en el bloque "zoho" de datos/config.json.')
   process.exit(0)
@@ -210,7 +233,7 @@ await writeFile(join(DATOS, 'deals.json'), JSON.stringify(salida) + '\n')
 
 const ingresos = salida.filas.reduce((a, f) => a + f[5], 0)
 console.log('deals.json escrito con atribución real.\n')
-console.log('  deals en el CSV        ' + cuenta.total)
+console.log('  deals en el archivo    ' + cuenta.total)
 console.log('  ganados                ' + cuenta.ganados)
 console.log('  atribuidos a una página ' + cuenta.atribuidos)
 console.log('  sin URL                ' + cuenta.sinUrl)

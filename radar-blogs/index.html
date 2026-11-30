@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de blogs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="radar.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <div>
+      <p class="antetitulo">Santiago Ways</p>
+      <h1 class="cabecera__titulo">radar de <span class="sw">blogs</span></h1>
+    </div>
+    <div class="cabecera__estado" id="estado">
+      <p class="dato-pie">Cargando datos…</p>
+    </div>
+  </div>
+</header>
+
+<nav class="filtros" aria-label="Filtros">
+  <div class="contenedor filtros__fila">
+    <div class="campo">
+      <label class="campo__etiqueta" for="f-seccion">Sección</label>
+      <select class="campo__control" id="f-seccion"></select>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="f-idioma">Idioma</label>
+      <select class="campo__control" id="f-idioma"></select>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="f-periodo">Periodo</label>
+      <select class="campo__control" id="f-periodo"></select>
+    </div>
+    <div class="campo campo--crece">
+      <label class="campo__etiqueta" for="f-buscar">Buscar página</label>
+      <input class="campo__control" id="f-buscar" type="search" placeholder="palabra del título o de la URL" autocomplete="off">
+    </div>
+    <div class="campo campo--tema">
+      <label class="campo__etiqueta" for="f-tema">Tema</label>
+      <button class="campo__control boton-tema" id="f-tema" type="button" aria-pressed="false">Claro</button>
+    </div>
+  </div>
+</nav>
+
+<main class="contenedor">
+
+  <div class="pestanas" role="tablist" aria-label="Vistas">
+    <button class="pestana" role="tab" id="t-resumen" aria-controls="v-resumen" aria-selected="true">Resumen</button>
+    <button class="pestana" role="tab" id="t-paginas" aria-controls="v-paginas" aria-selected="false">Páginas</button>
+    <button class="pestana" role="tab" id="t-redisenos" aria-controls="v-redisenos" aria-selected="false">Rediseños</button>
+  </div>
+
+  <!-- ───────────────────────── Resumen ───────────────────────── -->
+  <section class="vista" id="v-resumen" role="tabpanel" aria-labelledby="t-resumen">
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="bloque">
+      <div class="bloque__cabecera">
+        <h2 class="bloque__titulo">Evolución por sección</h2>
+        <p class="bloque__nota">Usuarios y deals mes a mes. Cada sección en su propio gráfico: las escalas no son comparables entre sí.</p>
+      </div>
+      <div class="rejilla-secciones" id="rejilla-secciones"></div>
+    </section>
+
+    <section class="bloque">
+      <div class="bloque__cabecera">
+        <h2 class="bloque__titulo">Reparto por idioma</h2>
+        <p class="bloque__nota">Usuarios e ingresos estimados del filtro activo, repartidos entre los cinco idiomas.</p>
+      </div>
+      <div class="tarjeta" id="reparto-idioma"></div>
+    </section>
+
+    <section class="bloque">
+      <div class="bloque__cabecera">
+        <h2 class="bloque__titulo">Reparto por dispositivo</h2>
+        <p class="bloque__nota">Sesiones por tipo de dispositivo.</p>
+      </div>
+      <div class="tarjeta" id="reparto-dispositivo"></div>
+    </section>
+
+  </section>
+
+  <!-- ───────────────────────── Páginas ───────────────────────── -->
+  <section class="vista vista--oculta" id="v-paginas" role="tabpanel" aria-labelledby="t-paginas">
+    <div class="tabla-info">
+      <p class="dato-pie" id="tabla-resumen"></p>
+      <button class="boton boton--suave" id="descargar-csv" type="button">Descargar CSV</button>
+    </div>
+    <div class="tabla-marco">
+      <table class="tabla" id="tabla">
+        <thead><tr id="tabla-cabecera"></tr></thead>
+        <tbody id="tabla-cuerpo"></tbody>
+      </table>
+    </div>
+    <p class="dato-pie" id="tabla-pie"></p>
+  </section>
+
+  <!-- ─────────────────────── Rediseños ─────────────────────── -->
+  <section class="vista vista--oculta" id="v-redisenos" role="tabpanel" aria-labelledby="t-redisenos">
+    <div class="bloque__cabecera">
+      <h2 class="bloque__titulo">Antes y después del rediseño</h2>
+      <p class="bloque__nota" id="redisenos-nota"></p>
+    </div>
+    <div id="redisenos"></div>
+  </section>
+
+  <footer class="pie">
+    <h2 class="pie__titulo">De dónde sale cada número</h2>
+    <div class="pie__rejilla" id="metodologia"></div>
+  </footer>
+
+</main>
+
+<div class="globo" id="globo" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="radar.js"></script>
+</body>
+</html>

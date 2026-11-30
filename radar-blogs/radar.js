@@ -1,0 +1,922 @@
+/* ============================================================
+   Radar de blogs · Santiago Ways
+   Lee los cuatro archivos de datos/ y pinta el panel.
+   No toca red ni guarda nada: todo lo que ves sale de datos/.
+   ============================================================ */
+
+// ── Carga ──────────────────────────────────────────────────
+// En el repositorio los datos se piden a datos/*.json.
+// En el HTML de una sola pieza (tools/empaquetar.mjs) vienen
+// ya incrustados en window.__RADAR__.
+
+const ARCHIVOS = ['paginas', 'metricas', 'metricas-diarias', 'deals', 'config']
+
+async function cargar () {
+  if (window.__RADAR__) return window.__RADAR__
+  const pares = await Promise.all(ARCHIVOS.map(async (n) => {
+    try {
+      const r = await fetch('datos/' + n + '.json', { cache: 'no-store' })
+      return [n, r.ok ? await r.json() : null]
+    } catch { return [n, null] }
+  }))
+  return Object.fromEntries(pares)
+}
+
+// ── Formato ────────────────────────────────────────────────
+
+const nf0 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 })
+const nf1 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 })
+const nfEuro = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
+
+const num = (v) => nf0.format(Math.round(v || 0))
+const dec = (v) => (v >= 10 || v === 0 ? nf0.format(Math.round(v)) : nf1.format(v))
+const euro = (v) => nfEuro.format(Math.round(v || 0))
+const pct = (v) => nf1.format((v || 0) * 100) + ' %'
+
+function compacto (v) {
+  const a = Math.abs(v)
+  if (a >= 1000000) return nf1.format(v / 1000000) + ' M'
+  if (a >= 10000) return nf0.format(v / 1000) + ' k'
+  if (a >= 1000) return nf1.format(v / 1000) + ' k'
+  return nf0.format(v)
+}
+
+function duracion (seg) {
+  if (!seg) return '0:00'
+  const m = Math.floor(seg / 60)
+  const s = Math.round(seg % 60)
+  return m + ':' + String(s).padStart(2, '0')
+}
+
+const MESES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+const mesCorto = (clave) => MESES_CORTO[Number(clave.slice(5, 7)) - 1] || clave
+const fechaLarga = (iso) => {
+  const d = new Date(iso + 'T12:00:00')
+  return d.getDate() + ' ' + MESES_CORTO[d.getMonth()] + ' ' + d.getFullYear()
+}
+const diaCorto = (iso) => Number(iso.slice(8, 10)) + ' ' + MESES_CORTO[Number(iso.slice(5, 7)) - 1]
+
+function escapar (s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+}
+
+// ── Estado ─────────────────────────────────────────────────
+
+const D = {}                  // los datos crudos
+const estado = {
+  seccion: 'todas',
+  idioma: 'todos',
+  periodo: 'anio',
+  buscar: '',
+  orden: { campo: 'usuarios', sentido: -1 },
+  abiertas: new Set(),
+  vista: 'resumen'
+}
+
+const COLOR = {
+  usuarios: 'var(--serie-1)',
+  sesiones: 'var(--serie-2)',
+  deals: 'var(--serie-2)',
+  ingresos: 'var(--serie-1)',
+  dispositivo: ['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)']
+}
+
+// ── Índice de métricas ─────────────────────────────────────
+// Las filas vienen en formato columnar: [pagina, idioma, mes, ...valores].
+// Montamos un índice por página para no recorrer todo en cada repintado.
+
+let MET = null
+
+function indexar (m) {
+  if (!m || !m.filas) return null
+  const claves = m.claves
+  const porPagina = new Map()
+
+  for (const fila of m.filas) {
+    const idPagina = m.paginas[fila[0]]
+    const v = {}
+    claves.forEach((c, i) => { v[c] = fila[3 + i] || 0 })
+
+    if (!porPagina.has(idPagina)) porPagina.set(idPagina, [])
+    porPagina.get(idPagina).push({ idioma: m.idiomas[fila[1]], mes: m.meses[fila[2]], ...v })
+  }
+  return { ...m, porPagina }
+}
+
+// ── Modelo de ingresos ─────────────────────────────────────
+// GA4 sabe qué página trajo al usuario y cuántas conversiones
+// dejó. Way Ops sabe cuántos deals se cerraron de verdad y por
+// cuánto dinero. Ninguna de las dos sabe las dos cosas, así que
+// se reparten los deals reales de cada mes e idioma entre las
+// páginas, en proporción a sus conversiones de GA4.
+
+const cacheFactor = new Map()
+
+function factorYTicket (mes, idioma) {
+  const k = mes + '|' + idioma
+  if (cacheFactor.has(k)) return cacheFactor.get(k)
+
+  const mesWO = D.deals && D.deals.meses ? D.deals.meses[mes] : null
+  const sitio = D.metricas.leadsSitio ? D.metricas.leadsSitio[mes] : null
+  let r = { factor: 0, ticket: 0, hayDeals: false }
+
+  if (mesWO && mesWO.deals > 0 && sitio && sitio.total > 0) {
+    // El denominador son los leads de TODO el sitio, no solo los del catálogo.
+    // Así estas páginas se llevan la parte de deals que les corresponde por su
+    // peso en los leads, y no el 100 % de lo que vendió la empresa.
+    const celdaWO = mesWO.idiomas && mesWO.idiomas[idioma]
+    if (celdaWO && celdaWO.deals > 0 && sitio[idioma] > 0) {
+      r = { factor: celdaWO.deals / sitio[idioma], ticket: celdaWO.ingresos / celdaWO.deals, hayDeals: true }
+    } else {
+      r = { factor: mesWO.deals / sitio.total, ticket: mesWO.ingresos / mesWO.deals, hayDeals: true }
+    }
+  }
+  cacheFactor.set(k, r)
+  return r
+}
+
+function monetizar (registro) {
+  const { factor, ticket } = factorYTicket(registro.mes, registro.idioma)
+  const deals = (registro.conversiones || 0) * factor
+  return { deals, ingresos: deals * ticket }
+}
+
+// ── Agregación ─────────────────────────────────────────────
+
+const VACIO = () => ({
+  usuarios: 0, sesiones: 0, segundos: 0, conversiones: 0,
+  deals: 0, ingresos: 0, movil: 0, escritorio: 0, tablet: 0
+})
+
+function sumar (acc, r) {
+  acc.usuarios += r.usuarios || 0
+  acc.sesiones += r.sesiones || 0
+  acc.segundos += (r.duracion || 0) * (r.sesiones || 0)
+  acc.conversiones += r.conversiones || 0
+  acc.movil += r.movil || 0
+  acc.escritorio += r.escritorio || 0
+  acc.tablet += r.tablet || 0
+  const m = monetizar(r)
+  acc.deals += m.deals
+  acc.ingresos += m.ingresos
+  return acc
+}
+
+const duracionMedia = (acc) => (acc.sesiones ? acc.segundos / acc.sesiones : 0)
+const conversion = (acc) => (acc.sesiones ? acc.conversiones / acc.sesiones : 0)
+
+function mesesDelPeriodo () {
+  const todos = MET.meses
+  if (estado.periodo === 'anio') return todos
+  if (estado.periodo === 'trimestre') return todos.slice(-3)
+  if (estado.periodo === 'mes') return todos.slice(-1)
+  return todos.filter((m) => m === estado.periodo)
+}
+
+function registrosDe (idPagina, meses, idioma) {
+  const todos = MET.porPagina.get(idPagina) || []
+  return todos.filter((r) => meses.includes(r.mes) && (idioma === 'todos' || r.idioma === idioma))
+}
+
+function paginasFiltradas () {
+  const busca = estado.buscar.trim().toLowerCase()
+  return D.paginas.paginas.filter((p) => {
+    if (estado.seccion !== 'todas' && p.seccion !== estado.seccion) return false
+    if (!busca) return true
+    const enUrl = Object.values(p.urls).some((u) => u.toLowerCase().includes(busca))
+    return p.titulo.toLowerCase().includes(busca) || p.id.toLowerCase().includes(busca) || enUrl
+  })
+}
+
+function filasTabla () {
+  const meses = mesesDelPeriodo()
+  const mesesPrevios = periodoAnterior(meses)
+  return paginasFiltradas().map((p) => {
+    const acc = registrosDe(p.id, meses, estado.idioma).reduce(sumar, VACIO())
+    const prev = registrosDe(p.id, mesesPrevios, estado.idioma).reduce(sumar, VACIO())
+    return {
+      pagina: p,
+      ...acc,
+      duracion: duracionMedia(acc),
+      conversionPct: conversion(acc),
+      usuariosPrevios: prev.usuarios,
+      ingresosPrevios: prev.ingresos
+    }
+  })
+}
+
+function periodoAnterior (meses) {
+  if (!meses.length) return []
+  const i = MET.meses.indexOf(meses[0])
+  const desde = Math.max(0, i - meses.length)
+  return MET.meses.slice(desde, i)
+}
+
+// ── Gráfico de líneas ──────────────────────────────────────
+
+const ANCHO = 560
+const ALTO = 180
+const MARGEN = { arriba: 14, derecha: 12, abajo: 26, izquierda: 44 }
+
+function grLinea (opciones) {
+  const { etiquetas, series, formato = compacto, etiquetaX = (s) => s, hito = null, titulo = '' } = opciones
+  const n = etiquetas.length
+  if (!n) return '<p class="vacio">Sin datos en este periodo.</p>'
+
+  const w = ANCHO - MARGEN.izquierda - MARGEN.derecha
+  const h = ALTO - MARGEN.arriba - MARGEN.abajo
+  const maximo = Math.max(1, ...series.flatMap((s) => s.valores))
+  const tope = escalaBonita(maximo)
+  const x = (i) => MARGEN.izquierda + (n === 1 ? w / 2 : (w * i) / (n - 1))
+  const y = (v) => MARGEN.arriba + h - (h * v) / tope
+
+  let svg = '<svg class="gr" viewBox="0 0 ' + ANCHO + ' ' + ALTO + '" role="img" aria-label="' + escapar(titulo) + '">'
+
+  // Rejilla y eje Y: tres referencias, sin líneas discontinuas.
+  for (const frac of [0, 0.5, 1]) {
+    const v = tope * frac
+    svg += '<line class="gr__rejilla" x1="' + MARGEN.izquierda + '" y1="' + y(v).toFixed(1) +
+           '" x2="' + (ANCHO - MARGEN.derecha) + '" y2="' + y(v).toFixed(1) + '"/>'
+    svg += '<text class="gr__eje" x="' + (MARGEN.izquierda - 7) + '" y="' + (y(v) + 3.5).toFixed(1) +
+           '" text-anchor="end">' + escapar(formato(v)) + '</text>'
+  }
+
+  // Hito (fecha de rediseño): línea vertical continua con su etiqueta.
+  if (hito && hito.indice >= 0) {
+    const hx = x(hito.indice)
+    svg += '<line class="gr__hito" x1="' + hx.toFixed(1) + '" y1="' + MARGEN.arriba +
+           '" x2="' + hx.toFixed(1) + '" y2="' + (MARGEN.arriba + h) + '"/>'
+    const anclaje = hito.indice > n * 0.7 ? 'end' : 'start'
+    const dx = anclaje === 'end' ? -5 : 5
+    svg += '<text class="gr__hito-texto" x="' + (hx + dx).toFixed(1) + '" y="' + (MARGEN.arriba + 9) +
+           '" text-anchor="' + anclaje + '">' + escapar(hito.texto) + '</text>'
+  }
+
+  // Etiquetas del eje X: como mucho seis, para que no se pisen.
+  const paso = Math.max(1, Math.ceil(n / 6))
+  for (let i = 0; i < n; i += paso) {
+    svg += '<text class="gr__eje" x="' + x(i).toFixed(1) + '" y="' + (ALTO - 8) +
+           '" text-anchor="middle">' + escapar(etiquetaX(etiquetas[i])) + '</text>'
+  }
+
+  for (const s of series) {
+    const d = s.valores.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ')
+    const base = MARGEN.arriba + h
+    svg += '<path class="gr__area" d="' + d + ' L' + x(n - 1).toFixed(1) + ' ' + base +
+           ' L' + x(0).toFixed(1) + ' ' + base + ' Z" fill="' + s.color + '"/>'
+    svg += '<path class="gr__linea" d="' + d + '" stroke="' + s.color + '"/>'
+    if (n === 1) svg += '<circle class="gr__punto" cx="' + x(0) + '" cy="' + y(s.valores[0]).toFixed(1) + '" r="5" fill="' + s.color + '"/>'
+  }
+
+  // Capa de interacción: cruz y globo. El valor también está en la tabla.
+  svg += '<g class="gr__activo" hidden></g>'
+  svg += '<rect class="gr__zona" x="' + MARGEN.izquierda + '" y="' + MARGEN.arriba +
+         '" width="' + w + '" height="' + h + '"/>'
+  svg += '</svg>'
+
+  const datos = {
+    etiquetas, series: series.map((s) => ({ nombre: s.nombre, color: s.color, valores: s.valores })),
+    formato: opciones.formatoGlobo ? 'euro' : 'num', etiquetaX: opciones.claseX || 'mes',
+    x0: MARGEN.izquierda, x1: ANCHO - MARGEN.derecha, yArriba: MARGEN.arriba, yAbajo: MARGEN.arriba + h, tope
+  }
+  return '<div class="gr-caja" data-grafico="' + escapar(JSON.stringify(datos)) + '">' + svg + '</div>'
+}
+
+function escalaBonita (maximo) {
+  const exp = Math.pow(10, Math.floor(Math.log10(maximo)))
+  for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10]) {
+    if (maximo <= m * exp) return m * exp
+  }
+  return 10 * exp
+}
+
+// ── Barras horizontales ────────────────────────────────────
+
+function grBarras (filas, { formato = num, color = 'var(--serie-1)' } = {}) {
+  const maximo = Math.max(1, ...filas.map((f) => f.valor))
+  return '<div class="gr-barras">' + filas.map((f) => {
+    const ancho = Math.max(0.5, (f.valor / maximo) * 100)
+    const c = f.color || color
+    return '<div class="barra-fila">' +
+      '<span class="barra-fila__nombre" title="' + escapar(f.nombre) + '">' + escapar(f.nombre) + '</span>' +
+      '<span class="barra-fila__pista"><span class="barra-fila__valor" style="width:' + ancho.toFixed(1) + '%;background:' + c + '"></span></span>' +
+      '<span class="barra-fila__cifra">' + escapar(formato(f.valor)) + '</span>' +
+      '</div>'
+  }).join('') + '</div>'
+}
+
+function leyenda (items) {
+  return '<div class="leyenda">' + items.map((i) =>
+    '<span class="leyenda__item"><span class="leyenda__marca" style="background:' + i.color + '"></span>' +
+    escapar(i.nombre) + '</span>').join('') + '</div>'
+}
+
+// ── Delta ──────────────────────────────────────────────────
+
+function delta (actual, previo) {
+  if (!previo) return '<span class="delta delta--plano">sin referencia</span>'
+  const v = (actual - previo) / previo
+  const clase = Math.abs(v) < 0.005 ? 'plano' : v > 0 ? 'sube' : 'baja'
+  const signo = v > 0 ? '+' : ''
+  return '<span class="delta delta--' + clase + '">' + signo + nf1.format(v * 100) + ' %</span>'
+}
+
+// ── Pintado: KPIs ──────────────────────────────────────────
+
+function pintarKpis () {
+  const meses = mesesDelPeriodo()
+  const previos = periodoAnterior(meses)
+  const ids = paginasFiltradas().map((p) => p.id)
+  const acc = ids.flatMap((id) => registrosDe(id, meses, estado.idioma)).reduce(sumar, VACIO())
+  const prev = ids.flatMap((id) => registrosDe(id, previos, estado.idioma)).reduce(sumar, VACIO())
+
+  const tarjetas = [
+    { etiqueta: 'Usuarios', cifra: num(acc.usuarios), pie: delta(acc.usuarios, prev.usuarios) },
+    { etiqueta: 'Sesiones', cifra: num(acc.sesiones), pie: delta(acc.sesiones, prev.sesiones) },
+    { etiqueta: 'Duración media', cifra: duracion(duracionMedia(acc)), pie: 'minutos por sesión' },
+    { etiqueta: 'Conversión', cifra: pct(conversion(acc)), pie: num(acc.conversiones) + ' conversiones en GA4' },
+    { etiqueta: 'Deals', cifra: dec(acc.deals), pie: delta(acc.deals, prev.deals) },
+    { etiqueta: 'Ingresos', cifra: euro(acc.ingresos), pie: delta(acc.ingresos, prev.ingresos) }
+  ]
+
+  document.getElementById('kpis').innerHTML = tarjetas.map((t) =>
+    '<div class="kpi"><p class="kpi__etiqueta">' + escapar(t.etiqueta) + '</p>' +
+    '<div class="kpi__cifra">' + escapar(t.cifra) + '</div>' +
+    '<p class="kpi__pie">' + t.pie + '</p></div>').join('')
+}
+
+// ── Pintado: tarjetas de sección ───────────────────────────
+
+function pintarSecciones () {
+  const meses = mesesDelPeriodo()
+  const secciones = estado.seccion === 'todas'
+    ? D.paginas.secciones
+    : D.paginas.secciones.filter((s) => s.id === estado.seccion)
+
+  document.getElementById('rejilla-secciones').innerHTML = secciones.map((s) => {
+    const ids = D.paginas.paginas.filter((p) => p.seccion === s.id).map((p) => p.id)
+    const porMes = meses.map((m) => ids.flatMap((id) => registrosDe(id, [m], estado.idioma)).reduce(sumar, VACIO()))
+    const total = porMes.reduce((a, b) => {
+      a.usuarios += b.usuarios; a.deals += b.deals; a.ingresos += b.ingresos
+      a.sesiones += b.sesiones; a.conversiones += b.conversiones
+      return a
+    }, { usuarios: 0, deals: 0, ingresos: 0, sesiones: 0, conversiones: 0 })
+
+    const grUsuarios = grLinea({
+      etiquetas: meses, etiquetaX: mesCorto, titulo: 'Usuarios de ' + s.nombre,
+      series: [{ nombre: 'Usuarios', color: COLOR.usuarios, valores: porMes.map((m) => m.usuarios) }]
+    })
+    const grDeals = grLinea({
+      etiquetas: meses, etiquetaX: mesCorto, titulo: 'Deals de ' + s.nombre, formato: dec,
+      series: [{ nombre: 'Deals', color: COLOR.deals, valores: porMes.map((m) => m.deals) }]
+    })
+
+    return '<article class="tarjeta tarjeta-seccion">' +
+      '<div class="tarjeta-seccion__alto">' +
+        '<span class="tarjeta-seccion__nombre">' + escapar(s.nombre) + '</span>' +
+        '<span class="dato-pie">' + ids.length + ' páginas</span>' +
+      '</div>' +
+      '<p class="dato-pie">' + escapar(s.descripcion) + '</p>' +
+      '<div class="tarjeta-seccion__cifras">' +
+        minicifra('Usuarios', num(total.usuarios)) +
+        minicifra('Conversión', pct(total.sesiones ? total.conversiones / total.sesiones : 0)) +
+        minicifra('Deals', dec(total.deals)) +
+        minicifra('Ingresos', euro(total.ingresos)) +
+      '</div>' +
+      '<div>' + leyenda([{ nombre: 'Usuarios', color: COLOR.usuarios }]) + grUsuarios + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Deals estimados', color: COLOR.deals }]) + grDeals + '</div>' +
+      '</article>'
+  }).join('')
+}
+
+const minicifra = (etiqueta, valor) =>
+  '<div class="minicifra"><div class="minicifra__etiqueta">' + escapar(etiqueta) + '</div>' +
+  '<div class="minicifra__valor">' + escapar(valor) + '</div></div>'
+
+// ── Pintado: repartos ──────────────────────────────────────
+
+function pintarRepartos () {
+  const meses = mesesDelPeriodo()
+  const ids = paginasFiltradas().map((p) => p.id)
+
+  const porIdioma = D.paginas.idiomas.map((l) => {
+    const acc = ids.flatMap((id) => registrosDe(id, meses, l)).reduce(sumar, VACIO())
+    return { nombre: D.paginas.nombresIdioma[l] || l, usuarios: acc.usuarios, ingresos: acc.ingresos }
+  }).sort((a, b) => b.usuarios - a.usuarios)
+
+  document.getElementById('reparto-idioma').innerHTML =
+    '<div class="detalle__rejilla">' +
+      '<div>' + leyenda([{ nombre: 'Usuarios', color: COLOR.usuarios }]) +
+        grBarras(porIdioma.map((i) => ({ nombre: i.nombre, valor: i.usuarios })), { color: COLOR.usuarios }) + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Ingresos estimados', color: COLOR.sesiones }]) +
+        grBarras(porIdioma.map((i) => ({ nombre: i.nombre, valor: i.ingresos })), { formato: euro, color: COLOR.sesiones }) + '</div>' +
+    '</div>'
+
+  const acc = ids.flatMap((id) => registrosDe(id, meses, estado.idioma)).reduce(sumar, VACIO())
+  const dispositivos = [
+    { nombre: 'Móvil', valor: acc.movil, color: COLOR.dispositivo[0] },
+    { nombre: 'Escritorio', valor: acc.escritorio, color: COLOR.dispositivo[1] },
+    { nombre: 'Tablet', valor: acc.tablet, color: COLOR.dispositivo[2] }
+  ]
+  // En reparto, no en absoluto: cruzar página de destino con dispositivo vuelve
+  // a dividir sesiones en GA4, así que la suma no cuadra con el KPI de sesiones.
+  // La proporción sí es buena.
+  const totalDisp = dispositivos.reduce((a, d) => a + d.valor, 0) || 1
+  document.getElementById('reparto-dispositivo').innerHTML =
+    leyenda(dispositivos.map((d) => ({ nombre: d.nombre, color: d.color }))) +
+    grBarras(dispositivos.map((d) => ({ ...d, valor: (d.valor / totalDisp) * 100 })),
+      { formato: (v) => nf1.format(v) + ' %' }) +
+    '<p class="dato-pie dato-pie--bajo">Se da en porcentaje a propósito: GA4 reparte una ' +
+    'misma sesión entre varias combinaciones de página y dispositivo, así que el total absoluto no ' +
+    'cuadraría con el de sesiones. La proporción sí es fiable.</p>'
+}
+
+// ── Pintado: tabla ─────────────────────────────────────────
+
+const COLUMNAS = [
+  { campo: 'titulo', etiqueta: 'Página', texto: true },
+  { campo: 'usuarios', etiqueta: 'Usuarios', formato: num },
+  { campo: 'sesiones', etiqueta: 'Sesiones', formato: num },
+  { campo: 'duracion', etiqueta: 'Duración', formato: duracion },
+  { campo: 'conversionPct', etiqueta: 'Conversión', formato: pct },
+  { campo: 'deals', etiqueta: 'Deals', formato: dec },
+  { campo: 'ingresos', etiqueta: 'Ingresos', formato: euro }
+]
+
+const COLOR_SECCION = {
+  'blogs-justine': 'var(--serie-3)',
+  'blogs-samuel': 'var(--serie-2)',
+  'blogs-resto': 'var(--tinta-2)',
+  news: 'var(--serie-1)',
+  comerciales: 'var(--sendero)',
+  distributivas: 'var(--verde)'
+}
+
+function pintarTabla () {
+  const filas = filasTabla()
+  const { campo, sentido } = estado.orden
+  filas.sort((a, b) => {
+    const va = campo === 'titulo' ? a.pagina.titulo.toLowerCase() : a[campo]
+    const vb = campo === 'titulo' ? b.pagina.titulo.toLowerCase() : b[campo]
+    if (va < vb) return -sentido
+    if (va > vb) return sentido
+    return 0
+  })
+
+  document.getElementById('tabla-cabecera').innerHTML = COLUMNAS.map((c) => {
+    const ordenado = campo === c.campo ? (sentido === 1 ? 'ascending' : 'descending') : 'none'
+    return '<th scope="col" data-campo="' + c.campo + '" aria-sort="' + ordenado + '" tabindex="0">' +
+      escapar(c.etiqueta) + '</th>'
+  }).join('') + '<th scope="col"><span class="visualmente-oculto">Detalle</span></th>'
+
+  const nombreSeccion = Object.fromEntries(D.paginas.secciones.map((s) => [s.id, s.nombre]))
+
+  document.getElementById('tabla-cuerpo').innerHTML = filas.map((f) => {
+    const p = f.pagina
+    const abierta = estado.abiertas.has(p.id)
+    const ruta = (p.urls[estado.idioma === 'todos' ? 'es' : estado.idioma] || p.urls.es)
+      .replace(D.paginas.dominio, '')
+    const celdas = COLUMNAS.map((c) => {
+      if (c.texto) {
+        return '<td><div class="celda-pagina">' +
+          '<span class="marca-seccion" style="background:' + (COLOR_SECCION[p.seccion] || 'var(--tinta-2)') + '"></span>' +
+          '<span class="celda-pagina__texto">' +
+            '<span class="celda-pagina__titulo">' + escapar(p.titulo) + '</span>' +
+            '<span class="celda-pagina__ruta">' + escapar(ruta) + '</span><br>' +
+            '<span class="etiqueta-seccion">' + escapar(nombreSeccion[p.seccion] || p.seccion) +
+            (p.rediseno ? ' · rediseño ' + escapar(fechaLarga(p.rediseno)) : '') + '</span>' +
+          '</span></div></td>'
+      }
+      return '<td>' + escapar(c.formato(f[c.campo])) + '</td>'
+    }).join('')
+
+    const boton = '<td><button class="desplegar" type="button" data-pagina="' + escapar(p.id) + '" ' +
+      'aria-expanded="' + abierta + '" aria-label="Ver la evolución de ' + escapar(p.titulo) + '">' +
+      (abierta ? '▲' : '▼') + '</button></td>'
+
+    const fila = '<tr class="fila">' + celdas + boton + '</tr>'
+    return fila + (abierta ? detalleDe(p) : '')
+  }).join('')
+
+  const total = filas.reduce((a, f) => a + f.usuarios, 0)
+  document.getElementById('tabla-resumen').textContent =
+    filas.length + ' páginas · ' + num(total) + ' usuarios en el periodo'
+  document.getElementById('tabla-pie').textContent =
+    'Pulsa una cabecera para ordenar. El triángulo de cada fila despliega la evolución mes a mes.'
+}
+
+function detalleDe (p) {
+  const meses = MET.meses
+  const porMes = meses.map((m) => registrosDe(p.id, [m], estado.idioma).reduce(sumar, VACIO()))
+
+  const grUsuarios = grLinea({
+    etiquetas: meses, etiquetaX: mesCorto, titulo: 'Usuarios de ' + p.titulo,
+    series: [{ nombre: 'Usuarios', color: COLOR.usuarios, valores: porMes.map((m) => m.usuarios) }],
+    hito: p.rediseno ? hitoEnMeses(meses, p.rediseno) : null
+  })
+  const grDeals = grLinea({
+    etiquetas: meses, etiquetaX: mesCorto, titulo: 'Deals de ' + p.titulo, formato: dec,
+    series: [{ nombre: 'Deals', color: COLOR.deals, valores: porMes.map((m) => m.deals) }],
+    hito: p.rediseno ? hitoEnMeses(meses, p.rediseno) : null
+  })
+
+  const porIdioma = D.paginas.idiomas.map((l) => {
+    const acc = registrosDe(p.id, mesesDelPeriodo(), l).reduce(sumar, VACIO())
+    return { nombre: D.paginas.nombresIdioma[l] || l, valor: acc.usuarios }
+  }).sort((a, b) => b.valor - a.valor)
+
+  const enlaces = D.paginas.idiomas.map((l) =>
+    '<a class="enlace-idioma" href="' + escapar(p.urls[l] || p.urls.es) + '" target="_blank" rel="noopener">' +
+    escapar(l) + '</a>').join('')
+
+  return '<tr class="detalle"><td colspan="' + (COLUMNAS.length + 1) + '"><div class="detalle__caja">' +
+    '<div class="detalle__rejilla">' +
+      '<div>' + leyenda([{ nombre: 'Usuarios por mes', color: COLOR.usuarios }]) + grUsuarios + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Deals estimados por mes', color: COLOR.deals }]) + grDeals + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Usuarios por idioma', color: COLOR.usuarios }]) +
+        grBarras(porIdioma, { color: COLOR.usuarios }) + '</div>' +
+    '</div>' +
+    '<div class="detalle__enlaces"><span class="dato-pie">Abrir la página:</span>' + enlaces + '</div>' +
+    '</div></td></tr>'
+}
+
+function hitoEnMeses (meses, iso) {
+  const i = meses.indexOf(iso.slice(0, 7))
+  return i < 0 ? null : { indice: i, texto: 'rediseño' }
+}
+
+// ── Pintado: rediseños ─────────────────────────────────────
+
+function pintarRedisenos () {
+  const conFecha = D.paginas.paginas.filter((p) => p.rediseno)
+    .sort((a, b) => a.rediseno.localeCompare(b.rediseno))
+  const diarias = D['metricas-diarias']
+  const caja = document.getElementById('redisenos')
+
+  document.getElementById('redisenos-nota').textContent = diarias && diarias.fechas
+    ? 'Se comparan dos ventanas del mismo largo: los días transcurridos desde el rediseño, y los mismos días justo antes. ' +
+      'Datos diarios del ' + fechaLarga(diarias.fechas[0]) + ' al ' + fechaLarga(diarias.fechas[diarias.fechas.length - 1]) + '.'
+    : 'Hace falta datos/metricas-diarias.json para comparar antes y después.'
+
+  if (!diarias || !diarias.fechas) { caja.innerHTML = '<p class="vacio">Sin datos diarios cargados.</p>'; return }
+
+  const idx = indexarDiarias(diarias)
+  const ultima = diarias.fechas[diarias.fechas.length - 1]
+
+  caja.innerHTML = conFecha.map((p) => {
+    const serie = idx.get(p.id)
+    if (!serie) {
+      return tarjetaRediseno(p, '<p class="vacio">Sin datos diarios para esta página.</p>', '')
+    }
+    const iRe = diarias.fechas.findIndex((f) => f >= p.rediseno)
+    const diasDespues = iRe < 0 ? 0 : diarias.fechas.length - iRe
+    const ventana = Math.min(diasDespues, iRe)
+
+    let comparativa
+    if (ventana < 3) {
+      comparativa = '<p class="vacio">El rediseño es del ' + escapar(fechaLarga(p.rediseno)) +
+        '. Con ' + diasDespues + ' día' + (diasDespues === 1 ? '' : 's') + ' de datos todavía no se puede comparar nada: ' +
+        'vuelve dentro de una semana.</p>'
+    } else {
+      const despues = acumulaDiario(serie, iRe, iRe + ventana)
+      const antes = acumulaDiario(serie, iRe - ventana, iRe)
+      comparativa =
+        '<p class="dato-pie">Ventana de ' + ventana + ' días a cada lado del ' + escapar(fechaLarga(p.rediseno)) + '.</p>' +
+        '<div class="comparativa">' +
+          lineaComparativa('Usuarios', antes.usuarios, despues.usuarios, num) +
+          lineaComparativa('Sesiones', antes.sesiones, despues.sesiones, num) +
+          lineaComparativa('Conversiones', antes.conversiones, despues.conversiones, dec) +
+          lineaComparativa('Conversión', antes.sesiones ? antes.conversiones / antes.sesiones : 0,
+                           despues.sesiones ? despues.conversiones / despues.sesiones : 0, pct) +
+        '</div>'
+    }
+
+    const grafico = grLinea({
+      etiquetas: diarias.fechas, etiquetaX: diaCorto, titulo: 'Usuarios diarios de ' + p.titulo,
+      series: [{ nombre: 'Usuarios', color: COLOR.usuarios, valores: serie.map((d) => d.usuarios) }],
+      hito: iRe >= 0 ? { indice: iRe, texto: 'rediseño' } : null,
+      claseX: 'dia'
+    })
+
+    return tarjetaRediseno(p, comparativa,
+      leyenda([{ nombre: 'Usuarios al día', color: COLOR.usuarios }]) + grafico, ultima)
+  }).join('')
+}
+
+function tarjetaRediseno (p, comparativa, grafico) {
+  return '<article class="tarjeta rediseno">' +
+    '<div class="rediseno__alto">' +
+      '<span class="rediseno__nombre">' + escapar(p.titulo) + '</span>' +
+      '<span class="dato-pie">Rediseñada el ' + escapar(fechaLarga(p.rediseno)) + '</span>' +
+    '</div>' +
+    '<div class="rediseno__rejilla"><div>' + comparativa + '</div><div>' + grafico + '</div></div>' +
+    '</article>'
+}
+
+function lineaComparativa (que, antes, despues, formato) {
+  return '<div class="comparativa__linea">' +
+    '<span class="comparativa__que">' + escapar(que) + '</span>' +
+    '<span class="comparativa__valor">' + escapar(formato(antes)) + '</span>' +
+    '<span class="comparativa__valor">' + escapar(formato(despues)) + '</span>' +
+    '<span class="comparativa__delta">' + delta(despues, antes) + '</span>' +
+    '</div>'
+}
+
+function indexarDiarias (d) {
+  const mapa = new Map()
+  const claves = d.claves
+  for (const fila of d.filas) {
+    const id = d.paginas[fila[0]]
+    const iIdioma = fila[1]
+    if (estado.idioma !== 'todos' && d.idiomas[iIdioma] !== estado.idioma) continue
+    if (!mapa.has(id)) mapa.set(id, d.fechas.map(() => ({ usuarios: 0, sesiones: 0, conversiones: 0 })))
+    const destino = mapa.get(id)[fila[2]]
+    claves.forEach((c, i) => { destino[c] = (destino[c] || 0) + (fila[3 + i] || 0) })
+  }
+  return mapa
+}
+
+function acumulaDiario (serie, desde, hasta) {
+  const acc = { usuarios: 0, sesiones: 0, conversiones: 0 }
+  for (let i = Math.max(0, desde); i < Math.min(serie.length, hasta); i++) {
+    acc.usuarios += serie[i].usuarios
+    acc.sesiones += serie[i].sesiones
+    acc.conversiones += serie[i].conversiones
+  }
+  return acc
+}
+
+// ── Pintado: cabecera y metodología ────────────────────────
+
+function pintarEstado () {
+  const m = D.metricas || {}
+  const esDemo = m.fuente === 'demo'
+  const sello = esDemo
+    ? '<span class="sello sello--aviso">Datos de ejemplo</span>'
+    : '<span class="sello sello--real">GA4 · ' + escapar(m.propiedad || 'conectado') + '</span>'
+  const periodo = m.meses ? mesCorto(m.meses[0]) + ' – ' + mesCorto(m.meses[m.meses.length - 1]) + ' ' + m.meses[0].slice(0, 4) : ''
+  document.getElementById('estado').innerHTML = sello +
+    '<p class="dato-pie">' + escapar(periodo) + ' · ' + D.paginas.paginas.length + ' páginas · 5 idiomas</p>' +
+    '<p class="dato-pie">Actualizado el ' + escapar(fechaLarga(m.actualizado || D.paginas.generado)) + '</p>'
+}
+
+function pintarMetodologia () {
+  const deals = D.deals || {}
+  const m = D.metricas || {}
+  const c = m.cobertura
+
+  const cobertura = c
+    ? 'De los ' + num(c.leads_totales) + ' «' + (m.eventoClave || 'leads') + '» que registró el sitio, ' +
+      'estas ' + D.paginas.paginas.length + ' páginas recogen ' + num(c.leads_catalogo) + ': el ' +
+      nf1.format((c.leads_catalogo / c.leads_totales) * 100) + ' %. ' +
+      'En sesiones cubren el ' + nf1.format((c.sesiones_catalogo / c.sesiones_landing) * 100) + ' %. ' +
+      'Un ' + nf1.format((c.sesiones_sin_pagina / c.sesiones_landing) * 100) + ' % de las sesiones llega a GA4 sin ' +
+      'página de destino («(not set)») y no se puede atribuir a nada.'
+    : 'Sin datos de cobertura.'
+
+  const items = [
+    ['Usuarios, sesiones, duración y dispositivo',
+     'Google Analytics 4, dimensión «página de destino». Un usuario cuenta en la página por la que entró, no en todas las que vio. ' +
+     'Ojo al sumar: GA4 reparte sesiones entre varias páginas de destino, así que el total del desglose es mayor que el de la propiedad.'],
+    ['Conversiones',
+     'El evento «' + (m.eventoClave || '—') + '» de GA4 sobre esa misma página de destino. No se usa la métrica keyEvents, ' +
+     'porque en esta propiedad está marcada sobre session_start y blog_pageview, que no son conversiones de nada.'],
+    ['Qué parte del sitio cubre esto', cobertura],
+    ['Deals e ingresos',
+     'Way Ops aporta los deals cerrados de cada mes (exactos) y el ticket medio' +
+     (deals.ticketMedio ? ' (' + euro(deals.ticketMedio) + ', estimado por tramos de precio)' : '') +
+     '. Way Ops no guarda la URL de origen, así que esos deals se reparten entre las páginas en proporción a sus conversiones de GA4. ' +
+     'Son estimaciones de atribución, no cifras contables.'],
+    ['Idiomas',
+     'Cada página se sigue en sus cinco URLs. El mapa de traducciones sale del selector de idioma de la web y se regenera con ' +
+     'tools/descubrir-urls.mjs. Way Ops no da el idioma, así que el reparto por idioma viene del peso de cada uno en los leads de GA4.'],
+    ['Rediseños y actualización',
+     'Las distributivas rediseñadas llevan además datos diarios: con datos de mes no se vería un cambio del día 22. ' +
+     'Nada se actualiza solo: se pide desde Claude siguiendo ACTUALIZAR.md. ' +
+     (deals.actualizado ? 'Way Ops al ' + fechaLarga(deals.actualizado) + '.' : '')]
+  ]
+  document.getElementById('metodologia').innerHTML = items.map(([t, p]) =>
+    '<div class="pie__item"><h3>' + escapar(t) + '</h3><p>' + escapar(p) + '</p></div>').join('')
+}
+
+// ── Controles ──────────────────────────────────────────────
+
+function montarFiltros () {
+  const sel = (id) => document.getElementById(id)
+
+  sel('f-seccion').innerHTML = '<option value="todas">Todas las secciones</option>' +
+    D.paginas.secciones.map((s) => '<option value="' + s.id + '">' + escapar(s.nombre) + '</option>').join('')
+
+  sel('f-idioma').innerHTML = '<option value="todos">Todos los idiomas</option>' +
+    D.paginas.idiomas.map((l) => '<option value="' + l + '">' + escapar(D.paginas.nombresIdioma[l] || l) + '</option>').join('')
+
+  const meses = MET.meses
+  sel('f-periodo').innerHTML =
+    '<option value="anio">Todo el año</option>' +
+    '<option value="trimestre">Últimos 3 meses</option>' +
+    '<option value="mes">Último mes</option>' +
+    meses.slice().reverse().map((m) => '<option value="' + m + '">' + escapar(mesCorto(m) + ' ' + m.slice(0, 4)) + '</option>').join('')
+
+  sel('f-seccion').addEventListener('change', (e) => { estado.seccion = e.target.value; pintar() })
+  sel('f-idioma').addEventListener('change', (e) => { estado.idioma = e.target.value; pintar() })
+  sel('f-periodo').addEventListener('change', (e) => { estado.periodo = e.target.value; pintar() })
+
+  let temporizador
+  sel('f-buscar').addEventListener('input', (e) => {
+    clearTimeout(temporizador)
+    temporizador = setTimeout(() => { estado.buscar = e.target.value; pintar() }, 160)
+  })
+
+  const botonTema = sel('f-tema')
+  const aplicarTema = (t) => {
+    document.documentElement.setAttribute('data-theme', t)
+    botonTema.textContent = t === 'dark' ? 'Oscuro' : 'Claro'
+    botonTema.setAttribute('aria-pressed', String(t === 'dark'))
+    try { localStorage.setItem('radar-tema', t) } catch { /* modo privado */ }
+  }
+  let inicial = 'light'
+  try {
+    inicial = localStorage.getItem('radar-tema') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  } catch { /* modo privado */ }
+  aplicarTema(inicial)
+  botonTema.addEventListener('click', () => {
+    aplicarTema(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')
+    pintar()
+  })
+}
+
+function montarPestanas () {
+  const pestanas = [...document.querySelectorAll('.pestana')]
+  pestanas.forEach((b) => b.addEventListener('click', () => {
+    pestanas.forEach((o) => {
+      const activa = o === b
+      o.setAttribute('aria-selected', String(activa))
+      document.getElementById(o.getAttribute('aria-controls')).classList.toggle('vista--oculta', !activa)
+    })
+    estado.vista = b.id.slice(2)
+    pintar()
+  }))
+}
+
+function montarTabla () {
+  document.getElementById('tabla-cabecera').addEventListener('click', (e) => {
+    const th = e.target.closest('th[data-campo]')
+    if (!th) return
+    const campo = th.dataset.campo
+    estado.orden = estado.orden.campo === campo
+      ? { campo, sentido: -estado.orden.sentido }
+      : { campo, sentido: campo === 'titulo' ? 1 : -1 }
+    pintarTabla()
+  })
+
+  document.getElementById('tabla-cuerpo').addEventListener('click', (e) => {
+    const boton = e.target.closest('.desplegar')
+    if (!boton) return
+    const id = boton.dataset.pagina
+    if (estado.abiertas.has(id)) estado.abiertas.delete(id)
+    else estado.abiertas.add(id)
+    pintarTabla()
+  })
+
+  const boton = document.getElementById('descargar-csv')
+  boton.addEventListener('click', () => descargarCsv(boton))
+}
+
+function avisar (boton, texto) {
+  const original = boton.dataset.original || boton.textContent
+  boton.dataset.original = original
+  boton.textContent = texto
+  clearTimeout(Number(boton.dataset.temporizador))
+  boton.dataset.temporizador = String(setTimeout(() => { boton.textContent = original }, 2600))
+}
+
+async function descargarCsv (boton) {
+  const filas = filasTabla()
+  const cabecera = ['pagina', 'url', 'seccion', 'rediseno', 'usuarios', 'sesiones', 'duracion_seg', 'conversiones', 'conversion_pct', 'deals_estimados', 'ingresos_estimados']
+  const cuerpo = filas.map((f) => [
+    f.pagina.titulo, f.pagina.urls.es, f.pagina.seccion, f.pagina.rediseno || '',
+    Math.round(f.usuarios), Math.round(f.sesiones), Math.round(f.duracion),
+    Math.round(f.conversiones), (f.conversionPct * 100).toFixed(2),
+    f.deals.toFixed(2), Math.round(f.ingresos)
+  ])
+  const csv = [cabecera, ...cuerpo]
+    .map((f) => f.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(';'))
+    .join('\r\n')
+  const nombre = 'radar-blogs-' + estado.seccion + '-' + estado.idioma + '.csv'
+  const contenido = '﻿' + csv
+
+  // Dentro de un artefacto publicado el visor bloquea las descargas normales
+  // del navegador: hay que pedirlas por la capacidad «downloads». Servido desde
+  // el repositorio esa capacidad no existe y vale el enlace de siempre.
+  let descargas = null
+  try {
+    if (window.claude && typeof window.claude.use === 'function') {
+      descargas = await window.claude.use('downloads')
+    }
+  } catch { descargas = null }
+
+  if (descargas) {
+    try {
+      await descargas.save({ filename: nombre, data: contenido })
+    } catch (e) {
+      avisar(boton, e && e.code === 'declined' ? 'Descarga cancelada' : 'No se ha podido descargar')
+    }
+    return
+  }
+
+  if (window.claude) { avisar(boton, 'Aquí no se puede descargar'); return }
+
+  const enlace = document.createElement('a')
+  enlace.href = URL.createObjectURL(new Blob([contenido], { type: 'text/csv;charset=utf-8' }))
+  enlace.download = nombre
+  enlace.click()
+  URL.revokeObjectURL(enlace.href)
+}
+
+// ── Globo de los gráficos ──────────────────────────────────
+
+function montarGlobo () {
+  const globo = document.getElementById('globo')
+
+  document.addEventListener('pointermove', (e) => {
+    const caja = e.target.closest ? e.target.closest('.gr-caja') : null
+    const zona = e.target.closest ? e.target.closest('.gr__zona') : null
+    if (!caja || !zona) { ocultar(); return }
+
+    const datos = JSON.parse(caja.dataset.grafico)
+    const svg = caja.querySelector('svg')
+    const r = svg.getBoundingClientRect()
+    const escala = r.width / ANCHO
+    const xSvg = (e.clientX - r.left) / escala
+    const n = datos.etiquetas.length
+    const paso = n > 1 ? (datos.x1 - datos.x0) / (n - 1) : 0
+    const i = Math.max(0, Math.min(n - 1, paso ? Math.round((xSvg - datos.x0) / paso) : 0))
+
+    const x = datos.x0 + paso * i
+    const activo = caja.querySelector('.gr__activo')
+    activo.removeAttribute('hidden')
+    activo.innerHTML = '<line class="gr__cruz" x1="' + x.toFixed(1) + '" y1="' + datos.yArriba +
+      '" x2="' + x.toFixed(1) + '" y2="' + datos.yAbajo + '"/>' +
+      datos.series.map((s) => {
+        const y = datos.yArriba + (datos.yAbajo - datos.yArriba) * (1 - s.valores[i] / datos.tope)
+        return '<circle class="gr__punto" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + s.color + '"/>'
+      }).join('')
+
+    const etiqueta = datos.etiquetaX === 'dia' ? fechaLarga(datos.etiquetas[i]) : mesCorto(datos.etiquetas[i]) + ' ' + datos.etiquetas[i].slice(0, 4)
+    globo.innerHTML = '<p class="globo__titulo">' + escapar(etiqueta) + '</p>' +
+      datos.series.map((s) => '<div class="globo__fila">' +
+        '<span class="globo__nombre"><span class="leyenda__marca" style="background:' + s.color + '"></span>' +
+        escapar(s.nombre) + '</span><span class="globo__cifra">' +
+        escapar(s.nombre === 'Deals' ? dec(s.valores[i]) : num(s.valores[i])) + '</span></div>').join('')
+    globo.hidden = false
+    const ancho = globo.offsetWidth
+    globo.style.left = Math.min(window.innerWidth - ancho - 12, Math.max(12, e.clientX - ancho / 2)) + 'px'
+    globo.style.top = Math.max(12, e.clientY - globo.offsetHeight - 14) + 'px'
+  })
+
+  document.addEventListener('pointerleave', ocultar)
+  window.addEventListener('scroll', ocultar, { passive: true })
+
+  function ocultar () {
+    globo.hidden = true
+    document.querySelectorAll('.gr__activo').forEach((g) => { g.setAttribute('hidden', ''); g.innerHTML = '' })
+  }
+}
+
+// ── Pintado general ────────────────────────────────────────
+
+function pintar () {
+  cacheFactor.clear()
+  if (estado.vista === 'resumen') { pintarKpis(); pintarSecciones(); pintarRepartos() }
+  else if (estado.vista === 'paginas') pintarTabla()
+  else pintarRedisenos()
+}
+
+// ── Arranque ───────────────────────────────────────────────
+
+cargar().then((datos) => {
+  Object.assign(D, datos)
+  if (!D.paginas) {
+    document.querySelector('main').innerHTML =
+      '<p class="vacio">No se ha podido leer datos/paginas.json. Si has abierto el archivo con doble clic, ' +
+      'sírvelo con <code>python tools/servidor.py</code> o usa el HTML de una sola pieza de salidas/.</p>'
+    return
+  }
+  MET = indexar(D.metricas)
+  if (!MET) {
+    document.querySelector('main').innerHTML =
+      '<p class="vacio">Falta datos/metricas.json. Genera los de ejemplo con ' +
+      '<code>node radar-blogs/tools/generar-demo.mjs</code> o carga los reales siguiendo ACTUALIZAR.md.</p>'
+    return
+  }
+  montarFiltros()
+  montarPestanas()
+  montarTabla()
+  montarGlobo()
+  pintarEstado()
+  pintarMetodologia()
+  pintar()
+})

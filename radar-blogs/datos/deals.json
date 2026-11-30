@@ -1,0 +1,67 @@
+{
+ "fuente": "wayops",
+ "actualizado": "2026-11-30",
+ "marca": "Santiago Ways: filtro trip_name contiene \"SW\". Orbis Ways (OW) queda fuera.",
+ "ticketMedio": 3187,
+ "ticketOrigen": "estimado a partir de los tramos de precio del año",
+ "totalDeals": 7810,
+ "nota": "Los conteos por mes son exactos (all_count de search_trips). El ticket medio se estima a partir de los tramos de precio de todo el año, porque sumar los 7.810 precios uno a uno serían cientos de llamadas. Por eso se aplica el mismo ticket a todos los meses: la variación mensual de ingresos viene del número de deals, no del precio.",
+ "sinIdioma": "Way Ops no expone el idioma del viaje en search_trips, así que no hay corte por idioma. El panel reparte los deals del mes entre idiomas según su peso en los leads de GA4.",
+ "meses": {
+  "2026-01": {
+   "deals": 636,
+   "ingresos": 2026853,
+   "ticketMedio": 3187
+  },
+  "2026-02": {
+   "deals": 895,
+   "ingresos": 2852254,
+   "ticketMedio": 3187
+  },
+  "2026-03": {
+   "deals": 803,
+   "ingresos": 2559061,
+   "ticketMedio": 3187
+  },
+  "2026-04": {
+   "deals": 696,
+   "ingresos": 2218066,
+   "ticketMedio": 3187
+  },
+  "2026-05": {
+   "deals": 616,
+   "ingresos": 1963115,
+   "ticketMedio": 3187
+  },
+  "2026-06": {
+   "deals": 592,
+   "ingresos": 1886630,
+   "ticketMedio": 3187
+  },
+  "2026-07": {
+   "deals": 523,
+   "ingresos": 1666736,
+   "ticketMedio": 3187
+  },
+  "2026-08": {
+   "deals": 470,
+   "ingresos": 1497832,
+   "ticketMedio": 3187
+  },
+  "2026-09": {
+   "deals": 1152,
+   "ingresos": 3671281,
+   "ticketMedio": 3187
+  },
+  "2026-10": {
+   "deals": 797,
+   "ingresos": 2539940,
+   "ticketMedio": 3187
+  },
+  "2026-11": {
+   "deals": 630,
+   "ingresos": 2007732,
+   "ticketMedio": 3187
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "titulo": "Radar de blogs",
+ "anio": 2026,
+ "propiedadGA4": "properties/309135189",
+ "eventoClave": "generate_lead",
+ "modeloIngresos": "prorrateo-wayops",
+ "notaModelo": "GA4 no lleva ecommerce en esta propiedad (totalRevenue = 0). Los deals e ingresos reales de Way Ops se reparten entre las paginas en proporcion a sus eventos generate_lead."
+}

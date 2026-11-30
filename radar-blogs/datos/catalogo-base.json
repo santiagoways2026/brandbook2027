@@ -1,0 +1,91 @@
+{
+  "dominio": "https://santiagoways.com",
+  "idiomas": ["es", "en", "de", "it", "pt"],
+  "nombresIdioma": {
+    "es": "Espanol",
+    "en": "Ingles",
+    "de": "Aleman",
+    "it": "Italiano",
+    "pt": "Portugues"
+  },
+  "secciones": [
+    { "id": "blogs-justine", "nombre": "Blogs de Justine", "descripcion": "Posts curados o creados por la nueva copywriter." },
+    { "id": "blogs-samuel", "nombre": "Blogs de Samuel", "descripcion": "Posts curados o creados por Samuel." },
+    { "id": "blogs-resto", "nombre": "Resto de blogs", "descripcion": "El resto del blog: ni curados ni creados en esta tanda." },
+    { "id": "news", "nombre": "News", "descripcion": "La seccion de actualidad de la marca." },
+    { "id": "comerciales", "nombre": "Paginas comerciales", "descripcion": "Fichas de itinerario: lo que se vende." },
+    { "id": "distributivas", "nombre": "Paginas distributivas", "descripcion": "Home y hubs de camino que reparten trafico hacia las comerciales." }
+  ],
+  "autoria": {
+    "blogs-justine": [
+      "https://santiagoways.com/es/camino-santiago-diciembre/",
+      "https://santiagoways.com/es/guia-camino-primitivo/",
+      "https://santiagoways.com/es/hacer-el-camino-de-santiago-en-pareja/",
+      "https://santiagoways.com/es/camino-finisterre-etapas/",
+      "https://santiagoways.com/es/camino-santiago-noviembre/",
+      "https://santiagoways.com/es/camino-primitivo-etapas/"
+    ],
+    "blogs-samuel": [
+      "https://santiagoways.com/es/opiniones/",
+      "https://santiagoways.com/es/guia-camino-de-santiago/",
+      "https://santiagoways.com/es/como-llegar-a-tui/",
+      "https://santiagoways.com/es/etapas-camino-del-norte/",
+      "https://santiagoways.com/es/xacobeo/",
+      "https://santiagoways.com/es/guia-camino-santiago-desde-baiona/",
+      "https://santiagoways.com/es/imprescindibles-camino-de-santiago/",
+      "https://santiagoways.com/es/como-llegar-a-sarria/",
+      "https://santiagoways.com/es/credencial-del-peregrino/",
+      "https://santiagoways.com/es/como-ir-pamplona-saint-jean-pied-de-port/",
+      "https://santiagoways.com/es/guia-camino-del-norte/",
+      "https://santiagoways.com/es/etapas-camino-frances-desde-saint-jean-pied-de-port/",
+      "https://santiagoways.com/es/alojamientos-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/transporte-de-mochilas-en-el-camino-de-santiago/",
+      "https://santiagoways.com/es/seguridad-camino-de-santiago/",
+      "https://santiagoways.com/es/etapas-camino-portugues-por-la-costa/",
+      "https://santiagoways.com/es/mejor-epoca-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/guia-camino-portugues-desde-tui/",
+      "https://santiagoways.com/es/camino-de-santiago-solo-o-acompanado/",
+      "https://santiagoways.com/es/etapas-camino-ingles/",
+      "https://santiagoways.com/es/planificar-camino-de-santiago/",
+      "https://santiagoways.com/es/camino-de-santiago-sarria-o-tui/",
+      "https://santiagoways.com/es/dificultad-camino-del-norte/",
+      "https://santiagoways.com/es/etapas-camino-portugues-desde-tui/",
+      "https://santiagoways.com/es/camino-de-santiago-para-principiantes/",
+      "https://santiagoways.com/es/guia-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/coste-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/camino-de-santiago-organizado-o-por-libre/",
+      "https://santiagoways.com/es/que-llevar-camino-de-santiago/",
+      "https://santiagoways.com/es/camino-frances-o-portugues/",
+      "https://santiagoways.com/es/camino-de-santiago-corriendo/",
+      "https://santiagoways.com/es/que-camino-de-santiago-elegir/",
+      "https://santiagoways.com/es/etapas-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/calzado-camino-de-santiago/",
+      "https://santiagoways.com/es/seniors-camino-de-santiago/",
+      "https://santiagoways.com/es/alojamiento-camino-de-santiago-albergues-hostales-hoteles/",
+      "https://santiagoways.com/es/ropa-camino-santiago/",
+      "https://santiagoways.com/es/camino-santiago-dolor-rodillas/",
+      "https://santiagoways.com/es/camino-de-santiago-mujeres-sola-seguridad/",
+      "https://santiagoways.com/es/apostol-santiago-el-mayor/",
+      "https://santiagoways.com/es/estar-en-forma-camino-de-santiago/",
+      "https://santiagoways.com/es/camino-portugues-central-o-costa/"
+    ]
+  },
+  "distributivas": [
+    { "url": "https://santiagoways.com/es/", "titulo": "Home" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/", "titulo": "Camino de Santiago" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-frances/", "titulo": "Camino Frances", "rediseno": "2026-10-22" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/", "titulo": "Camino Portugues", "rediseno": "2026-11-17" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-portugues-por-la-costa/", "titulo": "Camino Portugues por la costa", "rediseno": "2026-11-24" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-del-norte/", "titulo": "Camino del Norte", "rediseno": "2026-11-26" },
+    { "url": "https://santiagoways.com/es/camino-primitivo/", "titulo": "Camino Primitivo", "rediseno": "2026-11-30" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-ingles/", "titulo": "Camino Ingles" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-lebaniego/", "titulo": "Camino Lebaniego" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/via-francigena/", "titulo": "Via Francigena" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago-a-finisterre/", "titulo": "Camino a Finisterre" },
+    { "url": "https://santiagoways.com/es/en-bicicleta/", "titulo": "En bicicleta" }
+  ],
+  "excluir": [
+    "https://santiagoways.com/es/checkout/",
+    "https://santiagoways.com/es/blog/"
+  ]
+}

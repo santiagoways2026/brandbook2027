@@ -1,0 +1,133 @@
+# Radar de blogs
+
+Seguimiento de qué rinde cada página de santiagoways.com: tráfico de Google
+Analytics, deals y facturación de Way Ops, y las dos cosas cruzadas para saber
+cuánto dinero hay detrás de cada blog.
+
+259 páginas, seis secciones, cinco idiomas, mes a mes.
+
+```powershell
+python tools/servidor.py
+```
+
+y abrir http://localhost:8899/radar-blogs/ . Para compartirlo sin servidor está
+[`salidas/radar-blogs.html`](../salidas/radar-blogs.html): el panel entero en un
+archivo.
+
+## Las seis secciones
+
+| Sección | Qué es | Páginas |
+|---|---|---:|
+| Blogs de Justine | Posts curados o creados por la nueva copywriter | 6 |
+| Blogs de Samuel | Posts curados o creados por Samuel | 42 |
+| Resto de blogs | El resto del blog, aparte | 156 |
+| News | La sección de actualidad | 13 |
+| Páginas comerciales | Fichas de itinerario: lo que se vende | 30 |
+| Páginas distributivas | Home y hubs de camino | 12 |
+
+Cinco distributivas se rediseñaron entre octubre y noviembre de 2026. Esas llevan
+además datos **diarios**, porque con datos mensuales no se vería un cambio del
+día 22. La pestaña **Rediseños** compara dos ventanas del mismo largo a cada lado
+de la fecha.
+
+## Las tres pestañas
+
+**Resumen** · los totales del filtro activo, cada sección con su evolución de
+usuarios y de deals, y el reparto por idioma y por dispositivo.
+
+**Páginas** · la tabla. Ordena por cualquier columna y el triángulo de cada fila
+despliega su evolución mes a mes, su reparto por idioma y los enlaces a sus cinco
+versiones. Hay botón de descarga en CSV.
+
+**Rediseños** · antes y después de cada distributiva rediseñada.
+
+Arriba, cuatro filtros que afectan a todo: sección, idioma, periodo y búsqueda.
+
+## De dónde sale cada número
+
+**Usuarios, sesiones, duración y dispositivo** · GA4, dimensión «página de
+destino». Un usuario cuenta en la página por la que entró, no en todas las que
+vio.
+
+**Conversiones** · el evento `generate_lead` de GA4 sobre esa misma página. No se
+usa la métrica `keyEvents` de GA4: en esta propiedad está marcada sobre
+`session_start` y `blog_pageview`, que no son conversiones de nada, y daría casi
+dos millones de «conversiones» al año en vez de 117.232.
+
+**Deals e ingresos** · aquí está el truco, y conviene entenderlo. GA4 sabe qué
+página trajo al visitante pero no sabe cuánto dinero dejó: esta propiedad no
+tiene ecommerce, `totalRevenue` es 0. Way Ops sabe los deals cerrados y lo que
+facturan, pero no guarda la URL de origen. Ninguna de las dos sabe las dos cosas.
+
+Así que el panel reparte: los deals reales de cada mes en Way Ops se distribuyen
+entre las páginas en proporción a sus `generate_lead` de GA4, y cada deal se
+valora al ticket medio del periodo. El denominador son los leads de **todo** el
+sitio, no solo los del catálogo: estas 259 páginas recogen el 84,7 % de los leads,
+así que se llevan el 84,7 % de los deals, no el 100 %.
+
+Son estimaciones de atribución. Sirven para ordenar páginas por valor y para
+decidir dónde invertir, no para contabilidad.
+
+## Lo que hay que saber antes de usarlo
+
+- **Un 25 % de las sesiones llega a GA4 sin página de destino** (`(not set)`) y no
+  se puede atribuir a nada. No es un fallo del panel.
+- **No sumes páginas esperando el total del sitio.** GA4 reparte una misma sesión
+  entre varias páginas de destino, así que la suma del desglose (7,8 M) es mayor
+  que el total real de la propiedad (5,7 M). Cada página por separado está bien;
+  el total no.
+- **El reparto por dispositivo se da en porcentaje** por lo mismo.
+- **El ticket medio es uno para todo el año**, estimado por tramos de precio. La
+  variación mensual de ingresos viene del número de deals.
+- **Way Ops no da el idioma del viaje**, así que el corte de ingresos por idioma
+  sale del peso de cada idioma en los leads de GA4.
+- Solo se sigue la marca **Santiago Ways** (`trip_name` empieza por SW). Orbis
+  Ways queda fuera.
+
+## Actualizarlo
+
+Una vez al mes, siguiendo [`ACTUALIZAR.md`](ACTUALIZAR.md). La versión corta:
+abrir Claude Code aquí y pedirle que lo actualice siguiendo ese archivo. GA4 va
+por script; Way Ops, por unas quince consultas MCP.
+
+## Los archivos
+
+```
+index.html  radar.css  radar.js     el panel
+datos/
+  catalogo-base.json                lo único que se edita a mano: autoría y rediseños
+  paginas.json                      las 259 páginas con sus 5 URLs · lo genera descubrir-urls
+  metricas.json                     GA4 mensual · lo genera ga4.py
+  metricas-diarias.json             GA4 diario de las rediseñadas · lo genera ga4.py
+  wayops-crudo.json                 lo que se lee de Way Ops, a mano
+  deals.json                        deals y ticket medio · lo genera deals.mjs
+  config.json                       propiedad de GA4 y evento de conversión
+scripts/
+  ga4.py                            baja GA4
+tools/
+  descubrir-urls.mjs                sitemaps + traducciones -> paginas.json
+  deals.mjs                         wayops-crudo.json -> deals.json
+  empaquetar.mjs                    todo en salidas/radar-blogs.html
+  generar-demo.mjs                  datos inventados, por si hace falta ver el panel sin GA4
+```
+
+Ninguno de los `datos/*.json` se edita a mano salvo `catalogo-base.json` y
+`wayops-crudo.json`.
+
+## Decisiones que ya están tomadas
+
+**Sin Search Console.** Mide impresiones y posiciones, que es otra pregunta. Aquí
+solo interesan usuarios, sesiones, conversión y deals. Si algún día hace falta
+saber *por qué* una página pierde tráfico, se añade.
+
+**Sin automatizar.** Los datos no cambian tanto como para tener un proceso
+corriendo. Una actualización al mes, pedida a mano, cuesta dos minutos y evita
+mantener infraestructura.
+
+**Las páginas de etapa quedan fuera.** Son ~140 páginas informativas que no son
+ni blog ni comercial. Si interesan, se añaden como séptima sección en
+`catalogo-base.json`.
+
+**Colores de los gráficos.** Verde Ways, azul y magenta, validados para daltonismo
+y contraste en claro y en oscuro. El verde Ways nunca se usa como texto: para eso
+está el verde sendero `#506718`, como manda el brandbook.

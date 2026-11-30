@@ -1,0 +1,3172 @@
+{
+ "generado": "2026-11-30",
+ "dominio": "https://santiagoways.com",
+ "idiomas": [
+  "es",
+  "en",
+  "de",
+  "it",
+  "pt"
+ ],
+ "nombresIdioma": {
+  "es": "Espanol",
+  "en": "Ingles",
+  "de": "Aleman",
+  "it": "Italiano",
+  "pt": "Portugues"
+ },
+ "secciones": [
+  {
+   "id": "blogs-justine",
+   "nombre": "Blogs de Justine",
+   "descripcion": "Posts curados o creados por la nueva copywriter."
+  },
+  {
+   "id": "blogs-samuel",
+   "nombre": "Blogs de Samuel",
+   "descripcion": "Posts curados o creados por Samuel."
+  },
+  {
+   "id": "blogs-resto",
+   "nombre": "Resto de blogs",
+   "descripcion": "El resto del blog: ni curados ni creados en esta tanda."
+  },
+  {
+   "id": "news",
+   "nombre": "News",
+   "descripcion": "La seccion de actualidad de la marca."
+  },
+  {
+   "id": "comerciales",
+   "nombre": "Paginas comerciales",
+   "descripcion": "Fichas de itinerario: lo que se vende."
+  },
+  {
+   "id": "distributivas",
+   "nombre": "Paginas distributivas",
+   "descripcion": "Home y hubs de camino que reparten trafico hacia las comerciales."
+  }
+ ],
+ "cobertura": {
+  "es": 259,
+  "en": 259,
+  "de": 259,
+  "it": 259,
+  "pt": 259
+ },
+ "paginas": [
+  {
+   "id": "camino-finisterre-etapas",
+   "seccion": "blogs-justine",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-finisterre-etapas/",
+    "en": "https://santiagoways.com/en/camino-finisterre-stages/",
+    "de": "https://santiagoways.com/de/camino-finisterre-etappen/",
+    "it": "https://santiagoways.com/it/cammino-finisterre-tappe/",
+    "pt": "https://santiagoways.com/pt/caminho-finisterre-etapas/"
+   },
+   "titulo": "Camino de Santiago a Finisterre en 5 etapas: hasta Muxía"
+  },
+  {
+   "id": "camino-primitivo-etapas",
+   "seccion": "blogs-justine",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-primitivo-etapas/",
+    "en": "https://santiagoways.com/en/camino-primitivo-stages/",
+    "de": "https://santiagoways.com/de/camino-primitivo-etappen/",
+    "it": "https://santiagoways.com/it/cammino-primitivo-tappe/",
+    "pt": "https://santiagoways.com/pt/caminho-primitivo-etapas/"
+   },
+   "titulo": "Etapas del Camino Primitivo: recorrido de Oviedo a Santiago"
+  },
+  {
+   "id": "camino-santiago-diciembre",
+   "seccion": "blogs-justine",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-diciembre/",
+    "en": "https://santiagoways.com/en/camino-santiago-december/",
+    "de": "https://santiagoways.com/de/jakobsweg-dezember/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-dicembre/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-dezembro/"
+   },
+   "titulo": "Camino de Santiago en diciembre: rutas, tiempo y consejos"
+  },
+  {
+   "id": "camino-santiago-noviembre",
+   "seccion": "blogs-justine",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-noviembre/",
+    "en": "https://santiagoways.com/en/camino-santiago-november/",
+    "de": "https://santiagoways.com/de/jakobsweg-november/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-novembre/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-novembro/"
+   },
+   "titulo": "Camino de Santiago en noviembre: guía para viajar fuera de temporada"
+  },
+  {
+   "id": "guia-camino-primitivo",
+   "seccion": "blogs-justine",
+   "urls": {
+    "es": "https://santiagoways.com/es/guia-camino-primitivo/",
+    "en": "https://santiagoways.com/en/guide-camino-primitivo/",
+    "de": "https://santiagoways.com/de/guide-camino-primitivo/",
+    "it": "https://santiagoways.com/it/guida-camino-primitivo/",
+    "pt": "https://santiagoways.com/pt/guia-camino-primitivo/"
+   },
+   "titulo": "Guía completa del Camino Primitivo"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-en-pareja",
+   "seccion": "blogs-justine",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-en-pareja/",
+    "en": "https://santiagoways.com/en/do-the-camino-de-santiago-as-a-couple/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-als-paar-wandern-es-lebe-die-liebe/",
+    "it": "https://santiagoways.com/it/fate-il-cammino-di-santiago-in-coppia-viva-lamore/",
+    "pt": "https://santiagoways.com/pt/faz-o-caminho-de-santiago-em-casal-viva-o-amor/"
+   },
+   "titulo": "Hacer el Camino de Santiago en pareja"
+  },
+  {
+   "id": "alojamiento-camino-de-santiago-albergues-hostales-hoteles",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/alojamiento-camino-de-santiago-albergues-hostales-hoteles/",
+    "en": "https://santiagoways.com/en/accommodation-camino-santiago-refuges-hostels-hotels/",
+    "de": "https://santiagoways.com/de/unterkunfte-jakobsweg-herbergen-hostels-hotels/",
+    "it": "https://santiagoways.com/it/alloggi-sul-cammino-di-santiago-ostelli-locande-e-hotel/",
+    "pt": "https://santiagoways.com/pt/alojamento-no-caminho-de-santiago-albergues-albergues-e-hoteis/"
+   },
+   "titulo": "Alojamiento en el Camino de Santiago: albergues, hostales y hoteles"
+  },
+  {
+   "id": "alojamientos-camino-frances-desde-sarria",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/alojamientos-camino-frances-desde-sarria/",
+    "en": "https://santiagoways.com/en/accommodation-camino-frances-from-sarria/",
+    "de": "https://santiagoways.com/de/unterkuenfte-camino-frances-ab-sarria/",
+    "it": "https://santiagoways.com/it/dove-dormire-cammino-francese-da-sarria/",
+    "pt": "https://santiagoways.com/pt/onde-dormir-caminho-frances-sarria/"
+   },
+   "titulo": "Dónde dormir en el Camino de Santiago desde Sarria: alojamiento etapa por etapa"
+  },
+  {
+   "id": "apostol-santiago-el-mayor",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/apostol-santiago-el-mayor/",
+    "en": "https://santiagoways.com/en/apostle-saint-james-the-greater/",
+    "de": "https://santiagoways.com/de/apostels-jakobus-dem-alteren/",
+    "it": "https://santiagoways.com/it/storia-di-san-giacomo-apostolo/",
+    "pt": "https://santiagoways.com/pt/historia-de-sao-tiago-apostolo/"
+   },
+   "titulo": "Historia del Apóstol Santiago"
+  },
+  {
+   "id": "calzado-camino-de-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/calzado-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-footwear/",
+    "de": "https://santiagoways.com/de/schuhe-jakobsweg/",
+    "it": "https://santiagoways.com/it/scarpe-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/calcado-caminho-de-santiago/"
+   },
+   "titulo": "Qué calzado usar en el Camino de Santiago (2026)"
+  },
+  {
+   "id": "camino-de-santiago-corriendo",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-corriendo/",
+    "en": "https://santiagoways.com/en/running-camino-santiago/",
+    "de": "https://santiagoways.com/de/jakobsweg-laufend-machen/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-correndo/",
+    "pt": "https://santiagoways.com/pt/correr-caminho-de-santiago/"
+   },
+   "titulo": "Hacer el Camino de Santiago corriendo: guía completa"
+  },
+  {
+   "id": "camino-de-santiago-mujeres-sola-seguridad",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-mujeres-sola-seguridad/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-women-alone-safely/",
+    "de": "https://santiagoways.com/de/jakobsweg-alleine-als-frau/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-da-sola-donna/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-sozinha-mulher/"
+   },
+   "titulo": "Camino de Santiago para mujeres: cómo hacerlo sola y con seguridad"
+  },
+  {
+   "id": "camino-de-santiago-organizado-o-por-libre",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-organizado-o-por-libre/",
+    "en": "https://santiagoways.com/en/organised-or-diy-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/jakobsweg-organisiert-oder-auf-eigene-faust/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-organizzato-o-fai-da-te/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-organizado-ou-por-conta-propria/"
+   },
+   "titulo": "Camino de Santiago organizado o por libre: ventajas, diferencias y cuál elegir"
+  },
+  {
+   "id": "camino-de-santiago-para-principiantes",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-para-principiantes/",
+    "en": "https://santiagoways.com/en/tips-for-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/tipps-jakobsweg/",
+    "it": "https://santiagoways.com/it/consigli-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/conselhos-caminho-de-santiago/"
+   },
+   "titulo": "Camino de Santiago para principiantes: consejos esenciales"
+  },
+  {
+   "id": "camino-de-santiago-sarria-o-tui",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-sarria-o-tui/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-sarria-or-tui/",
+    "de": "https://santiagoways.com/de/jakobsweg-sarria-oder-tui/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-sarria-o-tui/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-sarria-ou-tui/"
+   },
+   "titulo": "Camino de Santiago desde Sarria o Tui: cuál elegir en 2026"
+  },
+  {
+   "id": "camino-de-santiago-solo-o-acompanado",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-solo-o-acompanado/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-alone-or-with-company/",
+    "de": "https://santiagoways.com/de/jakobsweg-allein-oder-in-begleitung/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-da-soli-o-in-compagnia/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-sozinho-ou-acompanhado/"
+   },
+   "titulo": "Camino de Santiago solo o acompañado: qué opción es mejor para ti"
+  },
+  {
+   "id": "camino-frances-o-portugues",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-frances-o-portugues/",
+    "en": "https://santiagoways.com/en/camino-portugues-vs-camino-frances/",
+    "de": "https://santiagoways.com/de/camino-frances-vs-portugues/",
+    "it": "https://santiagoways.com/it/cammino-francese-vs-portoghese/",
+    "pt": "https://santiagoways.com/pt/caminho-frances-vs-portugues/"
+   },
+   "titulo": "Camino Portugués o Camino Francés: cuál elegir"
+  },
+  {
+   "id": "camino-portugues-central-o-costa",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-portugues-central-o-costa/",
+    "en": "https://santiagoways.com/en/camino-portugues-or-coastal-route/",
+    "de": "https://santiagoways.com/de/camino-portugues-central-oder-kuestenweg/",
+    "it": "https://santiagoways.com/it/cammino-portoghese-centrale-o-della-costa/",
+    "pt": "https://santiagoways.com/pt/caminho-portugues-central-ou-da-costa/"
+   },
+   "titulo": "Camino Portugués Central o Costa: ¿Cuál Elegir?"
+  },
+  {
+   "id": "camino-santiago-dolor-rodillas",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-dolor-rodillas/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-knee-pain/",
+    "de": "https://santiagoways.com/de/jakobsweg-knieschmerzen/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-dolore-ginocchia/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-dores-joelhos/"
+   },
+   "titulo": "Dolor de rodillas en el Camino de Santiago: cómo evitar lesiones"
+  },
+  {
+   "id": "como-ir-pamplona-saint-jean-pied-de-port",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/como-ir-pamplona-saint-jean-pied-de-port/",
+    "en": "https://santiagoways.com/en/how-to-get-from-pamplona-to-saint-jean-pied-de-port/",
+    "de": "https://santiagoways.com/de/anreise-von-pamplona-nach-saint-jean-pied-de-port/",
+    "it": "https://santiagoways.com/it/come-andare-da-pamplona-a-saint-jean-pied-de-port/",
+    "pt": "https://santiagoways.com/pt/como-ir-de-pamplona-a-saint-jean-pied-de-port/"
+   },
+   "titulo": "Cómo ir de Pamplona a Saint-Jean-Pied-de-Port"
+  },
+  {
+   "id": "como-llegar-a-sarria",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/como-llegar-a-sarria/",
+    "en": "https://santiagoways.com/en/how-to-get-to-sarria/",
+    "de": "https://santiagoways.com/de/wie-kommt-man-nach-sarria/",
+    "it": "https://santiagoways.com/it/come-arrivare-a-sarria/",
+    "pt": "https://santiagoways.com/pt/como-chegas-a-sarria/"
+   },
+   "titulo": "Cómo llegar a Sarria para empezar el Camino de Santiago"
+  },
+  {
+   "id": "como-llegar-a-tui",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/como-llegar-a-tui/",
+    "en": "https://santiagoways.com/en/how-to-get-to-tui/",
+    "de": "https://santiagoways.com/de/anreise-nach-tui/",
+    "it": "https://santiagoways.com/it/come-arrivare-a-tui/",
+    "pt": "https://santiagoways.com/pt/como-chegar-a-tui/"
+   },
+   "titulo": "Cómo llegar a Tui para empezar el Camino Portugués"
+  },
+  {
+   "id": "coste-camino-frances-desde-sarria",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/coste-camino-frances-desde-sarria/",
+    "en": "https://santiagoways.com/en/cost-camino-frances-from-sarria/",
+    "de": "https://santiagoways.com/de/kosten-camino-frances-ab-sarria/",
+    "it": "https://santiagoways.com/it/costo-cammino-francese-da-sarria/",
+    "pt": "https://santiagoways.com/pt/custo-caminho-frances-sarria/"
+   },
+   "titulo": "Cuánto cuesta hacer el Camino de Santiago desde Sarria"
+  },
+  {
+   "id": "credencial-del-peregrino",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/credencial-del-peregrino/",
+    "en": "https://santiagoways.com/en/pilgrim-passport/",
+    "de": "https://santiagoways.com/de/pilgerausweis/",
+    "it": "https://santiagoways.com/it/credenziale-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/credencial-do-caminho-de-santiago/"
+   },
+   "titulo": "Credencial del Camino de Santiago: qué es, dónde conseguirla y cómo funciona"
+  },
+  {
+   "id": "dificultad-camino-del-norte",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/dificultad-camino-del-norte/",
+    "en": "https://santiagoways.com/en/difficulty-camino-del-norte/",
+    "de": "https://santiagoways.com/de/schwierigkeit-camino-del-norte/",
+    "it": "https://santiagoways.com/it/difficolta-camino-del-norte/",
+    "pt": "https://santiagoways.com/pt/dificuldade-camino-del-norte/"
+   },
+   "titulo": "Dificultad del Camino del Norte: qué debes saber antes de hacerlo"
+  },
+  {
+   "id": "estar-en-forma-camino-de-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/estar-en-forma-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/fit-enough-for-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/fit-genug-fuer-den-jakobsweg/",
+    "it": "https://santiagoways.com/it/essere-allenati-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/estar-em-forma-caminho-de-santiago/"
+   },
+   "titulo": "¿Hay que estar en forma para hacer el Camino de Santiago?"
+  },
+  {
+   "id": "etapas-camino-del-norte",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapas-camino-del-norte/",
+    "en": "https://santiagoways.com/en/camino-del-norte-stages-route-distances-map/",
+    "de": "https://santiagoways.com/de/camino-del-norte-etappen/",
+    "it": "https://santiagoways.com/it/tappe-cammino-del-nord/",
+    "pt": "https://santiagoways.com/pt/etapas-caminho-do-norte/"
+   },
+   "titulo": "Etapas del Camino del Norte: distancias y recorrido completo"
+  },
+  {
+   "id": "etapas-camino-frances-desde-saint-jean-pied-de-port",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapas-camino-frances-desde-saint-jean-pied-de-port/",
+    "en": "https://santiagoways.com/en/stages-camino-frances-from-saint-jean-pied-de-port/",
+    "de": "https://santiagoways.com/de/camino-frances-etappen-ab-saint-jean-pied-de-port/",
+    "it": "https://santiagoways.com/it/tappe-cammino-francese-da-saint-jean-pied-de-port/",
+    "pt": "https://santiagoways.com/pt/etapas-caminho-frances-de-saint-jean-pied-de-port/"
+   },
+   "titulo": "Etapas del Camino Francés desde Saint-Jean-Pied-de-Port hasta Santiago"
+  },
+  {
+   "id": "etapas-camino-frances-desde-sarria",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapas-camino-frances-desde-sarria/",
+    "en": "https://santiagoways.com/en/stages-camino-frances-from-sarria/",
+    "de": "https://santiagoways.com/de/etappen-camino-frances-ab-sarria/",
+    "it": "https://santiagoways.com/it/tappe-cammino-francese-da-sarria/",
+    "pt": "https://santiagoways.com/pt/etapas-caminho-frances-sarria/"
+   },
+   "titulo": "Etapas del Camino Francés desde Sarria: recorrido completo hasta Santiago"
+  },
+  {
+   "id": "etapas-camino-ingles",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapas-camino-ingles/",
+    "en": "https://santiagoways.com/en/stages-camino-ingles/",
+    "de": "https://santiagoways.com/de/camino-ingles-etappen/",
+    "it": "https://santiagoways.com/it/tappe-cammino-inglese/",
+    "pt": "https://santiagoways.com/pt/etapas-caminho-ingles/"
+   },
+   "titulo": "Etapas del Camino Inglés: caminando por la Galicia rural"
+  },
+  {
+   "id": "etapas-camino-portugues-desde-tui",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapas-camino-portugues-desde-tui/",
+    "en": "https://santiagoways.com/en/stages-camino-portugues-from-tui/",
+    "de": "https://santiagoways.com/de/etappen-camino-portugues-ab-tui/",
+    "it": "https://santiagoways.com/it/tappe-cammino-portoghese-da-tui/",
+    "pt": "https://santiagoways.com/pt/etapas-caminho-portugues-tui/"
+   },
+   "titulo": "Etapas del Camino Portugués desde Tui: recorrido hasta Santiago"
+  },
+  {
+   "id": "etapas-camino-portugues-por-la-costa",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapas-camino-portugues-por-la-costa/",
+    "en": "https://santiagoways.com/en/stages-camino-portuguese-coastal-route/",
+    "de": "https://santiagoways.com/de/etappen-camino-portugues-kuestenweg/",
+    "it": "https://santiagoways.com/it/tappe-cammino-portoghese-della-costa/",
+    "pt": "https://santiagoways.com/pt/etapas-caminho-portugues-da-costa/"
+   },
+   "titulo": "Etapas del Camino Portugués por la Costa: distancias, dificultad y planificación"
+  },
+  {
+   "id": "guia-camino-de-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/guia-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-guide/",
+    "de": "https://santiagoways.com/de/jakobsweg-guide/",
+    "it": "https://santiagoways.com/it/guida-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/guia-caminho-de-santiago/"
+   },
+   "titulo": "Camino de Santiago: guía completa para organizar tu viaje"
+  },
+  {
+   "id": "guia-camino-del-norte",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/guia-camino-del-norte/",
+    "en": "https://santiagoways.com/en/guide-camino-del-norte/",
+    "de": "https://santiagoways.com/de/guide-camino-del-norte/",
+    "it": "https://santiagoways.com/it/guida-cammino-del-nord/",
+    "pt": "https://santiagoways.com/pt/guia-caminho-do-norte/"
+   },
+   "titulo": "Guía del Camino del Norte: etapas, dificultad y consejos"
+  },
+  {
+   "id": "guia-camino-frances-desde-sarria",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/guia-camino-frances-desde-sarria/",
+    "en": "https://santiagoways.com/en/guide-camino-frances-from-sarria/",
+    "de": "https://santiagoways.com/de/guide-camino-frances-ab-sarria/",
+    "it": "https://santiagoways.com/it/guida-cammino-francese-da-sarria/",
+    "pt": "https://santiagoways.com/pt/guia-caminho-frances-sarria/"
+   },
+   "titulo": "Guía Completa del Camino Francés desde Sarria"
+  },
+  {
+   "id": "guia-camino-portugues-desde-tui",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/guia-camino-portugues-desde-tui/",
+    "en": "https://santiagoways.com/en/guide-camino-portugues-from-tui/",
+    "de": "https://santiagoways.com/de/guide-camino-portugues-ab-tui/",
+    "it": "https://santiagoways.com/it/guida-cammino-portoghese-da-tui/",
+    "pt": "https://santiagoways.com/pt/guia-caminho-portugues-tui/"
+   },
+   "titulo": "Guía Completa del Camino Portugués desde Tui"
+  },
+  {
+   "id": "guia-camino-santiago-desde-baiona",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/guia-camino-santiago-desde-baiona/",
+    "en": "https://santiagoways.com/en/guide-camino-de-santiago-from-baiona/",
+    "de": "https://santiagoways.com/de/guide-jakobsweg-ab-baiona/",
+    "it": "https://santiagoways.com/it/guida-cammino-di-santiago-baiona/",
+    "pt": "https://santiagoways.com/pt/guia-caminho-de-santiago-desde-baiona/"
+   },
+   "titulo": "Guía completa del Camino de Santiago desde Baiona"
+  },
+  {
+   "id": "imprescindibles-camino-de-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/imprescindibles-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-essentials/",
+    "de": "https://santiagoways.com/de/jakobsweg-unverzichtbares/",
+    "it": "https://santiagoways.com/it/essenziali-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/essenciais-caminho-de-santiago/"
+   },
+   "titulo": "Imprescindibles para el Camino de Santiago: los básicos que no pueden faltar"
+  },
+  {
+   "id": "mejor-epoca-camino-frances-desde-sarria",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/mejor-epoca-camino-frances-desde-sarria/",
+    "en": "https://santiagoways.com/en/best-time-camino-frances-from-sarria/",
+    "de": "https://santiagoways.com/de/beste-reisezeit-camino-frances-ab-sarria/",
+    "it": "https://santiagoways.com/it/periodo-migliore-cammino-francese-da-sarria/",
+    "pt": "https://santiagoways.com/pt/melhor-epoca-caminho-frances-desde-sarria/"
+   },
+   "titulo": "¿Cuál es la mejor época para el Camino Francés desde Sarria?"
+  },
+  {
+   "id": "opiniones",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/opiniones/",
+    "en": "https://santiagoways.com/en/reviews/",
+    "de": "https://santiagoways.com/de/bewertungen/",
+    "it": "https://santiagoways.com/it/recensioni/",
+    "pt": "https://santiagoways.com/pt/opinioes/"
+   },
+   "titulo": "Opiniones de Santiago Ways: valoraciones reales de nuestros clientes"
+  },
+  {
+   "id": "planificar-camino-de-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/planificar-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/plan-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/jakobsweg-planen/",
+    "it": "https://santiagoways.com/it/pianificare-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/planear-caminho-de-santiago/"
+   },
+   "titulo": "Cómo Planificar tu Camino de Santiago Paso a Paso"
+  },
+  {
+   "id": "que-camino-de-santiago-elegir",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/que-camino-de-santiago-elegir/",
+    "en": "https://santiagoways.com/en/which-camino-de-santiago-choose/",
+    "de": "https://santiagoways.com/de/welcher-jakobsweg-passt-zu-dir/",
+    "it": "https://santiagoways.com/it/quale-percorso-scegliere/",
+    "pt": "https://santiagoways.com/pt/qual-o-caminho-a-escolher/"
+   },
+   "titulo": "Qué Camino de Santiago elegir en 2026"
+  },
+  {
+   "id": "que-llevar-camino-de-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/que-llevar-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/what-to-pack-for-the-camino/",
+    "de": "https://santiagoways.com/de/was-man-auf-dem-jakobsweg-braucht/",
+    "it": "https://santiagoways.com/it/cosa-portare-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/o-que-levar-caminho-de-santiago/"
+   },
+   "titulo": "Qué llevar al Camino de Santiago: checklist 2026"
+  },
+  {
+   "id": "ropa-camino-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/ropa-camino-santiago/",
+    "en": "https://santiagoways.com/en/clothing-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/kleidung-jakobsweg/",
+    "it": "https://santiagoways.com/it/abbigliamento-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/roupa-caminho-de-santiago/"
+   },
+   "titulo": "Ropa para el Camino de Santiago: épocas del año"
+  },
+  {
+   "id": "seguridad-camino-de-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/seguridad-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-safety/",
+    "de": "https://santiagoways.com/de/sicher-jakobsweg/",
+    "it": "https://santiagoways.com/it/sicuro-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/seguro-caminho-de-santiago/"
+   },
+   "titulo": "¿Es seguro hacer el Camino de Santiago? Seguridad real, riesgos y cómo prevenirlos"
+  },
+  {
+   "id": "seniors-camino-de-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/seniors-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/seniors-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/senioren-jakobsweg/",
+    "it": "https://santiagoways.com/it/anziani-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/senior-caminho-de-santiago/"
+   },
+   "titulo": "Camino de Santiago para seniors: mejores rutas, consejos y cómo hacerlo con comodidad"
+  },
+  {
+   "id": "transporte-de-mochilas-en-el-camino-de-santiago",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/transporte-de-mochilas-en-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/luggage-transfer-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/gepaecktransport-jakobsweg/",
+    "it": "https://santiagoways.com/it/trasporto-bagagli-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/transporte-bagagem-caminho-de-santiago/"
+   },
+   "titulo": "Transporte de mochilas en el Camino de Santiago: precio, funcionamiento y consejos"
+  },
+  {
+   "id": "xacobeo",
+   "seccion": "blogs-samuel",
+   "urls": {
+    "es": "https://santiagoways.com/es/xacobeo/",
+    "en": "https://santiagoways.com/en/xacobeo/",
+    "de": "https://santiagoways.com/de/xacobeo/",
+    "it": "https://santiagoways.com/it/xacobeo/",
+    "pt": "https://santiagoways.com/pt/xacobeo/"
+   },
+   "titulo": "Xacobeo 2027: guía completa del Año Santo Compostelano"
+  },
+  {
+   "id": "10-razones-para-hacer-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/10-razones-para-hacer-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/10-reasons-for-doing-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/10-gruende-um-den-jakobsweg-zu-machen/",
+    "it": "https://santiagoways.com/it/10-motivi-per-fare-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/10-razoes-para-fazeres-o-caminho-de-santiago/"
+   },
+   "titulo": "10 razones para hacer el Camino de Santiago"
+  },
+  {
+   "id": "5-consejos-para-hacer-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/5-consejos-para-hacer-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/5-tips-for-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/5-ratschlage-fur-den-jakobsweg/",
+    "it": "https://santiagoways.com/it/5-consigli-per-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/5-dicas-para-o-caminho-de-santiago/"
+   },
+   "titulo": "5 consejos para hacer el Camino de Santiago"
+  },
+  {
+   "id": "5-razones-para-hacer-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/5-razones-para-hacer-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/5-reasons-to-do-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/5-grunde-um-den-jakobsweg-zu-machen/",
+    "it": "https://santiagoways.com/it/5-motivi-per-fare-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/5-razoes-para-fazeres-o-caminho-de-santiago/"
+   },
+   "titulo": "5 razones para hacer el Camino de Santiago"
+  },
+  {
+   "id": "5-situaciones-que-muestran-que-hiciste-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/5-situaciones-que-muestran-que-hiciste-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/5-situations-that-show-you-did-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/5-situationen-die-zeigen-dass-sie-den-jakobsweg-gemacht-haben/",
+    "it": "https://santiagoways.com/it/5-situazioni-che-dimostrano-che-avete-fatto-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/5-situacoes-que-demonstram-que-fizeste-o-caminho-de-santiago/"
+   },
+   "titulo": "5 situaciones que muestran que hiciste el Camino de Santiago"
+  },
+  {
+   "id": "7-verdades-sobre-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/7-verdades-sobre-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/7-truths-about-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/7-wahrheiten-zum-jakobsweg/",
+    "it": "https://santiagoways.com/it/7-verita-sul-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/7-verdades-sobre-o-caminho-de-santiago/"
+   },
+   "titulo": "7 verdades sobre el Camino de Santiago"
+  },
+  {
+   "id": "actividades-en-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/actividades-en-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/activities-over-the-santiago-way/",
+    "de": "https://santiagoways.com/de/aktivitaten-auf-dem-jakobsweg-es-gibt-keinen-grund-sich-zu-langweilen/",
+    "it": "https://santiagoways.com/it/attivita-sul-cammino-di-santiago-non-ci-sono-scuse-per-annoiarsi/",
+    "pt": "https://santiagoways.com/pt/actividades-no-caminho-de-santiago-nao-ha-desculpa-para-te-aborreceres/"
+   },
+   "titulo": "Actividades en el Camino de Santiago, ¡no hay excusa para aburrirse!"
+  },
+  {
+   "id": "agencias-del-camino-de-santiago-cual-es-la-mejor",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/agencias-del-camino-de-santiago-cual-es-la-mejor/",
+    "en": "https://santiagoways.com/en/agencies-camino-santiago-which-is-the-best/",
+    "de": "https://santiagoways.com/de/reiseburos-jakobsweg-ranking-welches-ist-das-beste/",
+    "it": "https://santiagoways.com/it/agenzie-del-cammino-di-santiago-qual-migliore/",
+    "pt": "https://santiagoways.com/pt/agencias-do-caminho-de-santiago-qual-melhor/"
+   },
+   "titulo": "Agencias del Camino de Santiago: ¿cuál es la mejor?"
+  },
+  {
+   "id": "aparcar-santiago-compostela-sarria-otros",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/aparcar-santiago-compostela-sarria-otros/",
+    "en": "https://santiagoways.com/en/where-to-park-to-do-the-camino-de-santiago-santiago-de-compostela-sarria-and-other-traditional-departure-points/",
+    "de": "https://santiagoways.com/de/wo-parkt-man-wenn-man-den-jakobsweg-machen-moechte-santiago-de-compostela-sarria-und-andere-traditionelle-startpunkte/",
+    "it": "https://santiagoways.com/it/dove-parcheggiare-per-il-cammino-di-santiago-santiago-de-compostela-sarria-e-altri-punti-di-partenza-tradizionali/",
+    "pt": "https://santiagoways.com/pt/onde-estacionar-para-o-caminho-de-santiago-santiago-de-compostela-sarria-e-outros-pontos-de-partida-tradicionais/"
+   },
+   "titulo": "Dónde aparcar para hacer el Camino de Santiago: Santiago de Compostela, Sarria y otros pun"
+  },
+  {
+   "id": "aprende-a-preparar-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/aprende-a-preparar-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/learn-how-to-prepare-for-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/lernen-sich-fur-den-jakobsweg-vorzubereiten/",
+    "it": "https://santiagoways.com/it/imparare-a-prepararsi-per-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/aprende-a-preparar-te-para-o-caminho-de-santiago/"
+   },
+   "titulo": "Aprende a preparar el Camino de Santiago"
+  },
+  {
+   "id": "arzua-localidad-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/arzua-localidad-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/arzua-town-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/arzua-staedte-mit-dem-charme-des-jakobsweges/",
+    "it": "https://santiagoways.com/it/arzua-unaffascinante-cittadina-sul-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/arzua-uma-vila-encantadora-no-caminho-de-santiago/"
+   },
+   "titulo": "Arzúa: una localidad con encanto en el Camino de Santiago"
+  },
+  {
+   "id": "botafumeiro-santiago-compostela",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/botafumeiro-santiago-compostela/",
+    "en": "https://santiagoways.com/en/the-botafumeiro-in-the-cathedral-of-santiago-de-compostela/",
+    "de": "https://santiagoways.com/de/der-botafumeiro-von-santiago-de-compostela/",
+    "it": "https://santiagoways.com/it/il-botafumeiro-di-santiago-de-compostela/",
+    "pt": "https://santiagoways.com/pt/o-botafumeiro-de-santiago-de-compostela/"
+   },
+   "titulo": "El Botafumeiro de Santiago de Compostela"
+  },
+  {
+   "id": "calabaza-del-peregrino-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/calabaza-del-peregrino-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/pilgrims-pumpkin-camino-santiago/",
+    "de": "https://santiagoways.com/de/pilgerkurbis-jakobsweges/",
+    "it": "https://santiagoways.com/it/la-zucca-del-pellegrino-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/a-cabaca-do-peregrino-do-caminho-de-santiago/"
+   },
+   "titulo": "La Calabaza del Peregrino del Camino de Santiago"
+  },
+  {
+   "id": "camino-de-finisterre-ruta-fin-del-mundo",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-finisterre-ruta-fin-del-mundo/",
+    "en": "https://santiagoways.com/en/the-camino-de-finisterre-route-end-of-the-world/",
+    "de": "https://santiagoways.com/de/der-finisterre-weg-bis-zum-ende-der-welt/",
+    "it": "https://santiagoways.com/it/il-cammino-di-finisterre-la-rotta-verso-la-fine-del-mondo/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-finisterra-a-rota-para-o-fim-do-mundo/"
+   },
+   "titulo": "El Camino de Finisterre: La ruta hacia el fin del mundo"
+  },
+  {
+   "id": "camino-de-invierno-rutas-camino-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-invierno-rutas-camino-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-invierno-routes-camino-santiago/",
+    "de": "https://santiagoways.com/de/winterweg-routen-jakobsweg/",
+    "it": "https://santiagoways.com/it/il-fascino-del-cammino-dinverno-uno-degli-itinerari-piu-particolari-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/os-encantos-do-caminho-de-inverno-uma-das-rotas-mais-especiais-do-caminho-de-santiago/"
+   },
+   "titulo": "Los encantos del Camino de Invierno: una de las rutas más especiales del Camino de Santiag"
+  },
+  {
+   "id": "camino-de-la-costa",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-la-costa/",
+    "en": "https://santiagoways.com/en/coastal-way-spain/",
+    "de": "https://santiagoways.com/de/kuestenweg-meer-berge-und-gastronomie-in-einer-einzigartigen-umgebung/",
+    "it": "https://santiagoways.com/it/camino-de-la-costa-mare-montagna-e-gastronomia-in-un-ambiente-unico/",
+    "pt": "https://santiagoways.com/pt/camino-de-la-costa-mar-montanha-e-gastronomia-num-ambiente-unico/"
+   },
+   "titulo": "Camino de la Costa: mar, montaña y gastronomía en un entorno único"
+  },
+  {
+   "id": "camino-de-santiago-2021-jubileo",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-2021-jubileo/",
+    "en": "https://santiagoways.com/en/camino-santiago-2021-jubilee/",
+    "de": "https://santiagoways.com/de/jakobsweg-jahr-2021-jubeljahr/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-nel-2021/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-2021/"
+   },
+   "titulo": "Camino de Santiago en 2021"
+  },
+  {
+   "id": "camino-de-santiago-a-caballo",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-a-caballo/",
+    "en": "https://santiagoways.com/en/camino-santiago-horseback/",
+    "de": "https://santiagoways.com/de/jakobsweg-zu-pferd/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-a-cavallo-unaltra-via-di-pellegrinaggio/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-a-cavalo-outra-forma-de-peregrinacao/"
+   },
+   "titulo": "El Camino de Santiago a caballo: otra forma de peregrinar"
+  },
+  {
+   "id": "camino-de-santiago-bici-guia-del-bicigrino",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-bici-guia-del-bicigrino/",
+    "en": "https://santiagoways.com/en/camino-santiago-bike/",
+    "de": "https://santiagoways.com/de/jakobsweg-fahrrad/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-in-bicicletta-una-guida-per-ciclisti/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-bicicleta-um-guia-para-ciclistas/"
+   },
+   "titulo": "Camino de Santiago en bici: guía del bicigrino"
+  },
+  {
+   "id": "camino-de-santiago-con-bebe",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-con-bebe/",
+    "en": "https://santiagoways.com/en/the-camino-de-santiago-with-a-baby/",
+    "de": "https://santiagoways.com/de/der-jakobsweg-mit-einem-baby/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-con-un-bambino/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-com-um-bebe/"
+   },
+   "titulo": "El Camino de Santiago con un bebé"
+  },
+  {
+   "id": "camino-de-santiago-con-uno-o-dos-bastones",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-con-uno-o-dos-bastones/",
+    "en": "https://santiagoways.com/en/camino-santiago-trekking-poles/",
+    "de": "https://santiagoways.com/de/jakobsweg-mit-einem-oder-zwei-stocken/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-con-uno-o-due-bastoni-da-trekking/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-com-uma-ou-duas-bengalas/"
+   },
+   "titulo": "Camino de Santiago con uno o dos bastones"
+  },
+  {
+   "id": "camino-de-santiago-desde-barcelona",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-desde-barcelona/",
+    "en": "https://santiagoways.com/en/camino-catalan-the-camino-de-santiago-from-barcelona/",
+    "de": "https://santiagoways.com/de/camino-catalan-der-jakobsweg-ab-barcelona/",
+    "it": "https://santiagoways.com/it/il-cammino-catalano-il-cammino-di-santiago-da-barcellona/",
+    "pt": "https://santiagoways.com/pt/o-caminho-da-catalunha-o-caminho-de-santiago-desde-barcelona/"
+   },
+   "titulo": "Camino Catalán: el Camino de Santiago desde Barcelona"
+  },
+  {
+   "id": "camino-de-santiago-desde-salamanca",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-desde-salamanca/",
+    "en": "https://santiagoways.com/en/the-camino-de-santiago-from-salamanca/",
+    "de": "https://santiagoways.com/de/der-jakobsweg-ab-salamanca/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-da-salamanca/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-desde-salamanca/"
+   },
+   "titulo": "Camino de Santiago desde Salamanca"
+  },
+  {
+   "id": "camino-de-santiago-desde-sevilla",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-desde-sevilla/",
+    "en": "https://santiagoways.com/en/completing-the-camino-de-santiago-from-seville/",
+    "de": "https://santiagoways.com/de/jakobsweg-ab-sevilla/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-da-siviglia/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-a-partir-de-sevilha/"
+   },
+   "titulo": "Camino de Santiago desde Sevilla"
+  },
+  {
+   "id": "camino-de-santiago-en-bici-que-llevar",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-en-bici-que-llevar/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-by-bike-what-do-i-take/",
+    "de": "https://santiagoways.com/de/jakobsweg-mit-dem-fahrrad-was-soll-man-mitnehmen/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-in-bicicletta-cosa-portare/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-de-bicicleta-o-que-deves-levar/"
+   },
+   "titulo": "Camino de Santiago en bici, ¿qué llevar?"
+  },
+  {
+   "id": "camino-de-santiago-en-cinco-dias",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-en-cinco-dias/",
+    "en": "https://santiagoways.com/en/walking-the-santiago-way-in-five-days/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-in-funf-tagen-zurucklegen/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-in-cinque-giorni/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-cinco-dias/"
+   },
+   "titulo": "Hacer el Camino de Santiago en cinco días: ¡sí, es posible!"
+  },
+  {
+   "id": "camino-de-santiago-en-moto",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-en-moto/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-by-motorbike/",
+    "de": "https://santiagoways.com/de/jakobsweg-mit-dem-motorrad/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-in-moto/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-de-mota/"
+   },
+   "titulo": "Camino de Santiago en moto"
+  },
+  {
+   "id": "camino-de-santiago-en-una-semana-7-dias",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-en-una-semana-7-dias/",
+    "en": "https://santiagoways.com/en/camino-santiago-week-7-days/",
+    "de": "https://santiagoways.com/de/jakobsweg-einer-woche-7-tagen/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-una-settimana-7-giorni-di-esperienze-intense/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-numa-semana-7-dias-de-experiencias-intensas/"
+   },
+   "titulo": "El Camino de Santiago en una semana: 7 días de intensas experiencias"
+  },
+  {
+   "id": "camino-de-santiago-informacion",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-informacion/",
+    "en": "https://santiagoways.com/en/camino-santiago-information/",
+    "de": "https://santiagoways.com/de/jakobsweg-informationen/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-informazioni/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-informacoes/"
+   },
+   "titulo": "Camino de Santiago: información"
+  },
+  {
+   "id": "camino-de-santiago-japones",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-japones/",
+    "en": "https://santiagoways.com/en/the-japanese-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/japanischer-jakobsweg/",
+    "it": "https://santiagoways.com/it/cammino-giapponese-di-santiago/",
+    "pt": "https://santiagoways.com/pt/caminho-japones-de-santiago/"
+   },
+   "titulo": "Camino de Santiago Japonés"
+  },
+  {
+   "id": "camino-de-santiago-jubilados-mayores",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-jubilados-mayores/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-for-pensioners-and-seniors/",
+    "de": "https://santiagoways.com/de/jakobsweg-senioren-rentner/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-per-pensionati-e-anziani/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-para-reformados-e-idosos/"
+   },
+   "titulo": "Camino de Santiago para jubilados y personas mayores"
+  },
+  {
+   "id": "camino-de-santiago-para-hombres",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-para-hombres/",
+    "en": "https://santiagoways.com/en/the-camino-de-santiago-for-men/",
+    "de": "https://santiagoways.com/de/jakobsweg-fur-manner/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-per-uomini/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-para-homens/"
+   },
+   "titulo": "Camino de Santiago para hombres"
+  },
+  {
+   "id": "camino-de-santiago-para-jovenes",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-para-jovenes/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-for-young-people/",
+    "de": "https://santiagoways.com/de/jakobsweg-fur-junge-leute/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-per-i-giovani/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-para-jovens/"
+   },
+   "titulo": "Camino de Santiago para jóvenes"
+  },
+  {
+   "id": "camino-de-santiago-patrimonio-humanidad-unesco",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-patrimonio-humanidad-unesco/",
+    "en": "https://santiagoways.com/en/camino-santiago-world-heritage-site-unesco/",
+    "de": "https://santiagoways.com/de/jakobsweg-unesco-weltkulturerbe/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-patrimonio-mondiale-dellunesco/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-patrimonio-mundial-da-unesco/"
+   },
+   "titulo": "Camino de Santiago: Patrimonio de la Humanidad por la Unesco"
+  },
+  {
+   "id": "camino-de-santiago-por-una-buena-causa",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-por-una-buena-causa/",
+    "en": "https://santiagoways.com/en/the-santiago-way-for-a-good-cause/",
+    "de": "https://santiagoways.com/de/jakobsweg-guter-zweck/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-per-una-buona-causa-mille-storie-di-superamento-delle-avversita/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-por-uma-boa-causa-mil-historias-de-superacao/"
+   },
+   "titulo": "Camino de Santiago por una buena causa: mil historias de superación"
+  },
+  {
+   "id": "camino-de-santiago-presupuesto",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-presupuesto/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-organize-your-budget/",
+    "de": "https://santiagoways.com/de/budget-jakobsweg/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-organizzate-il-vostro-budget/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-organiza-o-teu-orcamento/"
+   },
+   "titulo": "Hacer el Camino de Santiago ¡Organiza tu presupuesto!"
+  },
+  {
+   "id": "camino-de-santiago-reservas",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-reservas/",
+    "en": "https://santiagoways.com/en/camino-santiago-reservations/",
+    "de": "https://santiagoways.com/de/jakobsweg-reservieren/",
+    "it": "https://santiagoways.com/it/prenotazioni-per-il-cammino-di-santiago-e-necessario-farle/",
+    "pt": "https://santiagoways.com/pt/reservas-para-o-caminho-de-santiago-e-necessario-faze-las/"
+   },
+   "titulo": "Camino de Santiago reservas: ¿es necesario hacerlas?"
+  },
+  {
+   "id": "camino-de-santiago-ultimos-100-km",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-ultimos-100-km/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-last-100-km/",
+    "de": "https://santiagoways.com/de/der-jakobsweg-die-letzten-100-km/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-ultimi-100-km/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-ultimos-100-km/"
+   },
+   "titulo": "Camino de Santiago: últimos 100 km"
+  },
+  {
+   "id": "camino-de-santiago-ultimos-200-km",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-ultimos-200-km/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-the-last-200-km/",
+    "de": "https://santiagoways.com/de/der-jakobsweg-die-letzten-200-km/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-ultimi-200-km/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-ultimos-200-km/"
+   },
+   "titulo": "Camino de Santiago: últimos 200 km"
+  },
+  {
+   "id": "camino-de-ucles",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-ucles/",
+    "en": "https://santiagoways.com/en/the-ucles-way/",
+    "de": "https://santiagoways.com/de/camino-ucles/",
+    "it": "https://santiagoways.com/it/camino-de-ucles-recupero-di-un-cammino-dal-cuore-di-madrid/",
+    "pt": "https://santiagoways.com/pt/caminho-de-ucles-recuperacao-de-uma-caminhada-a-partir-do-coracao-de-madrid/"
+   },
+   "titulo": "Camino de Uclés, recuperación de un paseo desde el corazón de Madrid"
+  },
+  {
+   "id": "camino-del-salvador-leon-oviedo",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-del-salvador-leon-oviedo/",
+    "en": "https://santiagoways.com/en/camino-del-salvador-from-leon-to-oviedo/",
+    "de": "https://santiagoways.com/de/weg-des-erlosers-von-leon-nach-oviedo/",
+    "it": "https://santiagoways.com/it/il-cammino-del-salvatore-da-leon-a-oviedo/",
+    "pt": "https://santiagoways.com/pt/o-caminho-do-salvador-de-leon-a-oviedo/"
+   },
+   "titulo": "Camino del Salvador: de León a Oviedo"
+  },
+  {
+   "id": "camino-ebro",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-ebro/",
+    "en": "https://santiagoways.com/en/camino-ebro-stages/",
+    "de": "https://santiagoways.com/de/der-ebro-weg/",
+    "it": "https://santiagoways.com/it/la-via-dellebro/",
+    "pt": "https://santiagoways.com/pt/o-caminho-do-ebro/"
+   },
+   "titulo": "Camino del Ebro"
+  },
+  {
+   "id": "camino-lebaniego-en-el-2017-ano-jubilar",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-lebaniego-en-el-2017-ano-jubilar/",
+    "en": "https://santiagoways.com/en/camino-lebaniego-jubilee-year-2017/",
+    "de": "https://santiagoways.com/de/camino-lebaniego-jubeljahr-2017/",
+    "it": "https://santiagoways.com/it/il-cammino-di-lebaniego-anno-giubilare-2017/",
+    "pt": "https://santiagoways.com/pt/o-caminho-lebaniego-ano-jubilar-2017/"
+   },
+   "titulo": "Camino Lebaniego, Año Jubilar 2017"
+  },
+  {
+   "id": "camino-levante",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-levante/",
+    "en": "https://santiagoways.com/en/camino-de-levante-a-route-from-valencia/",
+    "de": "https://santiagoways.com/de/camino-de-levante-eine-route-von-valencia-aus/",
+    "it": "https://santiagoways.com/it/camino-de-levante-un-percorso-da-valencia/",
+    "pt": "https://santiagoways.com/pt/camino-de-levante-uma-rota-a-partir-de-valencia/"
+   },
+   "titulo": "Camino de Levante: una ruta desde Valencia"
+  },
+  {
+   "id": "camino-sanabres",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-sanabres/",
+    "en": "https://santiagoways.com/en/the-camino-sanabres/",
+    "de": "https://santiagoways.com/de/sanabres-weg/",
+    "it": "https://santiagoways.com/it/il-cammino-di-sanabres-la-fine-dellitinerario-dargento/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-sanabres-o-fim-da-rota-da-prata/"
+   },
+   "titulo": "Camino Sanabrés: el final de la Vía de la Plata"
+  },
+  {
+   "id": "camino-santiago-10-dias",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-10-dias/",
+    "en": "https://santiagoways.com/en/camino-santiago-10-days/",
+    "de": "https://santiagoways.com/de/jakobsweg-10-tagen/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-10-giorni-piu-di-una-semplice-vacanza/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-10-dias-mais-do-que-umas-ferias/"
+   },
+   "titulo": "El Camino de Santiago en 10 días: más que unas vacaciones"
+  },
+  {
+   "id": "camino-santiago-20-dias",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-20-dias/",
+    "en": "https://santiagoways.com/en/camino-santiago-20-days/",
+    "de": "https://santiagoways.com/de/jakobsweg-20-tagen/",
+    "it": "https://santiagoways.com/it/20-giorni-sul-cammino-di-santiago-un-lusso-per-pochi/",
+    "pt": "https://santiagoways.com/pt/20-dias-no-caminho-de-santiago-um-luxo-para-poucos/"
+   },
+   "titulo": "20 días en el Camino de Santiago: un lujo para pocos"
+  },
+  {
+   "id": "camino-santiago-2020",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-2020/",
+    "en": "https://santiagoways.com/en/camino-santiago-in-2020/",
+    "de": "https://santiagoways.com/de/jakobsweg-jahr-2020/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-nel-2020/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-2020/"
+   },
+   "titulo": "Camino de Santiago en 2020"
+  },
+  {
+   "id": "camino-santiago-3-dias",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-3-dias/",
+    "en": "https://santiagoways.com/en/camino-santiago-3-days/",
+    "de": "https://santiagoways.com/de/jakobsweg-3-tagen/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-3-giorni-sfruttare-al-meglio-qualsiasi-weekend-lungo/",
+    "pt": "https://santiagoways.com/pt/faz-o-caminho-de-santiago-em-3-dias-aproveita-ao-maximo-qualquer-fim-de-semana-prolongado/"
+   },
+   "titulo": "Hacer el Camino de Santiago en 3 días: aprovecha cualquier puente"
+  },
+  {
+   "id": "camino-santiago-4-dias",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-4-dias/",
+    "en": "https://santiagoways.com/en/camino-santiago-4-days/",
+    "de": "https://santiagoways.com/de/jakobsweg-4-tagen/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-4-giorni-organizzare-una-fuga/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-4-dias-organiza-uma-escapadela/"
+   },
+   "titulo": "El Camino de Santiago en 4 días: organiza una escapada"
+  },
+  {
+   "id": "camino-santiago-6-dias",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-6-dias/",
+    "en": "https://santiagoways.com/en/camino-santiago-6-days/",
+    "de": "https://santiagoways.com/de/jakobsweg-6-tagen/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-6-giorni-staccare-la-spina/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-6-dias-desliga-te-de-tudo/"
+   },
+   "titulo": "El Camino de Santiago en 6 días: desconecta de todo"
+  },
+  {
+   "id": "camino-santiago-8-dias",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-8-dias/",
+    "en": "https://santiagoways.com/en/camino-santiago-8-days/",
+    "de": "https://santiagoways.com/de/jakobsweg-8-tagen/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-8-giorni-il-viaggio-perfetto/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-8-dias-a-viagem-perfeita/"
+   },
+   "titulo": "Hacer el Camino de Santiago en 8 días: el viaje perfecto"
+  },
+  {
+   "id": "camino-santiago-9-dias",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-9-dias/",
+    "en": "https://santiagoways.com/en/camino-santiago-9-days/",
+    "de": "https://santiagoways.com/de/jakobsweg-9-tagen/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-9-giorni-un-buon-piano/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-9-dias-um-bom-plano/"
+   },
+   "titulo": "El Camino de Santiago en 9 días: ¡un buen plan!"
+  },
+  {
+   "id": "camino-santiago-abril",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-abril/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-in-april-the-high-season-begins/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-im-april-wandern-beginn-der-hauptsaison/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-in-aprile-inizio-dellalta-stagione/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-abril-inicio-da-epoca-alta/"
+   },
+   "titulo": "Hacer el Camino de Santiago en abril: comienzo de la temporada alta"
+  },
+  {
+   "id": "camino-santiago-agosto",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-agosto/",
+    "en": "https://santiagoways.com/en/camino-santiago-august/",
+    "de": "https://santiagoways.com/de/jakobsweg-august/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-agosto-il-mese-con-il-maggior-afflusso-di-pellegrini/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-agosto-o-mes-com-maior-afluencia-de-peregrinos/"
+   },
+   "titulo": "Hacer el Camino de Santiago en agosto: el mes de mayor afluencia de peregrinos"
+  },
+  {
+   "id": "camino-santiago-aragones",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-aragones/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-aragones-stages/",
+    "de": "https://santiagoways.com/de/der-aragonesische-jakobsweg-etappen/",
+    "it": "https://santiagoways.com/it/il-cammino-aragonese-di-santiago-tappe/",
+    "pt": "https://santiagoways.com/pt/o-caminho-aragones-de-santiago-etapas/"
+   },
+   "titulo": "Camino de Santiago Aragonés: etapas"
+  },
+  {
+   "id": "camino-santiago-bici-una-aventura-ruedas",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-bici-una-aventura-ruedas/",
+    "en": "https://santiagoways.com/en/the-camino-santiago-on-bike-an-adventure-on-wheels/",
+    "de": "https://santiagoways.com/de/der-jakobsweg-mit-dem-fahrrad-ein-abenteuer-auf-raedern/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-bicicletta-unavventura-su-ruote/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-bicicleta-uma-aventura-sobre-rodas/"
+   },
+   "titulo": "El Camino de Santiago en bici ¡Una aventura sobre ruedas!"
+  },
+  {
+   "id": "camino-santiago-enero",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-enero/",
+    "en": "https://santiagoways.com/en/camino-santiago-route-january/",
+    "de": "https://santiagoways.com/de/jakobsweg-januar-routen/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-gennaio-un-buon-modo-per-iniziare-il-nuovo-anno/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-janeiro-uma-boa-maneira-de-comecar-o-novo-ano/"
+   },
+   "titulo": "Hacer el Camino de Santiago en enero: una buena forma de empezar el año"
+  },
+  {
+   "id": "camino-santiago-febrero",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-febrero/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-in-february-carnivals-and-more/",
+    "de": "https://santiagoways.com/de/auf-dem-jakobsweg-im-februar-karneval-und-mehr/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-febbraio-carnevali-e-altro-ancora/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-fevereiro-carnavais-e-muito-mais/"
+   },
+   "titulo": "Hacer el Camino de Santiago en febrero: carnavales y más"
+  },
+  {
+   "id": "camino-santiago-gato",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-gato/",
+    "en": "https://santiagoways.com/en/the-camino-de-santiago-with-your-cat/",
+    "de": "https://santiagoways.com/de/jakobsweg-mit-katze/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-con-un-gatto/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-com-um-gato/"
+   },
+   "titulo": "Camino de Santiago con gato"
+  },
+  {
+   "id": "camino-santiago-invierno-ruta-tranquilidad",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-invierno-ruta-tranquilidad/",
+    "en": "https://santiagoways.com/en/camino-santiago-winter-peaceful-route/",
+    "de": "https://santiagoways.com/de/jakobsweg-winter-die-route-der-stille/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-inverno-litinerario-della-tranquillita/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-no-inverno-a-rota-da-tranquilidade/"
+   },
+   "titulo": "El Camino de Santiago en invierno: la ruta de la tranquilidad"
+  },
+  {
+   "id": "camino-santiago-julio",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-julio/",
+    "en": "https://santiagoways.com/en/camino-santiago-july/",
+    "de": "https://santiagoways.com/de/jakobsweg-juli/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-a-luglio-caldo-e-festeggiamenti/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-julho-calor-e-festa/"
+   },
+   "titulo": "Hacer el Camino de Santiago en julio: calor y fiestas"
+  },
+  {
+   "id": "camino-santiago-junio",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-junio/",
+    "en": "https://santiagoways.com/en/camino-santiago-june/",
+    "de": "https://santiagoways.com/de/jakobsweg-juni/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-giugno-uno-dei-mesi-migliori-per-un-pellegrinaggio/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-junho-um-dos-melhores-meses-para-uma-peregrinacao/"
+   },
+   "titulo": "Hacer el Camino de Santiago en junio: uno de los mejores meses para peregrinar"
+  },
+  {
+   "id": "camino-santiago-kayak",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-kayak/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-in-kayak/",
+    "de": "https://santiagoways.com/de/jakobsweg-mit-dem-kajak/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-in-kayak/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-em-caiaque/"
+   },
+   "titulo": "Camino de Santiago en kayak"
+  },
+  {
+   "id": "camino-santiago-marzo",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-marzo/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-in-march-the-last-calm-month/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-im-maerz-gehen-der-letzte-ruhige-monat/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-marzo-lultimo-mese-di-calma/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-marco-o-ultimo-mes-de-calma/"
+   },
+   "titulo": "Hacer el Camino de Santiago en marzo: el último mes de calma"
+  },
+  {
+   "id": "camino-santiago-mayo",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-mayo/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-in-may-one-of-the-most-beautiful-times-to-do-it/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-im-mai-wandern-eine-der-schoensten-jahreszeiten/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-maggio-uno-dei-momenti-piu-belli-dellanno/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-maio-uma-das-epocas-mais-bonitas-do-ano/"
+   },
+   "titulo": "Hacer el Camino de Santiago en mayo: una de las épocas más bonitas"
+  },
+  {
+   "id": "camino-santiago-octubre",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-octubre/",
+    "en": "https://santiagoways.com/en/camino-santiago-october/",
+    "de": "https://santiagoways.com/de/jakobsweg-oktober/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-ottobre-godersi-il-colore-ocra-dei-suoi-paesaggi/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-outubro-aprecia-a-cor-ocre-das-suas-paisagens/"
+   },
+   "titulo": "Hacer el Camino de Santiago en octubre: disfrutar del color ocre de sus paisajes"
+  },
+  {
+   "id": "camino-santiago-otono",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-otono/",
+    "en": "https://santiagoways.com/en/camino-santiago-autumn/",
+    "de": "https://santiagoways.com/de/jakobsweg-herbst/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-autunno-consigli-e-itinerari/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-no-outono-dicas-e-percursos/"
+   },
+   "titulo": "Hacer el Camino de Santiago en otoño: consejos y rutas"
+  },
+  {
+   "id": "camino-santiago-primavera",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-primavera/",
+    "en": "https://santiagoways.com/en/camino-santiago-spring/",
+    "de": "https://santiagoways.com/de/jakobsweg-fruhling/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-primavera-uno-dei-momenti-piu-belli-dellanno/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-na-primavera-uma-das-epocas-mais-bonitas-do-ano/"
+   },
+   "titulo": "Hacer el Camino de Santiago en primavera: una de las épocas más bonitas"
+  },
+  {
+   "id": "camino-santiago-rutas",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-rutas/",
+    "en": "https://santiagoways.com/en/routes-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/routen-des-jakobswegs-wanderung-nach-compostela/",
+    "it": "https://santiagoways.com/it/tutti-gli-itinerari-del-cammino-di-santiago-percorsi-di-pellegrinaggio/",
+    "pt": "https://santiagoways.com/pt/todos-os-itinerarios-do-caminho-de-santiago-rotas-de-peregrinacao/"
+   },
+   "titulo": "Todos los itinerarios del Camino de Santiago: rutas de peregrinación"
+  },
+  {
+   "id": "camino-santiago-septiembre",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-septiembre/",
+    "en": "https://santiagoways.com/en/camino-santiago-september/",
+    "de": "https://santiagoways.com/de/jakobsweg-september/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-settembre-lultimo-mese-di-alta-stagione/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-setembro-o-ultimo-mes-da-epoca-alta/"
+   },
+   "titulo": "Hacer el Camino de Santiago en septiembre: el último mes de temporada alta"
+  },
+  {
+   "id": "camino-santiago-singles",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-singles/",
+    "en": "https://santiagoways.com/en/the-camino-de-santiago-for-singles/",
+    "de": "https://santiagoways.com/de/jakobsweg-fuer-singles/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-per-single/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-para-solteiros/"
+   },
+   "titulo": "Camino de Santiago para singles"
+  },
+  {
+   "id": "camino-santiago-valladolid",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-valladolid/",
+    "en": "https://santiagoways.com/en/camino-santiago-route-valladolid/",
+    "de": "https://santiagoways.com/de/jakobsweg-ab-valladolid/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-da-valladolid-scegli-il-tuo-percorso/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-desde-valladolid-escolhe-a-tua-rota/"
+   },
+   "titulo": "Camino de Santiago desde Valladolid: elige tu ruta"
+  },
+  {
+   "id": "camino-santiago-vip-lujo-hoteles",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-santiago-vip-lujo-hoteles/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-vip-luxury-pilgrimage-sleeping-in-hotels/",
+    "de": "https://santiagoways.com/de/camino-de-santiago-vip-luxus-pilgerreise-mit-uebernachtung-in-hotels/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-vip-pellegrinaggio-di-lusso-dormendo-in-hotel/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-vip-peregrinacao-de-luxo-dormindo-em-hoteis/"
+   },
+   "titulo": "Camino de Santiago VIP: peregrinar de lujo durmiendo en hoteles"
+  },
+  {
+   "id": "camino-sureste",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-sureste/",
+    "en": "https://santiagoways.com/en/camino-sureste-alicante-santiago/",
+    "de": "https://santiagoways.com/de/camino-del-sureste-eine-route-ab-alicante/",
+    "it": "https://santiagoways.com/it/cammino-del-sureste-un-itinerario-da-alicante/",
+    "pt": "https://santiagoways.com/pt/camino-del-sureste-uma-rota-a-partir-de-alicante/"
+   },
+   "titulo": "Camino del Sureste: una ruta desde Alicante"
+  },
+  {
+   "id": "codice-calixtino",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/codice-calixtino/",
+    "en": "https://santiagoways.com/en/codex-calixtinus-the-book-of-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/codex-calixtinus-das-buch-des-jakobswegs/",
+    "it": "https://santiagoways.com/it/codex-calixtinus-il-libro-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/codex-calixtinus-o-livro-do-caminho-de-santiago/"
+   },
+   "titulo": "Códice Calixtino: el libro del Camino de Santiago"
+  },
+  {
+   "id": "comer-en-el-camino-de-santiago-consejos-basicos",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/comer-en-el-camino-de-santiago-consejos-basicos/",
+    "en": "https://santiagoways.com/en/eating-on-the-camino-de-santiago-basic-advice/",
+    "de": "https://santiagoways.com/de/essen-auf-dem-jakobsweg-grundlegende-hinweise/",
+    "it": "https://santiagoways.com/it/mangiare-sul-cammino-di-santiago-consigli-di-base/",
+    "pt": "https://santiagoways.com/pt/comer-no-caminho-de-santiago-conselhos-basicos/"
+   },
+   "titulo": "Comer en el Camino de Santiago: consejos básicos"
+  },
+  {
+   "id": "como-llegar-roncesvalles-desde-pamplona-donde-dormir",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/como-llegar-roncesvalles-desde-pamplona-donde-dormir/",
+    "en": "https://santiagoways.com/en/how-get-roncesvalles-from-pamplona-where-sleep/",
+    "de": "https://santiagoways.com/de/wie-kommt-man-von-pamplona-nach-roncesvalles/",
+    "it": "https://santiagoways.com/it/andare-a-roncesvalles-come-arrivare-da-pamplona-e-dove-dormire/",
+    "pt": "https://santiagoways.com/pt/ir-a-roncesvalles-como-chegar-a-partir-de-pamplona-e-onde-dormir/"
+   },
+   "titulo": "Ir a Roncesvalles: cómo llegar desde Pamplona y dónde dormir"
+  },
+  {
+   "id": "companeros-para-hacer-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/companeros-para-hacer-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/people-to-do-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/leute-mit-denen-man-den-jakobsweg-machen-kann/",
+    "it": "https://santiagoways.com/it/persone-che-vogliono-fare-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/pessoas-para-fazer-o-caminho-de-santiago/"
+   },
+   "titulo": "Gente para hacer el Camino de Santiago"
+  },
+  {
+   "id": "concha-vieira-camino-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/concha-vieira-camino-santiago/",
+    "en": "https://santiagoways.com/en/the-scallop-shell-on-the-camino-de-santiago-the-pilgrims-symbol/",
+    "de": "https://santiagoways.com/de/die-muschelschale-des-jakobswegs-das-symbol-des-pilgers/",
+    "it": "https://santiagoways.com/it/la-conchiglia-del-cammino-di-santiago-simbolo-del-pellegrinaggio/",
+    "pt": "https://santiagoways.com/pt/a-vieira-do-caminho-de-santiago-o-simbolo-da-peregrinacao/"
+   },
+   "titulo": "La concha de Vieira del Camino de Santiago: el símbolo del peregrino"
+  },
+  {
+   "id": "consejos-clave-para-hacer-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/consejos-clave-para-hacer-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/key-advices-to-do-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/wichtige-ratschlaege-fuer-den-jakobsweg/",
+    "it": "https://santiagoways.com/it/consigli-fondamentali-per-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/dicas-importantes-para-o-caminho-de-santiago/"
+   },
+   "titulo": "Consejos clave para hacer el Camino de Santiago"
+  },
+  {
+   "id": "costumbres-y-tradiciones-del-camino-de-santiago-eres-un-fenix",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/costumbres-y-tradiciones-del-camino-de-santiago-eres-un-fenix/",
+    "en": "https://santiagoways.com/en/customs-and-traditions-of-the-santiago-way/",
+    "de": "https://santiagoways.com/de/brauche-und-traditionen-des-jakobsweges-sind-sie-ein-phonix/",
+    "it": "https://santiagoways.com/it/usanze-e-tradizioni-del-cammino-di-santiago-sei-una-fenice/",
+    "pt": "https://santiagoways.com/pt/costumes-e-tradicoes-do-caminho-de-santiago-es-uma-fenix/"
+   },
+   "titulo": "Costumbres y tradiciones del Camino de Santiago, ¿eres un fénix?"
+  },
+  {
+   "id": "cuanto-cuesta-hacer-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/cuanto-cuesta-hacer-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/how-much-does-it-cost-to-do-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/wie-viel-kostet-es-den-jakobsweg-zu-machen/",
+    "it": "https://santiagoways.com/it/quanto-costa-percorrere-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/quanto-custa-percorrer-o-caminho-de-santiago/"
+   },
+   "titulo": "Cuánto cuesta hacer el Camino de Santiago"
+  },
+  {
+   "id": "cuanto-tiempo-se-tarda-en-hacer-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/cuanto-tiempo-se-tarda-en-hacer-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/how-long-time-you-need-to-make-the-santiagos-way/",
+    "de": "https://santiagoways.com/de/wie-lange-braucht-man-fuer-den-jakobsweg/",
+    "it": "https://santiagoways.com/it/quanto-tempo-ci-vuole-per-percorrere-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/quanto-tempo-demora-a-fazer-o-caminho-de-santiago/"
+   },
+   "titulo": "¿Cuánto tiempo se tarda en hacer el Camino de Santiago?"
+  },
+  {
+   "id": "curiosidades-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/curiosidades-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/curiosities-of-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/besonderheiten-des-jakobswegs/",
+    "it": "https://santiagoways.com/it/curiosita-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/curiosidades-do-caminho-de-santiago/"
+   },
+   "titulo": "Curiosidades del Camino de Santiago"
+  },
+  {
+   "id": "desconecta-de-la-tecnologia-con-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/desconecta-de-la-tecnologia-con-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/disconnect-from-technology-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/auf-dem-jakobsweg-auf-technologie-verzichten/",
+    "it": "https://santiagoways.com/it/staccare-la-spina-dalla-tecnologia-con-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/desliga-te-da-tecnologia-com-o-caminho-de-santiago/"
+   },
+   "titulo": "Desconecta de la tecnología con el Camino de Santiago"
+  },
+  {
+   "id": "donde-comer-santiago-compostela",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/donde-comer-santiago-compostela/",
+    "en": "https://santiagoways.com/en/where-to-eat-in-santiago-de-compostela-cheaply-and-well/",
+    "de": "https://santiagoways.com/de/wo-man-in-santiago-de-compostela-gut-und-guenstig-essen-kann/",
+    "it": "https://santiagoways.com/it/dove-mangiare-a-santiago-de-compostela-in-modo-economico-e-sano/",
+    "pt": "https://santiagoways.com/pt/onde-comer-em-santiago-de-compostela-barato-e-bem/"
+   },
+   "titulo": "Dónde comer en Santiago de Compostela barato y bien"
+  },
+  {
+   "id": "donde-empieza-camino-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/donde-empieza-camino-santiago/",
+    "en": "https://santiagoways.com/en/where-starts-camino-santiago/",
+    "de": "https://santiagoways.com/de/wo-der-jakobsweg-beginnt/",
+    "it": "https://santiagoways.com/it/dove-inizia-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/onde-comeca-o-caminho-de-santiago/"
+   },
+   "titulo": "Dónde comienza el Camino de Santiago"
+  },
+  {
+   "id": "el-autentico-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/el-autentico-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/the-authentic-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/der-echte-jakobsweg/",
+    "it": "https://santiagoways.com/it/il-vero-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/o-verdadeiro-caminho-de-santiago/"
+   },
+   "titulo": "El auténtico Camino de Santiago"
+  },
+  {
+   "id": "el-camino-de-santiago-al-reves",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/el-camino-de-santiago-al-reves/",
+    "en": "https://santiagoways.com/en/the-way-of-saint-james-in-reverse/",
+    "de": "https://santiagoways.com/de/der-jakobsweg-in-entgegengesetzter-richtung-von-leuchtturm-zu-leuchtturm/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-senso-inverso-da-faro-a-faro/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-em-sentido-inverso-de-farol-em-farol/"
+   },
+   "titulo": "El Camino de Santiago al revés, de faro en faro"
+  },
+  {
+   "id": "el-camino-de-santiago-con-ninos",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/el-camino-de-santiago-con-ninos/",
+    "en": "https://santiagoways.com/en/the-camino-de-santiago-with-children-a-family-adventure/",
+    "de": "https://santiagoways.com/de/jakobsweg-kindern-reisen-familie/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-con-i-bambini-unavventura-in-famiglia/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-com-criancas-uma-aventura-em-familia/"
+   },
+   "titulo": "El Camino de Santiago con niños, ¡aventura en familia!"
+  },
+  {
+   "id": "el-camino-de-santiago-en-solitario",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/el-camino-de-santiago-en-solitario/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-on-your-own/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-alleine-wandern/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-da-solo/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-sozinho/"
+   },
+   "titulo": "El Camino de Santiago solo"
+  },
+  {
+   "id": "el-camino-de-santiago-para-vagos",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/el-camino-de-santiago-para-vagos/",
+    "en": "https://santiagoways.com/en/easy-walking-option-for-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/der-jakobsweg-fuer-faule-menschen/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-per-i-pigri/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-para-os-preguicosos/"
+   },
+   "titulo": "El Camino de Santiago para vagos"
+  },
+  {
+   "id": "el-camino-de-santiago-sin-mochila",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/el-camino-de-santiago-sin-mochila/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-without-backpack/",
+    "de": "https://santiagoways.com/de/der-jakobsweg-ohne-rucksack/",
+    "it": "https://santiagoways.com/it/percorrere-il-cammino-di-santiago-senza-zaino-e-unopzione/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-sem-mochila-e-uma-opcao/"
+   },
+   "titulo": "Hacer el Camino de Santiago sin mochila es una opción"
+  },
+  {
+   "id": "el-mar-en-el-camino-del-norte",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/el-mar-en-el-camino-del-norte/",
+    "en": "https://santiagoways.com/en/the-sea-on-the-northern-way/",
+    "de": "https://santiagoways.com/de/das-meer-auf-dem-noerdlichen-weg-von-gijon-nach-ribadeo/",
+    "it": "https://santiagoways.com/it/il-mare-sul-cammino-del-nord-da-gijon-a-ribadeo/",
+    "pt": "https://santiagoways.com/pt/o-mar-no-caminho-do-norte-de-gijon-a-ribadeo/"
+   },
+   "titulo": "El mar en el Camino del Norte ¡De Gijón a Ribadeo!"
+  },
+  {
+   "id": "ensenanzas-del-camino-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/ensenanzas-del-camino-santiago/",
+    "en": "https://santiagoways.com/en/life-lessons-from-the-santiago-way/",
+    "de": "https://santiagoways.com/de/lehren-des-jakobsweges-ein-leben-fuers-wandern/",
+    "it": "https://santiagoways.com/it/lezioni-dal-cammino-di-santiago-una-vita-per-camminare/",
+    "pt": "https://santiagoways.com/pt/licoes-do-caminho-de-santiago-uma-vida-para-caminhar/"
+   },
+   "titulo": "Enseñanzas del Camino de Santiago: una vida para caminar"
+  },
+  {
+   "id": "entrenamiento-fisico-y-mental-para-hacer-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/entrenamiento-fisico-y-mental-para-hacer-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/physical-and-mental-training-to-make-the-way-of-santiago/",
+    "de": "https://santiagoways.com/de/koerperliche-und-mentale-vorbereitung-um-den-jakobsweg-zu-machen/",
+    "it": "https://santiagoways.com/it/come-allenarsi-per-il-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/como-treinar-para-o-caminho-de-santiago/"
+   },
+   "titulo": "Cómo entrenar para el Camino de Santiago"
+  },
+  {
+   "id": "epilogo-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/epilogo-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/the-camino-de-santiago-epilogue/",
+    "de": "https://santiagoways.com/de/epilog-des-jakobsweges/",
+    "it": "https://santiagoways.com/it/epilogo-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/epilogo-do-caminho-de-santiago/"
+   },
+   "titulo": "Epílogo del Camino de Santiago"
+  },
+  {
+   "id": "etapas-kilometros-diarios-camino-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapas-kilometros-diarios-camino-santiago/",
+    "en": "https://santiagoways.com/en/stages-and-daily-kilometres-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/abschnitte-und-taegliche-kilometer-des-jakobsweges/",
+    "it": "https://santiagoways.com/it/tappe-e-chilometri-giornalieri-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/etapas-e-quilometros-diarios-do-caminho-de-santiago/"
+   },
+   "titulo": "Etapas y kilómetros diarios del Camino de Santiago"
+  },
+  {
+   "id": "fechas-interesantes-para-llegar-a-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/fechas-interesantes-para-llegar-a-santiago/",
+    "en": "https://santiagoways.com/en/interesting-dates-for-your-arrival-to-santiago/",
+    "de": "https://santiagoways.com/de/interessante-termine-festes-santiago/",
+    "it": "https://santiagoways.com/it/date-interessanti-per-arrivare-a-santiago-la-festa-e-in-corso/",
+    "pt": "https://santiagoways.com/pt/datas-interessantes-para-chegar-a-santiago-a-festa-esta-a-comecar/"
+   },
+   "titulo": "Fechas interesantes para llegar a Santiago, ¡la fiesta está servida!"
+  },
+  {
+   "id": "foros-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/foros-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/forums-about-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/foren-zum-jakobsweg/",
+    "it": "https://santiagoways.com/it/forum-sul-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/foruns-do-caminho-de-santiago/"
+   },
+   "titulo": "Foros del Camino de Santiago"
+  },
+  {
+   "id": "fotos-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/fotos-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/15-photos-that-show-the-magic-of-walking-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/15-fotos-die-die-magie-des-jakobsweges-zeigen/",
+    "it": "https://santiagoways.com/it/15-foto-che-mostrano-la-magia-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/15-fotos-que-mostram-a-magia-do-caminho-de-santiago/"
+   },
+   "titulo": "15 fotos que muestran la magia del Camino de Santiago"
+  },
+  {
+   "id": "gracias-por-un-2019-lleno-de-ilusion",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/gracias-por-un-2019-lleno-de-ilusion/",
+    "en": "https://santiagoways.com/en/thank-you-for-a-2019-full-of-excitement/",
+    "de": "https://santiagoways.com/de/vielen-dank-fur-ein-2019-voller-freude/",
+    "it": "https://santiagoways.com/it/grazie-per-un-2019-entusiasmante/",
+    "pt": "https://santiagoways.com/pt/obrigado-por-um-2019-emocionante/"
+   },
+   "titulo": "¡Gracias por un 2019 lleno de ilusión!"
+  },
+  {
+   "id": "guia-camino-lebaniego",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/guia-camino-lebaniego/",
+    "en": "https://santiagoways.com/en/guide-to-camino-lebaniego/",
+    "de": "https://santiagoways.com/de/guide-fuer-den-camino-lebaniego/",
+    "it": "https://santiagoways.com/it/guida-al-cammino-lebaniego/",
+    "pt": "https://santiagoways.com/pt/guia-do-caminho-lebaniego/"
+   },
+   "titulo": "Guía del Camino Lebaniego"
+  },
+  {
+   "id": "guia-del-camino-primitivo",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/guia-del-camino-primitivo/",
+    "en": "https://santiagoways.com/en/guide-to-the-camino-primitivo/",
+    "de": "https://santiagoways.com/de/leitfaden-des-camino-primitivo/",
+    "it": "https://santiagoways.com/it/guida-alla-via-primitiva/",
+    "pt": "https://santiagoways.com/pt/guia-para-o-caminho-primitivo/"
+   },
+   "titulo": "Guía del Camino Primitivo"
+  },
+  {
+   "id": "hacer-camino-santiago-adolescentes",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-camino-santiago-adolescentes/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-with-teenagers/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-mit-jugendlichen-machen/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-con-gli-adolescenti/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-com-adolescentes/"
+   },
+   "titulo": "Hacer el Camino de Santiago con adolescentes"
+  },
+  {
+   "id": "hacer-camino-santiago-grupo-organizado",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-camino-santiago-grupo-organizado/",
+    "en": "https://santiagoways.com/en/camino-organized-groups/",
+    "de": "https://santiagoways.com/de/gruppenreisen-zum-jakobsweg-mit-reisefuehrer/",
+    "it": "https://santiagoways.com/it/gruppi-per-il-cammino-di-santiago-unisciti-e-divertiti/",
+    "pt": "https://santiagoways.com/pt/grupos-para-fazer-o-caminho-de-santiago-participa-e-desfruta/"
+   },
+   "titulo": "Grupos para hacer el Camino de Santiago ¡Únete y disfruta!"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-a-pie",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-a-pie/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-on-foot/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-zu-fus-machen/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-piedi-i-consigli-dellaefi/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-a-pe-recomendacoes-da-aefi/"
+   },
+   "titulo": "Hacer el Camino de Santiago a pie: recomendaciones de la AEFI"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-adelgaza",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-adelgaza/",
+    "en": "https://santiagoways.com/en/doing-camino-santiago-slim-down-lose-weight/",
+    "de": "https://santiagoways.com/de/abnehmen-auf-dem-jakobsweg/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-fa-dimagrire/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-emagrece-te/"
+   },
+   "titulo": "Hacer el Camino de Santiago adelgaza"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-con-perro",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-con-perro/",
+    "en": "https://santiagoways.com/en/do-the-camino-santiago-with-a-dog/",
+    "de": "https://santiagoways.com/de/sie-mochten-den-jakobsweg-mit-ihrem-hund-wandern-wir-geben-ihnen-tipps/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-con-un-cane/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-com-um-cao/"
+   },
+   "titulo": "Hacer el Camino de Santiago con perro: guía completa (rutas, alojamientos y consejos)"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-con-una-agencia",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-con-una-agencia/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-with-an-agency-what-does-that-entail/",
+    "de": "https://santiagoways.com/de/was-bedeutet-es-den-jakobsweg-mithilfe-einer-agentur-zu-pilgern/",
+    "it": "https://santiagoways.com/it/cosa-significa-fare-il-cammino-di-santiago-con-unagenzia/",
+    "pt": "https://santiagoways.com/pt/o-que-significa-fazer-o-caminho-de-santiago-com-uma-agencia/"
+   },
+   "titulo": "Hacer el Camino de Santiago con una agencia, ¿qué implica?"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-desde-madrid",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-desde-madrid/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-from-madrid/",
+    "de": "https://santiagoways.com/de/den-camino-de-madrid-ab-madrid-laufen/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-da-madrid/",
+    "pt": "https://santiagoways.com/pt/o-caminho-de-santiago-desde-madrid/"
+   },
+   "titulo": "El Camino de Santiago desde Madrid"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-embarazada",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-embarazada/",
+    "en": "https://santiagoways.com/en/camino-santiago-pregnant/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-schwanger-machen/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-in-gravidanza/",
+    "pt": "https://santiagoways.com/pt/fazendo-o-caminho-de-santiago-gravida/"
+   },
+   "titulo": "Hacer el Camino de Santiago embarazada"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-en-bici",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-en-bici/",
+    "en": "https://santiagoways.com/en/tips-to-do-the-camino-de-santiago-by-bike/",
+    "de": "https://santiagoways.com/de/tipps-fuer-den-camino-de-santiago-mit-dem-fahrrad/",
+    "it": "https://santiagoways.com/it/consigli-per-percorrere-il-camino-de-santiago-in-bicicletta/",
+    "pt": "https://santiagoways.com/pt/conselhos-para-fazer-o-caminho-de-santiago-de-bicicleta/"
+   },
+   "titulo": "Consejos para hacer el Camino de santiago en Bici"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-en-invierno",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-en-invierno/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-in-winter-why-not/",
+    "de": "https://santiagoways.com/de/den-jakobsweg-im-winter-machen-warum-nicht/",
+    "it": "https://santiagoways.com/it/perche-non-fare-il-cammino-di-santiago-in-inverno/",
+    "pt": "https://santiagoways.com/pt/porque-nao-fazes-o-caminho-de-santiago-no-inverno/"
+   },
+   "titulo": "Hacer el Camino de Santiago en invierno ¿por qué no?"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-en-semana-santa",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-en-semana-santa/",
+    "en": "https://santiagoways.com/en/do-the-camino-santiago-in-easter/",
+    "de": "https://santiagoways.com/de/jakobsweg-ostern/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-di-santiago-a-pasqua/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-na-pascoa/"
+   },
+   "titulo": "Hacer el Camino de Santiago en Semana Santa"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-en-verano",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-en-verano/",
+    "en": "https://santiagoways.com/en/walking-the-st-james-way-in-summer/",
+    "de": "https://santiagoways.com/de/jakobsweg-sommer/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-in-estate/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-no-verao/"
+   },
+   "titulo": "Hacer el Camino de Santiago en verano"
+  },
+  {
+   "id": "hacer-el-camino-de-santiago-por-tramos",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-de-santiago-por-tramos/",
+    "en": "https://santiagoways.com/en/doing-the-camino-de-santiago-in-sections-the-magic-is-on-the-camino/",
+    "de": "https://santiagoways.com/de/jakobsweg-nach-abschnitten/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago-a-tappe-la-magia-e-nel-cammino/",
+    "pt": "https://santiagoways.com/pt/fazer-o-caminho-de-santiago-em-trocos-a-magia-esta-no-caminho/"
+   },
+   "titulo": "Hacer el Camino de Santiago por tramos: la magia está en el Camino"
+  },
+  {
+   "id": "hacer-el-camino-primitivo-en-bicicleta-informate",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-el-camino-primitivo-en-bicicleta-informate/",
+    "en": "https://santiagoways.com/en/doing-the-camino-primitivo-to-santiago-by-bicycle/",
+    "de": "https://santiagoways.com/de/den-urspruenglichen-jakobsweg-mit-dem-fahrrad-machen/",
+    "it": "https://santiagoways.com/it/fare-il-cammino-primitivo-di-santiago-in-bicicletta/",
+    "pt": "https://santiagoways.com/pt/faz-o-caminho-de-santiago-primitivo-de-bicicleta/"
+   },
+   "titulo": "Hacer el Camino de Santiago primitivo en bicicleta"
+  },
+  {
+   "id": "hacer-la-via-de-la-plata-en-verano",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hacer-la-via-de-la-plata-en-verano/",
+    "en": "https://santiagoways.com/en/walking-the-silver-way/",
+    "de": "https://santiagoways.com/de/via-plata-sommer/",
+    "it": "https://santiagoways.com/it/percorrere-litinerario-dargento-in-estate-raccomandazioni-per-i-pellegrini-estivi/",
+    "pt": "https://santiagoways.com/pt/fazer-a-rota-de-prata-no-verao-recomendacoes-para-os-peregrinos-de-verao/"
+   },
+   "titulo": "Hacer la Vía de la Plata en verano: recomendaciones para el peregrino veraniego"
+  },
+  {
+   "id": "historia-catedral-santiago-compostela",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/historia-catedral-santiago-compostela/",
+    "en": "https://santiagoways.com/en/history-of-the-santiago-de-compostela-cathedral/",
+    "de": "https://santiagoways.com/de/geschichte-der-kathedrale-von-santiago-de-compostela/",
+    "it": "https://santiagoways.com/it/storia-della-cattedrale-di-santiago-de-compostela/",
+    "pt": "https://santiagoways.com/pt/historia-da-catedral-de-santiago-de-compostela/"
+   },
+   "titulo": "Historia de la Catedral de Santiago de Compostela"
+  },
+  {
+   "id": "historia-del-camino-de-finisterre",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/historia-del-camino-de-finisterre/",
+    "en": "https://santiagoways.com/en/the-history-of-the-camino-de-finisterre-a-magical-route-towards-the-end-of-the-world/",
+    "de": "https://santiagoways.com/de/gesichte-des-finisterre-wegs-der-magische-weg-bis-zum-ende-der-welt/",
+    "it": "https://santiagoways.com/it/storia-del-camino-de-finisterre-la-magica-via-per-la-fine-del-mondo/",
+    "pt": "https://santiagoways.com/pt/historia-do-caminho-de-finisterra-a-rota-magica-para-o-fim-do-mundo/"
+   },
+   "titulo": "Historia del Camino de Finisterre, ruta mágica hacia el fin del mundo"
+  },
+  {
+   "id": "historia-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/historia-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/history-of-the-camino-de-santiago-a-millenary-route/",
+    "de": "https://santiagoways.com/de/geschichte-des-jakobsweges-eine-alte-route/",
+    "it": "https://santiagoways.com/it/storia-del-cammino-di-santiago-un-antico-percorso/",
+    "pt": "https://santiagoways.com/pt/historia-do-caminho-de-santiago-uma-rota-antiga/"
+   },
+   "titulo": "Historia del Camino de Santiago: una ruta milenaria"
+  },
+  {
+   "id": "historias-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/historias-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/st-james-ways-stories/",
+    "de": "https://santiagoways.com/de/geschichten-des-jakobsweges-der-brunnen-und-der-schatten/",
+    "it": "https://santiagoways.com/it/storie-dal-cammino-di-santiago-la-fontana-e-lombra/",
+    "pt": "https://santiagoways.com/pt/historias-do-caminho-de-santiago-a-fonte-e-a-sombra/"
+   },
+   "titulo": "Historias del Camino de Santiago: la fuente y la sombra"
+  },
+  {
+   "id": "hornillos-del-camino",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/hornillos-del-camino/",
+    "en": "https://santiagoways.com/en/hornillos-del-camino-french-way/",
+    "de": "https://santiagoways.com/de/hornillos-del-camino-empfohlener-halt-auf-dem-franzosischen-weg/",
+    "it": "https://santiagoways.com/it/hornillos-del-camino-tappa-consigliata-del-caminho-frances/",
+    "pt": "https://santiagoways.com/pt/hornillos-del-camino-paragem-recomendada-no-camino-frances/"
+   },
+   "titulo": "Hornillos del Camino: parada recomendada en el Camino Francés"
+  },
+  {
+   "id": "inicio-del-camino-de-santiago-frances",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/inicio-del-camino-de-santiago-frances/",
+    "en": "https://santiagoways.com/en/starting-the-camino-de-santiago-frances-saint-jean-pied-de-port-or-roncesvalles/",
+    "de": "https://santiagoways.com/de/startpunkt-des-franzosischen-jakobsweges-saint-jean-pied-de-port-oder-roncesvalles/",
+    "it": "https://santiagoways.com/it/inizio-del-cammino-frances-saint-jean-pied-de-port-o-roncisvalle/",
+    "pt": "https://santiagoways.com/pt/inicio-do-caminho-frances-de-santiago-saint-jean-pied-de-port-ou-roncesvalles/"
+   },
+   "titulo": "Inicio del Camino de Santiago Francés... ¿Saint Jean Pied de Port o Roncesvalles?"
+  },
+  {
+   "id": "inspirarse-para-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/inspirarse-para-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/finding-some-inspiration-to-walk-the-santiago-way/",
+    "de": "https://santiagoways.com/de/sich-mit-buchern-filmen-und-dokumentarfilmen-fur-den-jakobsweg-inspirieren-lassen/",
+    "it": "https://santiagoways.com/it/ispirarsi-al-cammino-di-santiago-con-libri-film-e-documentari/",
+    "pt": "https://santiagoways.com/pt/inspira-te-para-o-caminho-de-santiago-com-livros-filmes-e-documentarios/"
+   },
+   "titulo": "Inspirarse para el Camino de Santiago con libros, películas y documentales"
+  },
+  {
+   "id": "juego-oca-camino-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/juego-oca-camino-santiago/",
+    "en": "https://santiagoways.com/en/the-game-of-the-goose-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/das-gaensespiel-des-jakobsweges/",
+    "it": "https://santiagoways.com/it/il-gioco-delloca-sul-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/o-jogo-do-ganso-no-caminho-de-santiago/"
+   },
+   "titulo": "El Juego de la Oca del Camino de Santiago"
+  },
+  {
+   "id": "lecciones-peregrino-santiago-ways",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/lecciones-peregrino-santiago-ways/",
+    "en": "https://santiagoways.com/en/lessons-pilgrim-santiago-ways/",
+    "de": "https://santiagoways.com/de/lehren-pilger-santiago-ways/",
+    "it": "https://santiagoways.com/it/lezioni-di-un-pellegrino-dei-cammini-di-santiago-non-chiedete-nulla-al-camino-il-camino-vi-dara-cio-di-cui-avete-bisogno/",
+    "pt": "https://santiagoways.com/pt/licoes-de-um-peregrino-dos-caminhos-de-santiago-nao-pecas-nada-ao-caminho-o-caminho-dar-te-a-o-que-necessitas/"
+   },
+   "titulo": "Lecciones de un peregrino de Santiago Ways: “No le pidas nada al Camino, el Camino te dará"
+  },
+  {
+   "id": "leyendas-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/leyendas-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/myths-and-legends-of-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/legenden-des-jakobsweges-galicien-das-land-der-hexen/",
+    "it": "https://santiagoways.com/it/leggende-del-cammino-di-santiago-galizia-terra-meiga/",
+    "pt": "https://santiagoways.com/pt/lendas-do-caminho-de-santiago-galiza-terra-meiga/"
+   },
+   "titulo": "Leyendas del Camino de Santiago: Galicia, terra meiga"
+  },
+  {
+   "id": "longitud-camino-de-santiago-mas-corto-mas-largo",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/longitud-camino-de-santiago-mas-corto-mas-largo/",
+    "en": "https://santiagoways.com/en/camino-santiago-length-kilometres/",
+    "de": "https://santiagoways.com/de/lange-jakobsweg-kurz-lang/",
+    "it": "https://santiagoways.com/it/lunghezza-del-cammino-di-santiago-dal-piu-breve-al-piu-lungo/",
+    "pt": "https://santiagoways.com/pt/comprimento-do-caminho-de-santiago-do-mais-curto-ao-mais-longo/"
+   },
+   "titulo": "Longitud del Camino de Santiago: del más corto al más largo"
+  },
+  {
+   "id": "mapa-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/mapa-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/map-of-the-camino-de-santiago-and-its-different-routes/",
+    "de": "https://santiagoways.com/de/karte-des-jakobswegs-und-seiner-verschiedenen-wanderwege/",
+    "it": "https://santiagoways.com/it/mappa-del-cammino-di-santiago-e-dei-suoi-diversi-percorsi/",
+    "pt": "https://santiagoways.com/pt/mapa-do-caminho-de-santiago-e-das-suas-diferentes-rotas/"
+   },
+   "titulo": "Mapa de las rutas del Camino de Santiago: guía oficial para elegir itinerario"
+  },
+  {
+   "id": "mejor-epoca-para-hacer-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/mejor-epoca-para-hacer-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/camino-santiago-best-season/",
+    "de": "https://santiagoways.com/de/beste-jahreszeit-jakobsweg/",
+    "it": "https://santiagoways.com/it/quando-e-il-momento-migliore-per-fare-il-cammino-di-santiago-trova-la-tua-data/",
+    "pt": "https://santiagoways.com/pt/qual-e-a-melhor-altura-para-fazer-o-caminho-de-santiago-encontra-a-tua-data/"
+   },
+   "titulo": "¿Cuándo es la mejor época para hacer el Camino de Santiago? Encuentra tu fecha"
+  },
+  {
+   "id": "opiniones-experiencias-camino-santiago-frances-portugues-norte",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/opiniones-experiencias-camino-santiago-frances-portugues-norte/",
+    "en": "https://santiagoways.com/en/opinions-experiences-camino-santiago-french-portuguese-north/",
+    "de": "https://santiagoways.com/de/meinungen-erfahrungen-jakobsweg-franzosischen-portugiesischen-nordlichen/",
+    "it": "https://santiagoways.com/it/opinioni-ed-esperienze-sul-caminho-frances-francese-portoghese-nord-e-altri-percorsi/",
+    "pt": "https://santiagoways.com/pt/opinioes-e-experiencias-sobre-o-caminho-de-santiago-camino-frances-portugues-norte-e-outros-percursos/"
+   },
+   "titulo": "Opiniones y experiencias del Camino de Santiago: Francés, Portugués, del Norte y otras rut"
+  },
+  {
+   "id": "pilgrim-o-peregrino",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/pilgrim-o-peregrino/",
+    "en": "https://santiagoways.com/en/pilgrim-or-peregrino/",
+    "de": "https://santiagoways.com/de/pilgrims-oder-pilger/",
+    "it": "https://santiagoways.com/it/pellegrino-o-pellegrina-lesperienza-di-camminare-verso-santiago-da-un-altro-paese/",
+    "pt": "https://santiagoways.com/pt/peregrino-ou-peregrina-a-experiencia-de-caminhar-ate-santiago-a-partir-de-outro-pais/"
+   },
+   "titulo": "Pilgrim o peregrino: la experiencia de caminar a Santiago siendo de otro país"
+  },
+  {
+   "id": "playas-del-camino-del-norte-encanto-del-cantabrico",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/playas-del-camino-del-norte-encanto-del-cantabrico/",
+    "en": "https://santiagoways.com/en/beaches-of-the-northern-way/",
+    "de": "https://santiagoways.com/de/die-strande-des-nordlichen-wegs-der-charme-des-kantabrischen-meers/",
+    "it": "https://santiagoways.com/it/le-spiagge-del-camino-del-norte-il-fascino-del-mar-cantabrico/",
+    "pt": "https://santiagoways.com/pt/as-praias-do-caminho-do-norte-o-encanto-do-mar-cantabrico/"
+   },
+   "titulo": "Las playas del Camino del Norte, el encanto del cantábrico"
+  },
+  {
+   "id": "portomarin-principio-camino-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/portomarin-principio-camino-santiago/",
+    "en": "https://santiagoways.com/en/portomarin-a-town-at-the-beginning-or-at-the-end/",
+    "de": "https://santiagoways.com/de/portomarin-ein-dorf-am-anfang-oder-am-ende-des-jakobsweges/",
+    "it": "https://santiagoways.com/it/portomarin-un-villaggio-allinizio-o-alla-fine-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/portomarin-uma-aldeia-no-inicio-ou-no-fim-do-caminho-de-santiago/"
+   },
+   "titulo": "Portomarín, un pueblo al principio (o al final) del Camino de Santiago"
+  },
+  {
+   "id": "que-hacer-si-llueve-en-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/que-hacer-si-llueve-en-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/what-to-do-if-it-rains-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/jakobsweg-regen/",
+    "it": "https://santiagoways.com/it/cosa-fare-in-caso-di-pioggia-sul-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/o-que-fazer-se-chover-no-caminho-de-santiago/"
+   },
+   "titulo": "Qué hacer si llueve en el Camino de Santiago"
+  },
+  {
+   "id": "que-lecciones-aprenderas-en-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/que-lecciones-aprenderas-en-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/what-lessons-will-you-learn-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/welche-lehren-sie-vom-jakobsweg-mitnehmen/",
+    "it": "https://santiagoways.com/it/quali-lezioni-imparerete-sul-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/que-licoes-aprenderas-no-caminho-de-santiago/"
+   },
+   "titulo": "Qué lecciones aprenderás en el Camino de Santiago"
+  },
+  {
+   "id": "que-ver-en-la-catedral-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/que-ver-en-la-catedral-de-santiago/",
+    "en": "https://santiagoways.com/en/what-to-see-inside-the-santiago-cathedral/",
+    "de": "https://santiagoways.com/de/sehenswurdigkeiten-in-der-kathedrale-von-santiago/",
+    "it": "https://santiagoways.com/it/cosa-vedere-nella-cattedrale-di-santiago-tutti-i-segreti-da-non-perdere/",
+    "pt": "https://santiagoways.com/pt/o-que-ver-na-catedral-de-santiago-todos-os-segredos-que-nao-vais-querer-perder/"
+   },
+   "titulo": "Qué ver en la Catedral de Santiago: todos los secretos que no te quieres perder"
+  },
+  {
+   "id": "que-ver-en-la-via-la-plata",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/que-ver-en-la-via-la-plata/",
+    "en": "https://santiagoways.com/en/things-to-see-in-the-silver-way/",
+    "de": "https://santiagoways.com/de/sehenswurdigkeiten-via-de-la-plata-route-kultur-gastronomie/",
+    "it": "https://santiagoways.com/it/cosa-vedere-sulla-via-dellargento-un-tour-tra-cultura-e-gastronomia/",
+    "pt": "https://santiagoways.com/pt/o-que-ver-na-rota-da-prata-um-passeio-pela-cultura-e-pela-gastronomia/"
+   },
+   "titulo": "Qué ver en la ruta de la Plata: un recorrido de cultura y gastronomía"
+  },
+  {
+   "id": "ruta-de-tapas-por-galicia",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/ruta-de-tapas-por-galicia/",
+    "en": "https://santiagoways.com/en/tapas-route-in-galicia/",
+    "de": "https://santiagoways.com/de/tapas-tour-durch-galicien-der-weg-ist-zum-essen-da/",
+    "it": "https://santiagoways.com/it/itinerario-delle-tapas-in-galizia-il-camino-e-da-mangiare/",
+    "pt": "https://santiagoways.com/pt/rota-das-tapas-pela-galiza-o-caminho-e-para-comer/"
+   },
+   "titulo": "Ruta de tapas por Galicia, ¡el Camino está para comérselo!"
+  },
+  {
+   "id": "ruta-lana",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/ruta-lana/",
+    "en": "https://santiagoways.com/en/ruta-lana-valencia-alicante/",
+    "de": "https://santiagoways.com/de/ruta-de-la-lana-von-valencia-oder-alicante-aus/",
+    "it": "https://santiagoways.com/it/ruta-de-la-lana-desde-valencia-o-alicante/",
+    "pt": "https://santiagoways.com/pt/ruta-de-la-lana-a-partir-de-valencia-ou-alicante/"
+   },
+   "titulo": "Ruta de la Lana: desde Valencia o Alicante"
+  },
+  {
+   "id": "ruta-oficial-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/ruta-oficial-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/the-official-route-of-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/offizielle-route-jakobsweg/",
+    "it": "https://santiagoways.com/it/il-percorso-ufficiale-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/o-itinerario-oficial-do-caminho-de-santiago/"
+   },
+   "titulo": "La ruta oficial del Camino de Santiago"
+  },
+  {
+   "id": "santiago-de-compostela-final-del-camino",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/santiago-de-compostela-final-del-camino/",
+    "en": "https://santiagoways.com/en/santiago-de-compostela-the-end-of-the-way/",
+    "de": "https://santiagoways.com/de/santiago-de-compostela-endpunkt-des-weges/",
+    "it": "https://santiagoways.com/it/santiago-de-compostela-fine-del-cammino/",
+    "pt": "https://santiagoways.com/pt/santiago-de-compostela-fim-do-caminho/"
+   },
+   "titulo": "Santiago de Compostela, final del Camino"
+  },
+  {
+   "id": "senales-simbolos-del-camino-de-santiago-flechas-amarillas-y-otras",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/senales-simbolos-del-camino-de-santiago-flechas-amarillas-y-otras/",
+    "en": "https://santiagoways.com/en/signals-symbols-camino-santiago-yellow-arrows/",
+    "de": "https://santiagoways.com/de/zeichen-symbole-jakobsweg-gelbe-pfeile/",
+    "it": "https://santiagoways.com/it/simboli-del-cammino-di-santiago-frecce-gialle-cairn-smerli/",
+    "pt": "https://santiagoways.com/pt/simbolos-do-caminho-de-santiago-setas-amarelas-monte-de-pedras-vieiras/"
+   },
+   "titulo": "Símbolos del Camino de Santiago: flechas amarillas, mojón, vieiras"
+  },
+  {
+   "id": "significado-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/significado-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/the-meaning-of-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/bedeutung-des-jakobsweges/",
+    "it": "https://santiagoways.com/it/il-significato-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/significado-do-caminho-de-santiago/"
+   },
+   "titulo": "Significado del Camino de Santiago"
+  },
+  {
+   "id": "tiempo-y-clima-en-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/tiempo-y-clima-en-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/weather-climate-camino-santiago/",
+    "de": "https://santiagoways.com/de/wetter-jakobsweg/",
+    "it": "https://santiagoways.com/it/che-tempo-fa-sul-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/como-e-que-esta-o-tempo-no-caminho-de-santiago/"
+   },
+   "titulo": "¿Qué tiempo hace en el Camino de Santiago?"
+  },
+  {
+   "id": "ultima-etapa-camino-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/ultima-etapa-camino-santiago/",
+    "en": "https://santiagoways.com/en/the-last-stage-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/letzter-abschnitt-des-jakobsweges/",
+    "it": "https://santiagoways.com/it/ultima-tappa-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/ultima-etapa-do-caminho-de-santiago/"
+   },
+   "titulo": "Última etapa del Camino de Santiago"
+  },
+  {
+   "id": "ultimos-120-km-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/ultimos-120-km-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/the-last-120-km-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/die-letzten-120-km-des-jakobsweges/",
+    "it": "https://santiagoways.com/it/gli-ultimi-120-km-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/ultimos-120-km-do-caminho-de-santiago/"
+   },
+   "titulo": "Últimos 120 km del Camino de Santiago"
+  },
+  {
+   "id": "ultreia-el-saludo-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/ultreia-el-saludo-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/ultreia-et-suseia-the-greeting-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/ultreia-et-suseia-der-gruss-des-jakobsweges/",
+    "it": "https://santiagoways.com/it/ultreia-et-suseia-buon-cammino/",
+    "pt": "https://santiagoways.com/pt/ultreia-et-suseia-bom-caminho/"
+   },
+   "titulo": "Ultreia Et Suseia: Buen Camino"
+  },
+  {
+   "id": "variante-espiritual",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/variante-espiritual/",
+    "en": "https://santiagoways.com/en/the-spiritual-variant-of-the-camino-portugues-to-santiago/",
+    "de": "https://santiagoways.com/de/die-spirituelle-variante-des-portugiesischen-jakobswegs/",
+    "it": "https://santiagoways.com/it/la-variante-spirituale-del-cammino-di-santiago-portoghese/",
+    "pt": "https://santiagoways.com/pt/a-variante-espiritual-do-caminho-portugues-de-santiago/"
+   },
+   "titulo": "La Variante Espiritual del Camino de Santiago Portugués"
+  },
+  {
+   "id": "viejo-camino-santiago-olvidado",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/viejo-camino-santiago-olvidado/",
+    "en": "https://santiagoways.com/en/the-old-camino-de-santiago-olvidado/",
+    "de": "https://santiagoways.com/de/der-vergessene-alte-jakobsweg/",
+    "it": "https://santiagoways.com/it/lantico-cammino-di-santiago-dimenticato/",
+    "pt": "https://santiagoways.com/pt/o-velho-e-esquecido-caminho-de-santiago/"
+   },
+   "titulo": "El Viejo Camino de Santiago Olvidado"
+  },
+  {
+   "id": "vino-en-el-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/vino-en-el-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/wine-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/wein-auf-dem-jakobsweg-weintourismus/",
+    "it": "https://santiagoways.com/it/vino-sul-cammino-di-santiago-turismo-del-vino/",
+    "pt": "https://santiagoways.com/pt/vinho-no-caminho-de-santiago-enoturismo/"
+   },
+   "titulo": "Vino en el Camino de Santiago, turismo enológico"
+  },
+  {
+   "id": "y-tu-por-que-peregrinas-a-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/y-tu-por-que-peregrinas-a-santiago/",
+    "en": "https://santiagoways.com/en/why-do-you-make-pilgrimage-to-santiago/",
+    "de": "https://santiagoways.com/de/und-sie-warum-pilgern-sie-nach-santiago/",
+    "it": "https://santiagoways.com/it/e-tu-perche-vai-in-pellegrinaggio-a-santiago/",
+    "pt": "https://santiagoways.com/pt/e-tu-porque-e-que-vais-em-peregrinacao-a-santiago/"
+   },
+   "titulo": "Y tú… ¿por qué peregrinas a Santiago?"
+  },
+  {
+   "id": "yoga-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/yoga-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/yoga-on-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/yoga-auf-dem-jakobsweg/",
+    "it": "https://santiagoways.com/it/yoga-sul-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/yoga-no-caminho-de-santiago/"
+   },
+   "titulo": "Yoga en el Camino de Santiago"
+  },
+  {
+   "id": "zapatones-el-amuleto-del-camino-de-santiago",
+   "seccion": "blogs-resto",
+   "urls": {
+    "es": "https://santiagoways.com/es/zapatones-el-amuleto-del-camino-de-santiago/",
+    "en": "https://santiagoways.com/en/zapatones-the-lucky-charm-of-the-camino-de-santiago/",
+    "de": "https://santiagoways.com/de/zapatones-der-talisman-des-jakobswegs/",
+    "it": "https://santiagoways.com/it/zapatones-lamuleto-del-cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/sapatos-o-amuleto-do-caminho-de-santiago/"
+   },
+   "titulo": "Zapatones: el amuleto del Camino de Santiago"
+  },
+  {
+   "id": "news",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/",
+    "en": "https://santiagoways.com/en/news/",
+    "de": "https://santiagoways.com/de/news/",
+    "it": "https://santiagoways.com/it/news/",
+    "pt": "https://santiagoways.com/pt/news/"
+   },
+   "titulo": "News archivo"
+  },
+  {
+   "id": "news/el-camino-de-santiago-engancha-1-de-cada-4-peregrinos-repite",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/el-camino-de-santiago-engancha-1-de-cada-4-peregrinos-repite/",
+    "en": "https://santiagoways.com/en/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "El Camino de Santiago engancha: 1 de cada 4 peregrinos repite."
+  },
+  {
+   "id": "news/entrevista-santiago-ways-the-objective",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/entrevista-santiago-ways-the-objective/",
+    "en": "https://santiagoways.com/en/news/santiago-ways-the-objective-interview/",
+    "de": "https://santiagoways.com/de/news/santiago-ways-interview-the-objective/",
+    "it": "https://santiagoways.com/it/news/santiago-ways-intervista-the-objective/",
+    "pt": "https://santiagoways.com/pt/news/santiago-ways-entrevista-the-objective/"
+   },
+   "titulo": "Santiago Ways destaca el valor del Camino de Santiago en su última aparición en The Object"
+  },
+  {
+   "id": "news/equipo-santiago-ways-camino-sarria-santiago",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/equipo-santiago-ways-camino-sarria-santiago/",
+    "en": "https://santiagoways.com/en/news/what-our-team-found-walking-from-sarria-to-santiago/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Así vivió nuestro equipo el Camino de Santiago desde Sarria"
+  },
+  {
+   "id": "news/featured-news-entrevista-a-jane-carson-sobre-el-camino-de-santiago-2027",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/featured-news-entrevista-a-jane-carson-sobre-el-camino-de-santiago-2027/",
+    "en": "https://santiagoways.com/en/news/featured-news-interviews-santiago-ways-growth-manager-on-the-camino-in-2027/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Featured News entrevista a Jane Carson sobre el Camino de Santiago 2027"
+  },
+  {
+   "id": "news/nueva-app-de-santiago-ways-tu-camino-de-santiago-mas-facil-organizado-y-seguro",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/nueva-app-de-santiago-ways-tu-camino-de-santiago-mas-facil-organizado-y-seguro/",
+    "en": "https://santiagoways.com/en/news/new-santiago-ways-app-your-camino-de-santiago-easier-more-organized-and-safer/",
+    "de": "https://santiagoways.com/de/news/neue-santiago-ways-app-ihr-jakobsweg-einfacher-organisierter-und-sicherer/",
+    "it": "https://santiagoways.com/it/news/nuova-app-cammini-di-santiago-il-vostro-cammino-di-santiago-piu-facile-organizzato-e-sicuro/",
+    "pt": "https://santiagoways.com/pt/news/nova-aplicacao-caminhos-de-santiago-o-teu-caminho-de-santiago-mais-facil-organizado-e-seguro/"
+   },
+   "titulo": "Nueva App de Santiago Ways: tu Camino de Santiago más fácil, organizado y seguro"
+  },
+  {
+   "id": "news/observatorio-santiago-ways-el-nuevo-lujo-es-el-tiempo-y-la-desconexion",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/observatorio-santiago-ways-el-nuevo-lujo-es-el-tiempo-y-la-desconexion/",
+    "en": "https://santiagoways.com/en/news/santiago-ways-observatory-the-new-luxury-is-time-and-disconnection/",
+    "de": "https://santiagoways.com/de/news/die-sternwarte-des-jakobswegs-der-neue-luxus-ist-zeit-und-abgeschiedenheit/",
+    "it": "https://santiagoways.com/it/news/osservatorio-dei-cammini-di-santiago-il-nuovo-lusso-e-il-tempo-e-la-disconnessione/",
+    "pt": "https://santiagoways.com/pt/news/observatorio-do-caminho-de-santiago-o-novo-luxo-e-o-tempo-e-a-desconexao/"
+   },
+   "titulo": "Observatorio Santiago Ways: El nuevo lujo es el tiempo y la desconexión"
+  },
+  {
+   "id": "news/reservas-anticipadas-xacobeo-2027",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/reservas-anticipadas-xacobeo-2027/",
+    "en": "https://santiagoways.com/en/news/xacobeo-2027-early-bookings/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Santiago Ways aumenta un 55 % sus reservas anticipadas para el Xacobeo 2027"
+  },
+  {
+   "id": "news/santiago-ways-jornadas-aenaga-aguimes",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/santiago-ways-jornadas-aenaga-aguimes/",
+    "en": "https://santiagoways.com/en/news/santiago-ways-participates-in-the-ii-business-days-of-aenaga-in-aguimes/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Santiago Ways participa en las II Jornadas Empresariales de AENAGA en Agüimes"
+  },
+  {
+   "id": "news/santiago-ways-nueva-oficina-las-palmas-gran-canaria",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/santiago-ways-nueva-oficina-las-palmas-gran-canaria/",
+    "en": "https://santiagoways.com/en/news/santiago-ways-new-office-in-las-palmas-de-gran-canaria/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Santiago Ways abre una nueva oficina en Las Palmas de Gran Canaria"
+  },
+  {
+   "id": "news/santiago-ways-overbooking-gran-canaria-2026",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/santiago-ways-overbooking-gran-canaria-2026/",
+    "en": "https://santiagoways.com/en/news/santiago-ways-overbooking-gran-canaria-2026/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Santiago Ways asiste a Overbooking Gran Canaria & Hosteltur Summit 2026"
+  },
+  {
+   "id": "news/santiago-ways-webinar-internacional-400-asistentes",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/santiago-ways-webinar-internacional-400-asistentes/",
+    "en": "https://santiagoways.com/en/news/santiago-ways-international-webinar-400-attendees/",
+    "de": "https://santiagoways.com/de/news/santiago-ways-webinar-400-teilnehmer-international/",
+    "it": "https://santiagoways.com/it/news/santiago-ways-webinar-internazionale-400-partecipanti/",
+    "pt": "https://santiagoways.com/pt/news/santiago-ways-webinar-internacional-400-participantes/"
+   },
+   "titulo": "Santiago Ways reúne a casi 400 asistentes de más de 37 nacionalidades en su último webinar"
+  },
+  {
+   "id": "news/webinar-xacobeo-2027-las-palmas",
+   "seccion": "news",
+   "urls": {
+    "es": "https://santiagoways.com/es/news/webinar-xacobeo-2027-las-palmas/",
+    "en": "https://santiagoways.com/en/news/webinar-xacobeo-2027-las-palmas/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Cómo preparar el Camino de Santiago en 2027: las claves de nuestro webinar"
+  },
+  {
+   "id": "camino-de-santiago/camino-de-santiago-desde-ourense",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-de-santiago-desde-ourense/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/the-via-de-la-plata-from-ourense/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/die-via-de-la-plata-ab-ourense/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-di-santiago-da-ourense/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/ourense/"
+   },
+   "titulo": "Camino de Santiago desde Ourense"
+  },
+  {
+   "id": "camino-de-santiago/camino-del-norte/camino-de-santiago-desde-bilbao",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-del-norte/camino-de-santiago-desde-bilbao/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-del-norte/from-bilbao-to-santander/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-del-norte/ab-bilbao/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/itinerario-nord-da-bilbao/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/bilbau/"
+   },
+   "titulo": "Camino del Norte desde Bilbao"
+  },
+  {
+   "id": "camino-de-santiago/camino-del-norte/camino-santiago-desde-santander",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-del-norte/camino-santiago-desde-santander/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-del-norte/from-santander-to-ribadesellla/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-del-norte/der-camino-del-norte-von-santander/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/santander/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/santander/"
+   },
+   "titulo": "Camino del Norte desde Santander"
+  },
+  {
+   "id": "camino-de-santiago/camino-del-norte/ribadesella",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-del-norte/ribadesella/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-del-norte/from-ribadesella-to-vilalba/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-del-norte/von-ribadesella/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/ribadesella/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/ribadesella/"
+   },
+   "titulo": "Camino del Norte desde Ribadesella"
+  },
+  {
+   "id": "camino-de-santiago/camino-del-norte/san-sebastian",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-del-norte/san-sebastian/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-del-norte/from-san-sebastian-to-bilbao/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-del-norte/von-san-sebastian/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/san-sebastian/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/san-sebastian/"
+   },
+   "titulo": "Camino del Norte desde San Sebastián"
+  },
+  {
+   "id": "camino-de-santiago/camino-del-norte/vilalba",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-del-norte/vilalba/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-del-norte/from-vilalba-to-santiago/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-del-norte/von-villalba/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/vilalba/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/vilalba/"
+   },
+   "titulo": "Camino del Norte desde Vilalba"
+  },
+  {
+   "id": "camino-de-santiago/camino-desde-baiona-grupo-guia-acompanante",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-desde-baiona-grupo-guia-acompanante/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-from-baiona-guided-group-tours/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/gefuehrte-gruppenwanderung-ab-baiona/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/camminata-guidata-di-gruppo-da-baiona/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminhada-guiada-em-grupo-desde-baiona/"
+   },
+   "titulo": "Camino desde Baiona en Grupo con Guía"
+  },
+  {
+   "id": "camino-de-santiago/camino-desde-tui-grupo-guia-acompanante",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-desde-tui-grupo-guia-acompanante/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-from-tui-guided-group-tours/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Camino desde Tui en Grupo con Guía"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/burgos",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/burgos/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/from-burgos-to-sahagun/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/von-burgos/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/burgos/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/burgos/"
+   },
+   "titulo": "Camino de Santiago desde Burgos"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/camino-de-santiago-desde-roncesvalles",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/camino-de-santiago-desde-roncesvalles/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/the-way-of-saint-james-from-roncesvalles-logrono/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/ab-roncesvalles/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/roncesvalles/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/roncesvalles/"
+   },
+   "titulo": "Camino Francés desde Roncesvalles"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/de-sarria-a-santiago",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/de-sarria-a-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/the-way-of-saint-james-from-sarria/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/ab-sarria/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/cammino-francese-da-sarria/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/sarria/"
+   },
+   "titulo": "Camino Francés desde Sarria"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/leon",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/leon/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/from-leon-to-ponferrada/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/der-camino-frances-ab-leon/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/leon/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/leon/"
+   },
+   "titulo": "Camino Francés de León a Ponferrada"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/leon-a-santiago",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/leon-a-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/leon-to-santiago/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/leon-bis-santiago/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/leon-a-santiago/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/leon-a-santiago/"
+   },
+   "titulo": "Camino de Santiago desde León"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/logrono",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/logrono/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/from-logrono-to-burgos/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/ab-logrono/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/logrono/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/logrono/"
+   },
+   "titulo": "Camino Francés desde Logroño"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/pamplona",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/pamplona/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/from-pamplona-to-logrono/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/ab-pamplona/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/pamplona/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/pamplona/"
+   },
+   "titulo": "Camino Francés desde Pamplona"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/ponferrada",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/ponferrada/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/the-way-of-saint-james-from-ponferrada/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/ab-ponferrada/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/ponferrada/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/ponferrada/"
+   },
+   "titulo": "Camino Francés de Ponferrada a Sarria"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/ponferrada-a-santiago",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/ponferrada-a-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/ponferrada-to-santiago/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/ponferrada-bis-santiago/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/ponferrada-a-santiago/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/ponferrada-a-santiago/"
+   },
+   "titulo": "Camino de Santiago desde Ponferrada"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/sahagun",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/sahagun/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/from-sahagun-to-leon/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/ab-sahagun/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/sahagun/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/sahagun/"
+   },
+   "titulo": "Camino de Santiago desde Sahagún"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/st-jean-pied-de-port",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/st-jean-pied-de-port/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/from-st-jean-pied-de-port-to-pamplona/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/ab-saint-jean-pied-de-port/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/st-jean-pied-de-port/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/st-jean-pied-de-port/"
+   },
+   "titulo": "Camino Francés de Saint-Jean-Pied-de-Port a Pamplona"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances/st-jean-pied-de-port-a-santiago",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/st-jean-pied-de-port-a-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/st-jean-pied-de-port-to-santiago/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/st-jean-pied-de-port-bis-santiago/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/st-jean-pied-de-port-a-santiago/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/st-jean-pied-de-port-a-santiago/"
+   },
+   "titulo": "Camino de Santiago desde Saint-Jean-Pied-de-Port"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues-por-la-costa/desde-baiona",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues-por-la-costa/desde-baiona/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/portuguese-camino-coastal-route/from-baiona/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues-kuestenweg/ab-baiona/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese-della-costa/baiona/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues-pela-costa/baiona/"
+   },
+   "titulo": "Camino Portugués por la Costa desde Baiona"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues-por-la-costa/desde-oporto-por-la-costa",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues-por-la-costa/desde-oporto-por-la-costa/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/portuguese-camino-coastal-route/from-porto/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues-kuestenweg/ab-porto/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese-della-costa/lungo-la-costa-da-porto/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues-pela-costa/porto/"
+   },
+   "titulo": "Camino Portugués por la Costa desde Oporto"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues/coimbra",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/coimbra/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-portuguese/from-coimbra-to-porto/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues/ab-coimbra/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/coimbra/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/coimbra/"
+   },
+   "titulo": "Camino Portugués desde Coimbra"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues/lisboa",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/lisboa/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-portuguese/from-lisbon-to-santarem/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues/ab-lissabon/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/lisbona/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/lisboa/"
+   },
+   "titulo": "Camino de Santiago desde Lisboa"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues/oporto",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/oporto/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-portuguese/from-porto-to-tui/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues/ab-porto/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/porto/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/porto/"
+   },
+   "titulo": "Camino Portugués de Oporto a Tui"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues/oporto-santiago",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/oporto-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-portuguese/porto-to-santiago/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues/oporto-santiago/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/oporto-santiago/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/porto-santiago/"
+   },
+   "titulo": "Camino de Santiago desde Oporto"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues/santarem",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/santarem/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-portuguese/from-santarem-to-coimbra/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues/ab-santarem/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/santarem/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/santarem/"
+   },
+   "titulo": "Camino Portugués desde Santarém"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues/tui",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/tui/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-portuguese/from-tui-to-santiago/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues/ab-tui/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/tui/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/tui/"
+   },
+   "titulo": "Camino Portugués desde Tui"
+  },
+  {
+   "id": "camino-primitivo/camino-de-santiago-desde-lugo",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-primitivo/camino-de-santiago-desde-lugo/",
+    "en": "https://santiagoways.com/en/camino-primitivo/the-camino-primitivo-from-lugo/",
+    "de": "https://santiagoways.com/de/der-camino-primitivo/ab-lugo/",
+    "it": "https://santiagoways.com/it/cammino-primitivo/lugo/",
+    "pt": "https://santiagoways.com/pt/caminho-primitivo/lugo/"
+   },
+   "titulo": "Camino de Santiago desde Lugo"
+  },
+  {
+   "id": "camino-primitivo/camino-de-santiago-desde-oviedo",
+   "seccion": "comerciales",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-primitivo/camino-de-santiago-desde-oviedo/",
+    "en": "https://santiagoways.com/en/camino-primitivo/the-camino-primitivo-from-oviedo/",
+    "de": "https://santiagoways.com/de/der-camino-primitivo/ab-oviedo/",
+    "it": "https://santiagoways.com/it/cammino-primitivo/oviedo/",
+    "pt": "https://santiagoways.com/pt/caminho-primitivo/oviedo/"
+   },
+   "titulo": "Camino Primitivo desde Oviedo"
+  },
+  {
+   "id": "camino-de-santiago",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/"
+   },
+   "titulo": "Camino de Santiago"
+  },
+  {
+   "id": "camino-de-santiago-a-finisterre",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago-a-finisterre/",
+    "en": "https://santiagoways.com/en/from-santiago-to-finisterre/",
+    "de": "https://santiagoways.com/de/der-camino-de-finisterre/",
+    "it": "https://santiagoways.com/it/cammino-di-finisterre/",
+    "pt": "https://santiagoways.com/pt/caminho-de-finisterre/"
+   },
+   "titulo": "Camino a Finisterre"
+  },
+  {
+   "id": "camino-de-santiago/camino-del-norte",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-del-norte/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-del-norte/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-del-norte/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-del-nord/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-do-norte/"
+   },
+   "titulo": "Camino del Norte",
+   "rediseno": "2026-11-26"
+  },
+  {
+   "id": "camino-de-santiago/camino-frances",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-frances/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-frances/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-frances/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-francese/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-frances/"
+   },
+   "titulo": "Camino Frances",
+   "rediseno": "2026-10-22"
+  },
+  {
+   "id": "camino-de-santiago/camino-ingles",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-ingles/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/from-ferrol-to-santiago/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/der-camino-ingles/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-inglese/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-ingles/"
+   },
+   "titulo": "Camino Ingles"
+  },
+  {
+   "id": "camino-de-santiago/camino-lebaniego",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-lebaniego/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/lebaniego-way/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/il-cammino-lebaniego-da-santander-a-santo-toribio/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-lebaniego-de-santander-a-santo-toribio/"
+   },
+   "titulo": "Camino Lebaniego"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/camino-portuguese/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues/"
+   },
+   "titulo": "Camino Portugues",
+   "rediseno": "2026-11-17"
+  },
+  {
+   "id": "camino-de-santiago/camino-portugues-por-la-costa",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/camino-portugues-por-la-costa/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/portuguese-camino-coastal-route/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/camino-portugues-kuestenweg/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/cammino-portoghese-della-costa/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/caminho-portugues-pela-costa/"
+   },
+   "titulo": "Camino Portugues por la costa",
+   "rediseno": "2026-11-24"
+  },
+  {
+   "id": "camino-de-santiago/via-francigena",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-de-santiago/via-francigena/",
+    "en": "https://santiagoways.com/en/camino-de-santiago-routes/via-francigena/",
+    "de": "https://santiagoways.com/de/der-jakobsweg/frankenweg/",
+    "it": "https://santiagoways.com/it/cammino-di-santiago/via-francigena/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago/via-francigena/"
+   },
+   "titulo": "Via Francigena"
+  },
+  {
+   "id": "camino-primitivo",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/camino-primitivo/",
+    "en": "https://santiagoways.com/en/camino-primitivo/",
+    "de": "https://santiagoways.com/de/der-camino-primitivo/",
+    "it": "https://santiagoways.com/it/cammino-primitivo/",
+    "pt": "https://santiagoways.com/pt/caminho-primitivo/"
+   },
+   "titulo": "Camino Primitivo",
+   "rediseno": "2026-11-30"
+  },
+  {
+   "id": "en-bicicleta",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/en-bicicleta/",
+    "en": "https://santiagoways.com/en/on-bike/",
+    "de": "https://santiagoways.com/de/mit-dem-fahrrad/",
+    "it": "https://santiagoways.com/it/il-cammino-di-santiago-in-bicicletta/",
+    "pt": "https://santiagoways.com/pt/caminho-de-santiago-de-bicicleta/"
+   },
+   "titulo": "En bicicleta"
+  },
+  {
+   "id": "home",
+   "seccion": "distributivas",
+   "urls": {
+    "es": "https://santiagoways.com/es/",
+    "en": "https://santiagoways.com/en/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Home"
+  }
+ ]
+}

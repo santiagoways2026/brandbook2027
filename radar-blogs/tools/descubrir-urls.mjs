@@ -21,6 +21,41 @@ const SIN_RESTO = process.argv.includes('--sin-resto')
 const base = JSON.parse(await readFile(join(DATOS, 'catalogo-base.json'), 'utf8'))
 const { dominio, idiomas } = base
 
+// Aplica las fechas de curacion y las notas escritas a mano sobre una lista de
+// paginas ya construida. Se usa en la pasada completa y, con
+// --solo-correcciones, sobre el paginas.json que ya existe.
+function aplicaCorrecciones (paginas) {
+  const fijadas = base.fechasCuracion || {}
+  const notas = base.notas || {}
+  let fechas = 0
+  let conNota = 0
+  for (const p of paginas) {
+    const fijada = fijadas[p.id]
+    if (fijada && /^\d{4}-\d{2}-\d{2}$/.test(fijada)) { p.curacion = fijada; fechas++ } else delete p.curacion
+    if (notas[p.id]) { p.nota = notas[p.id]; conNota++ } else delete p.nota
+  }
+  return { fechas, conNota }
+}
+
+// --solo-correcciones: releer catalogo-base.json y volcar sus fechas y notas en
+// el paginas.json que ya hay, sin pedir las 259 paginas otra vez. Para cuando
+// lo unico que cambia es una fecha puesta a mano.
+if (process.argv.includes('--solo-correcciones')) {
+  const ruta = join(DATOS, 'paginas.json')
+  const doc = JSON.parse(await readFile(ruta, 'utf8'))
+  const { fechas, conNota } = aplicaCorrecciones(doc.paginas)
+  await writeFile(ruta, JSON.stringify(doc, null, 1) + '\n')
+  console.log('Correcciones aplicadas sobre ' + doc.paginas.length + ' paginas.')
+  console.log('  fechas de curacion fijadas a mano: ' + fechas)
+  console.log('  paginas con nota                 : ' + conNota)
+  for (const [id, f] of Object.entries(base.fechasCuracion || {})) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) continue
+    const p = doc.paginas.find((x) => x.id === id)
+    console.log('  ' + id + ': ' + f + (p ? ' (la pagina dice ' + p.publicado + ')' : '  !! no esta en el catalogo'))
+  }
+  process.exit(0)
+}
+
 const limpia = (u) => u.replace(/\/+$/, '') + '/'
 const sinDominio = (u) => limpia(u).slice(dominio.length)
 const idDe = (u) => sinDominio(u).replace(/^\/es\//, '').replace(/\/$/, '') || 'home'
@@ -161,14 +196,7 @@ await Promise.all(Array.from({ length: CONCURRENCIA }, async () => {
 // republicar un post curado se le pone fecha nueva. Aqui solo entran las
 // excepciones y las notas que escribe una persona en catalogo-base.json.
 
-const fijadas = base.fechasCuracion || {}
-const notas = base.notas || {}
-let conFechaFijada = 0
-for (const p of catalogo.values()) {
-  const fijada = fijadas[p.id]
-  if (fijada && /^\d{4}-\d{2}-\d{2}$/.test(fijada)) { p.curacion = fijada; conFechaFijada++ }
-  if (notas[p.id]) p.nota = notas[p.id]
-}
+const { fechas: conFechaFijada } = aplicaCorrecciones([...catalogo.values()])
 if (conFechaFijada) console.log('\nFechas de curacion fijadas a mano: ' + conFechaFijada)
 
 // --- 5. Salida -------------------------------------------------------------

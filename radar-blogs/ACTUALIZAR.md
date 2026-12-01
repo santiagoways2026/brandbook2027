@@ -113,9 +113,36 @@ modificación. Son unas 260 peticiones y tarda un minuto largo. Reescribe
 `datos/paginas.json`.
 
 **Las fechas no hay que meterlas a mano.** La de curación de cada post sale del
-`article:modified_time` de la propia página, así que vuelve a leerse sola en cada
-pasada. Solo las fechas de rediseño de las distributivas se escriben en
-`catalogo-base.json`, porque un rediseño no cambia la fecha de modificación.
+`article:published_time` de la propia página, porque al republicar un post curado
+se le pone fecha nueva, así que vuelve a leerse sola en cada pasada. Solo las
+fechas de rediseño de las distributivas se escriben en `catalogo-base.json`,
+porque un rediseño no cambia ninguna fecha.
+
+### Corregir una fecha de curación a mano
+
+Cuando la fecha de publicación no es la de la curación, se fija en
+`fechasCuracion` y lo que se ponga ahí manda. Conviene dejar también una línea en
+`notas` explicando por qué, que sale en la tarjeta de esa página.
+
+```json
+"fechasCuracion": { "apostol-santiago-el-mayor": "2026-05-26" },
+"notas": { "apostol-santiago-el-mayor": "La pagina dice 16 de febrero, pero la curacion fue el 26 de mayo." }
+```
+
+Para que eso entre en el panel no hace falta volver a descargar las 259 páginas:
+
+```powershell
+node radar-blogs/tools/descubrir-urls.mjs --solo-correcciones
+```
+
+Relee `catalogo-base.json`, vuelca las fechas y las notas en el `paginas.json`
+que ya existe y lista lo que ha fijado. Tarda un segundo. La pasada completa solo
+hace falta cuando cambian las URLs o las listas de autoría.
+
+> No busques el historial de revisiones de WordPress para deducir estas fechas:
+> en este sitio está vacío. Comprobado contra la API con sesión de administrador,
+> las entradas devuelven cero revisiones, así que la única pista automática es la
+> fecha de publicación.
 
 Después hay que volver al paso 1, porque `metricas.json` guarda las páginas por
 posición: si cambia el catálogo, los datos viejos apuntan a otra página.

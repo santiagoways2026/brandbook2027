@@ -23,7 +23,7 @@ const lee = (...p) => readFile(join(RAIZ, ...p), 'utf8')
 
 const [html, css, js] = await Promise.all([lee('index.html'), lee('radar.css'), lee('radar.js')])
 
-const nombres = ['paginas', 'metricas', 'metricas-diarias', 'deals', 'config']
+const nombres = ['paginas', 'metricas', 'metricas-diarias', 'deals', 'rankings', 'config']
 const datos = {}
 for (const n of nombres) datos[n] = JSON.parse(await lee('datos', n + '.json'))
 

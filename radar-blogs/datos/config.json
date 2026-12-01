@@ -17,5 +17,10 @@
   ],
   "desdeMes": "2026-04",
   "motivoVentana": "El campo URL se anadio al CRM en abril de 2026. Antes no hay nada que atribuir, asi que esos meses no se cuentan en vez de contarse como cero."
+ },
+ "gsc": {
+  "sitio": "https://santiagoways.com/",
+  "dias": 28,
+  "minImpresiones": 50
  }
 }

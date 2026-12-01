@@ -9,7 +9,7 @@
 // En el HTML de una sola pieza (tools/empaquetar.mjs) vienen
 // ya incrustados en window.__RADAR__.
 
-const ARCHIVOS = ['paginas', 'metricas', 'metricas-diarias', 'deals', 'config']
+const ARCHIVOS = ['paginas', 'metricas', 'metricas-diarias', 'deals', 'rankings', 'config']
 
 async function cargar () {
   if (window.__RADAR__) return window.__RADAR__
@@ -746,8 +746,194 @@ function detalleDe (p) {
       '<div>' + leyenda([{ nombre: 'Usuarios por idioma', color: COLOR.usuarios }]) +
         grBarras(porIdioma, { color: COLOR.usuarios }) + '</div>' +
     '</div>' +
+    bloqueGoogle(p) +
     '<div class="detalle__enlaces"><span class="dato-pie">Abrir la página:</span>' + enlaces + '</div>' +
     '</div></td></tr>'
+}
+
+// ── Search Console ─────────────────────────────────────────
+// Posicionamiento de cada URL en Google. Es otra cosa que el tráfico de GA4:
+// aquí solo hay búsqueda orgánica, así que los clics no se pueden comparar con
+// los usuarios del resto del panel. El bloque lo dice.
+
+let RANKINGS = null   // «pagina|idioma» -> {clics, impresiones, posicion, previo, reparto, consultas}
+
+function indexarRankings () {
+  RANKINGS = new Map()
+  const r = D.rankings
+  if (!r || !Array.isArray(r.filas)) return
+  for (const f of r.filas) {
+    const k = r.paginas[f[0]] + '|' + r.idiomas[f[1]]
+    const bruto = f[0] + '|' + f[1]
+    RANKINGS.set(k, {
+      clics: f[2],
+      impresiones: f[3],
+      posicion: f[4],
+      previo: f[5] < 0 ? null : { clics: f[5], impresiones: f[6], posicion: f[7] },
+      reparto: (r.reparto || {})[bruto] || null,
+      consultas: (r.consultas || {})[bruto] || null
+    })
+  }
+}
+
+// Suma de los idiomas que toque. La posición media se pondera por impresiones:
+// promediar posiciones a pelo daría el mismo peso a una URL con tres
+// impresiones que a una con tres mil.
+function rankingDe (idPagina, idioma) {
+  if (!RANKINGS || !RANKINGS.size) return null
+  const idiomas = idioma === 'todos' ? D.paginas.idiomas : [idioma]
+  const acc = {
+    clics: 0, impresiones: 0, posicionPeso: 0,
+    previo: { clics: 0, impresiones: 0, posicionPeso: 0, hay: false },
+    reparto: [0, 0, 0, 0, 0], hayReparto: false,
+    consultas: null, idiomaConsultas: null, mejorImpresiones: -1
+  }
+  let hay = false
+
+  for (const l of idiomas) {
+    const c = RANKINGS.get(idPagina + '|' + l)
+    if (!c) continue
+    hay = true
+    acc.clics += c.clics
+    acc.impresiones += c.impresiones
+    acc.posicionPeso += c.posicion * c.impresiones
+    if (c.previo) {
+      acc.previo.hay = true
+      acc.previo.clics += c.previo.clics
+      acc.previo.impresiones += c.previo.impresiones
+      acc.previo.posicionPeso += c.previo.posicion * c.previo.impresiones
+    }
+    if (c.reparto) {
+      acc.hayReparto = true
+      c.reparto.forEach((v, i) => { acc.reparto[i] += v })
+    }
+    // Las consultas no se mezclan entre idiomas: se enseñan las del idioma que
+    // más impresiones trae, y se dice cuál es.
+    if (c.consultas && c.impresiones > acc.mejorImpresiones) {
+      acc.mejorImpresiones = c.impresiones
+      acc.consultas = c.consultas
+      acc.idiomaConsultas = l
+    }
+  }
+  if (!hay) return null
+
+  return {
+    clics: acc.clics,
+    impresiones: acc.impresiones,
+    posicion: acc.impresiones ? acc.posicionPeso / acc.impresiones : 0,
+    ctr: acc.impresiones ? acc.clics / acc.impresiones : 0,
+    previo: acc.previo.hay
+      ? {
+          clics: acc.previo.clics,
+          impresiones: acc.previo.impresiones,
+          posicion: acc.previo.impresiones ? acc.previo.posicionPeso / acc.previo.impresiones : 0,
+          ctr: acc.previo.impresiones ? acc.previo.clics / acc.previo.impresiones : 0
+        }
+      : null,
+    reparto: acc.hayReparto ? acc.reparto : null,
+    consultas: acc.consultas,
+    idiomaConsultas: acc.idiomaConsultas,
+    variosIdiomas: idiomas.length > 1
+  }
+}
+
+const TRAMOS_POSICION = [
+  { etiqueta: 'Top 3', color: 'var(--pos-1)' },
+  { etiqueta: '4 a 10', color: 'var(--pos-2)' },
+  { etiqueta: '11 a 20', color: 'var(--pos-3)' },
+  { etiqueta: 'Más abajo', color: 'var(--pos-4)' }
+]
+
+// Para la posición, bajar es mejorar: el delta se da la vuelta.
+function deltaPosicion (actual, previo) {
+  if (!previo) return '<span class="delta delta--plano">sin referencia</span>'
+  const d = previo - actual
+  if (Math.abs(d) < 0.1) return '<span class="delta delta--plano">igual</span>'
+  const clase = d > 0 ? 'sube' : 'baja'
+  const verbo = d > 0 ? 'mejora ' : 'empeora '
+  return '<span class="delta delta--' + clase + '">' + verbo + nf1.format(Math.abs(d)) + '</span>'
+}
+
+function tablaConsultas (titulo, filas, nota) {
+  if (!filas || !filas.length) return ''
+  return '<div class="consultas">' +
+    '<p class="consultas__titulo">' + escapar(titulo) + '</p>' +
+    (nota ? '<p class="dato-pie">' + escapar(nota) + '</p>' : '') +
+    '<table class="consultas__tabla"><thead><tr>' +
+      '<th scope="col">Consulta</th><th scope="col">Clics</th>' +
+      '<th scope="col">Impr.</th><th scope="col">Pos.</th>' +
+    '</tr></thead><tbody>' +
+    filas.map((f) => '<tr>' +
+      '<td>' + escapar(f[0]) + '</td>' +
+      '<td>' + num(f[1]) + '</td>' +
+      '<td>' + num(f[2]) + '</td>' +
+      '<td>' + nf1.format(f[3]) + '</td>' +
+    '</tr>').join('') +
+    '</tbody></table></div>'
+}
+
+function bloqueGoogle (p) {
+  const r = rankingDe(p.id, estado.idioma)
+  const meta = D.rankings || {}
+  const v = meta.ventana
+
+  if (!r) {
+    return '<div class="google"><p class="google__titulo">En Google</p>' +
+      '<p class="vacio">Esta URL no tuvo impresiones en Search Console en la ventana medida.</p></div>'
+  }
+
+  const cifras =
+    '<div class="google__cifras">' +
+      minicifra('Clics', num(r.clics)) +
+      minicifra('Impresiones', num(r.impresiones)) +
+      minicifra('CTR', pct(r.ctr)) +
+      minicifra('Posición media', nf1.format(r.posicion)) +
+    '</div>' +
+    (r.previo
+      ? '<div class="google__deltas">' +
+          '<span>Clics ' + delta(r.clics, r.previo.clics) + '</span>' +
+          '<span>Impresiones ' + delta(r.impresiones, r.previo.impresiones) + '</span>' +
+          '<span>Posición ' + deltaPosicion(r.posicion, r.previo.posicion) + '</span>' +
+        '</div>'
+      : '')
+
+  let barra = ''
+  if (r.reparto) {
+    const [total, ...tramos] = r.reparto
+    const suma = tramos.reduce((a, b) => a + b, 0) || 1
+    barra =
+      '<p class="dato-pie">' + num(total) + ' consultas distintas la encuentran.</p>' +
+      '<div class="tramos">' + tramos.map((n, i) => n
+        ? '<span class="tramos__parte" style="flex:' + n + ';background:' + TRAMOS_POSICION[i].color + '"></span>'
+        : '').join('') + '</div>' +
+      '<div class="leyenda">' + tramos.map((n, i) =>
+        '<span class="leyenda__item"><span class="leyenda__marca" style="background:' +
+        TRAMOS_POSICION[i].color + '"></span>' + escapar(TRAMOS_POSICION[i].etiqueta) + ' · ' +
+        num(n) + ' (' + nf0.format(Math.round((n / suma) * 100)) + ' %)</span>').join('') + '</div>'
+  }
+
+  const nombreIdioma = r.idiomaConsultas ? (D.paginas.nombresIdioma[r.idiomaConsultas] || r.idiomaConsultas) : ''
+  const notaIdioma = r.variosIdiomas && r.idiomaConsultas
+    ? 'Del idioma que más impresiones trae: ' + nombreIdioma + '.'
+    : null
+
+  const consultas = r.consultas
+    ? tablaConsultas('Lo que más trae', r.consultas.top, notaIdioma) +
+      tablaConsultas('A un paso', r.consultas.cerca,
+        'Ya sales entre los puestos 4 y 15, pero casi nadie pulsa. Aquí es donde hay trabajo.')
+    : (meta.consultas && Object.keys(meta.consultas).length
+        ? '<p class="dato-pie">Pocas impresiones para desglosar consultas' +
+          (meta.minImpresiones ? ': hacen falta ' + meta.minImpresiones + ' en la ventana' : '') + '.</p>'
+        : '<p class="dato-pie">El desglose de consultas no está descargado. Se consigue lanzando ' +
+          'scripts/gsc.py sin la opción --sin-consultas.</p>')
+
+  return '<div class="google">' +
+    '<p class="google__titulo">En Google' +
+      (v ? ' · ' + escapar(fechaLarga(v.desde) + ' a ' + fechaLarga(v.hasta)) : '') + '</p>' +
+    cifras + barra + consultas +
+    '<p class="dato-pie dato-pie--bajo">Solo búsqueda orgánica de Google. Estos clics no son ' +
+    'los usuarios del resto del panel, que incluyen pago, directo y referencia: no se restan.</p>' +
+    '</div>'
 }
 
 function hitoEnMeses (meses, iso, texto) {
@@ -1097,6 +1283,15 @@ function pintarMetodologia () {
      'Esos meses quedan fuera de los gráficos de deals en vez de pintarse como cero, que se leería como que no se ' +
      'vendió nada. Desde mayo la URL viene rellena en el 85-88 % de los deals; el resto entra en el CRM por ' +
      'teléfono o correo y no trae página de origen, así que el dinero atribuido es un suelo, no el total.'],
+    ['Posición en Google', D.rankings && D.rankings.filas
+      ? 'Search Console, ventana de ' + (D.rankings.ventana ? D.rankings.ventana.dias : 28) + ' días, en el ' +
+        'desplegable de cada página. Son clics de búsqueda orgánica de Google y no se pueden comparar con los ' +
+        'usuarios del panel, que incluyen pago y directo. Google reporta aparte las URLs con ancla ' +
+        '(«…/pagina/#Una_seccion»), que aquí son el 4 % de los clics pero el 22 % de las impresiones: se dejan ' +
+        'fuera, porque incluirlas hundiría el CTR de media web sin medir la misma superficie. La posición media ' +
+        'va ponderada por impresiones, y conviene mirarla junto al reparto por tramos: una página puede tener ' +
+        'posición 7 y casi ningún clic si sus buenos puestos están en consultas minúsculas.'
+      : 'No hay datos de Search Console cargados. Se consiguen con scripts/gsc.py.'],
     ['Idiomas',
      'Cada página se sigue en sus cinco URLs. El mapa de traducciones sale del selector de idioma de la web y se ' +
      'regenera con tools/descubrir-urls.mjs. El idioma de un deal sale de su propia URL, así que el corte por idioma ' +
@@ -1330,6 +1525,7 @@ cargar().then((datos) => {
   PAGINA_POR_ID = new Map(D.paginas.paginas.map((p) => [p.id, p]))
   indexarDeals()
   indexarDiariasGA4()
+  indexarRankings()
   montarFiltros()
   montarPestanas()
   montarTabla()

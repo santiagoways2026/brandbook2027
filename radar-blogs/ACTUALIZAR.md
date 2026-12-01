@@ -45,6 +45,40 @@ toca volver al paso 3.
 > casi dos millones de «conversiones» al año. Para ver qué eventos hay:
 > `python radar-blogs/scripts/ga4.py eventos`.
 
+## 1b. Search Console · automático
+
+Alimenta el bloque «En Google» del desplegable de cada página. Mismo script que
+GA4 en espíritu, mismas credenciales:
+
+```powershell
+python radar-blogs/scripts/gsc.py
+```
+
+Escribe `datos/rankings.json`. Tarda unos minutos: primero baja los totales de
+todas las URLs en dos peticiones, y después pide las consultas una a una, pero
+solo de las URLs que pasan de 50 impresiones en la ventana. Con
+`--sin-consultas` se queda en los totales y acaba en segundos.
+
+La ventana son 28 días acabando hace tres, porque Search Console va con ese
+retraso. Se compara contra los 28 anteriores. Ambas cosas se cambian con
+`--dias` o en el bloque `gsc` de `datos/config.json`.
+
+**Por qué no se guardan todas las consultas.** Una URL de blog sale en más de
+cien consultas distintas; las del catálogo entero serían unas ciento cuarenta mil
+filas. Se guardan los totales, el reparto por tramo de posición y siete
+consultas por URL: las cuatro que más clics traen y tres que están a un paso.
+
+**Dos cosas que hace el script y conviene no deshacer.** Deja fuera las URLs con
+ancla, que Google reporta aparte y aquí son el 22 % de las impresiones con el
+4 % de los clics. Y suma las variantes de una misma URL (barra final,
+parámetros) en vez de quedarse con la última, que es lo que dejaba páginas con
+cero clics y veinte mil impresiones.
+
+**Semrush no se usa.** Da estimaciones de mercado, no datos propios, y la cuenta
+está sin unidades de API: todos sus informes responden que la cuenta corporativa
+no tiene unidades. Si algún día las hay, sirve para investigar un hueco o un
+rival a mano, no para alimentar el panel.
+
 ## 2. Deals · Zoho, con atribución real
 
 Los deals de Zoho llevan el campo de URL y el de stage, así que cada venta se

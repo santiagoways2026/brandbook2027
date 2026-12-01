@@ -38,6 +38,33 @@ los deals nuevos son unas veinte veces más que los ganados, así que compartien
 eje la línea de ganados sería una raya pegada al cero. Debajo, el reparto por
 idioma y por dispositivo.
 
+En el desplegable de cada página hay además un bloque **En Google**, con datos de
+Search Console de los últimos 28 días: clics, impresiones, CTR y posición media
+con su comparación contra los 28 anteriores, el reparto de sus consultas por
+tramo de posición, las que más clics traen y las que están **a un paso** (ya
+sales entre los puestos 4 y 15, pero casi nadie pulsa). Ahí es donde hay trabajo
+concreto.
+
+> **Esos clics no son los usuarios del resto del panel.** Search Console cuenta
+> solo búsqueda orgánica de Google; GA4 cuenta todas las sesiones, incluida la de
+> pago, que aquí es la mitad. Están juntos porque se leen juntos, pero no se
+> restan ni se suman. El bloque lo repite para que nadie lo intente.
+
+Y cuidado con la posición media, que engaña: una página puede tener posición 7 y
+sacar cuatro clics, porque sus buenos puestos están en consultas minúsculas y las
+consultas gordas están en la página dos. Por eso al lado va el reparto, que es lo
+que de verdad dice dónde estás.
+
+**Las URLs con ancla quedan fuera.** Google reporta por separado los enlaces a
+secciones que a veces enseña bajo un resultado, del tipo
+`…/apostol-santiago-el-mayor/#Leyendas_de_Santiago_apostol`. En este sitio son
+2.396 filas: el 4 % de los clics pero el **22 % de las impresiones**. Si se
+suman, el CTR de media web se hunde sin que nada haya cambiado, así que solo
+cuenta la URL limpia. Lo que sí se suma son las variantes de la misma URL, con
+barra final o con parámetros de campaña pegados: son 16 casos y antes se
+machacaban entre ellas, lo que dejaba páginas con cero clics y veinte mil
+impresiones.
+
 **Páginas** · la tabla. Deals nuevos y deals ganados van en columnas separadas:
 lo primero es lo que la página levanta, lo segundo lo que acaba cerrándose, y la
 diferencia entre las dos es lo que de verdad se discute en una reunión. Ordena
@@ -190,10 +217,12 @@ datos/
   paginas.json                      las 259 páginas con sus 5 URLs y sus fechas · descubrir-urls
   metricas.json                     GA4 mensual · lo genera ga4.py
   metricas-diarias.json             GA4 diario de las 53 páginas con fecha de cambio · ga4.py
+  rankings.json                     Search Console por URL · lo genera gsc.py
   deals.json                        deals ganados e ingresos por dia · importar-deals.mjs
-  config.json                       propiedad de GA4, evento de conversión y mapeo de columnas de Zoho
+  config.json                       propiedad de GA4, evento de conversión, mapeo de Zoho y sitio de GSC
 scripts/
   ga4.py                            baja GA4
+  gsc.py                            baja Search Console
 tools/
   descubrir-urls.mjs                sitemaps + traducciones + fechas -> paginas.json
   importar-deals.mjs                export CSV de Zoho -> deals.json con atribución real

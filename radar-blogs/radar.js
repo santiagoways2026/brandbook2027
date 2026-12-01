@@ -145,6 +145,9 @@ function factorYTicket (mes, idioma) {
 
 let DEALS = null
 let DEALS_REALES = false
+// Los meses en los que hay datos de deals. Fuera de ellos no se pinta un cero,
+// que se leería como «no vendió nada»: se deja fuera del gráfico.
+let MESES_DEALS = null
 
 function indexarDeals () {
   const m = new Map()
@@ -152,6 +155,7 @@ function indexarDeals () {
 
   if (d && d.fuente === 'zoho' && Array.isArray(d.filas)) {
     DEALS_REALES = true
+    MESES_DEALS = new Set(d.meses)
     for (const f of d.filas) {
       m.set(d.paginas[f[0]] + '|' + d.idiomas[f[1]] + '|' + d.meses[f[2]],
         { deals: f[3], ganados: f[4], ingresos: f[5] })
@@ -160,6 +164,7 @@ function indexarDeals () {
   }
 
   DEALS_REALES = false
+  MESES_DEALS = new Set(MET.meses)
   for (const [idPagina, filas] of MET.porPagina) {
     for (const r of filas) {
       const { factor, ticket } = factorYTicket(r.mes, r.idioma)
@@ -360,6 +365,18 @@ function delta (actual, previo) {
 
 // ── Pintado: KPIs ──────────────────────────────────────────
 
+// Si el periodo elegido se sale de los meses con datos de deals, el delta
+// compararía contra meses en los que no había nada que medir. Mejor decirlo.
+function pieDeals (meses, previo, actual) {
+  const conDatos = meses.filter((m) => MESES_DEALS.has(m))
+  if (!conDatos.length) return 'sin datos de deals en este periodo'
+  if (conDatos.length < meses.length) {
+    return 'solo ' + mesCorto(conDatos[0]) + ' – ' + mesCorto(conDatos[conDatos.length - 1]) +
+      ': antes no se guardaba la URL'
+  }
+  return delta(actual, previo)
+}
+
 function pintarKpis () {
   const meses = mesesDelPeriodo()
   const previos = periodoAnterior(meses)
@@ -372,8 +389,8 @@ function pintarKpis () {
     { etiqueta: 'Sesiones', cifra: num(acc.sesiones), pie: delta(acc.sesiones, prev.sesiones) },
     { etiqueta: 'Duración media', cifra: duracion(duracionMedia(acc)), pie: 'minutos por sesión' },
     { etiqueta: 'Conversión', cifra: pct(conversion(acc)), pie: num(acc.conversiones) + ' conversiones en GA4' },
-    { etiqueta: 'Deals', cifra: dec(acc.deals), pie: delta(acc.deals, prev.deals) },
-    { etiqueta: 'Ingresos', cifra: euro(acc.ingresos), pie: delta(acc.ingresos, prev.ingresos) }
+    { etiqueta: 'Deals ganados', cifra: dec(acc.deals), pie: pieDeals(meses, prev.deals, acc.deals) },
+    { etiqueta: 'Ingresos', cifra: euro(acc.ingresos), pie: pieDeals(meses, prev.ingresos, acc.ingresos) }
   ]
 
   document.getElementById('kpis').innerHTML = tarjetas.map((t) =>
@@ -403,9 +420,14 @@ function pintarSecciones () {
       etiquetas: meses, etiquetaX: mesCorto, titulo: 'Usuarios de ' + s.nombre,
       series: [{ nombre: 'Usuarios', color: COLOR.usuarios, valores: porMes.map((m) => m.usuarios) }]
     })
+    const mesesConDeals = meses.filter((m) => MESES_DEALS.has(m))
     const grDeals = grLinea({
-      etiquetas: meses, etiquetaX: mesCorto, titulo: 'Deals de ' + s.nombre, formato: dec,
-      series: [{ nombre: 'Deals', color: COLOR.deals, valores: porMes.map((m) => m.deals) }]
+      etiquetas: mesesConDeals, etiquetaX: mesCorto, titulo: 'Deals de ' + s.nombre, formato: dec,
+      series: [{
+        nombre: 'Deals',
+        color: COLOR.deals,
+        valores: mesesConDeals.map((m) => porMes[meses.indexOf(m)].deals)
+      }]
     })
 
     return '<article class="tarjeta tarjeta-seccion">' +
@@ -554,10 +576,15 @@ function detalleDe (p) {
     series: [{ nombre: 'Usuarios', color: COLOR.usuarios, valores: porMes.map((m) => m.usuarios) }],
     hito
   })
+  const mesesConDeals = meses.filter((m) => MESES_DEALS.has(m))
   const grDeals = grLinea({
-    etiquetas: meses, etiquetaX: mesCorto, titulo: 'Deals de ' + p.titulo, formato: dec,
-    series: [{ nombre: 'Deals', color: COLOR.deals, valores: porMes.map((m) => m.deals) }],
-    hito
+    etiquetas: mesesConDeals, etiquetaX: mesCorto, titulo: 'Deals de ' + p.titulo, formato: dec,
+    series: [{
+      nombre: 'Deals',
+      color: COLOR.deals,
+      valores: mesesConDeals.map((m) => porMes[meses.indexOf(m)].deals)
+    }],
+    hito: hito && hitoEnMeses(mesesConDeals, ref.fecha, ref.motivo)
   })
 
   const porIdioma = D.paginas.idiomas.map((l) => {
@@ -820,7 +847,8 @@ function pintarMetodologia () {
     ['Qué parte del sitio cubre esto', cobertura],
     ['Deals e ingresos', DEALS_REALES
       ? 'Zoho, con el campo de URL de cada deal: cada venta va a la página que la trajo, sin repartos ni estimaciones. ' +
-        'El dinero solo cuenta cuando el stage dice que se ganó' +
+        'El dinero solo cuenta cuando el stage dice «Won», y el deal se apunta en el mes en que entró, no en el que ' +
+        'se cerró, que es lo que lo hace comparable con el tráfico de ese mes' +
         (deals.cobertura ? '. De ' + num(deals.cobertura.total) + ' deals exportados, ' +
           num(deals.cobertura.ganados) + ' están ganados y ' + num(deals.cobertura.atribuidos) +
           ' se han podido colgar de una página del catálogo' : '') + '.'
@@ -828,6 +856,20 @@ function pintarMetodologia () {
         (deals.ticketMedio ? ' (' + euro(deals.ticketMedio) + ', estimado por tramos de precio)' : '') +
         ', pero no guarda la URL de origen, así que esos deals se reparten entre las páginas en proporción a sus ' +
         'conversiones de GA4. Son estimaciones de atribución, no cifras contables.'],
+    ['Por qué los blogs salen con tan poco dinero', DEALS_REALES
+      ? 'Porque las dos columnas no miden lo mismo. La URL del deal es la página donde se rellenó el formulario, que ' +
+        'casi siempre es una ficha de producto. Las conversiones de GA4 cuentan las sesiones que empezaron en esa ' +
+        'página y acabaron dejando un lead. Un blog que trae a alguien que después pide presupuesto en la ficha del ' +
+        'Camino Francés aparece en la columna de conversiones, no en la de ingresos. Así que la conversión es el ' +
+        'mérito del blog y los ingresos son el mérito de la página del formulario: para juzgar un post, mira primero ' +
+        'usuarios y conversión.'
+      : 'Con el reparto de Way Ops esta pregunta no se puede contestar.'],
+    ['Desde cuándo se mide el dinero', DEALS_REALES
+      ? 'El CRM no guardaba la URL de origen hasta abril de 2026, así que de enero a marzo no hay nada que atribuir. ' +
+        'Esos meses quedan fuera de los gráficos de deals en vez de pintarse como cero, que se leería como que no se ' +
+        'vendió nada. Desde mayo la URL viene rellena en el 85-88 % de los deals; el resto entra en el CRM por ' +
+        'teléfono o correo y no trae página de origen, así que el dinero atribuido es un suelo, no el total.'
+      : 'Con el reparto de Way Ops se cubre todo el año, pero son estimaciones. Conecta Zoho para medir de verdad.'],
     ['Idiomas',
      'Cada página se sigue en sus cinco URLs. El mapa de traducciones sale del selector de idioma de la web y se regenera con ' +
      'tools/descubrir-urls.mjs. Way Ops no da el idioma, así que el reparto por idioma viene del peso de cada uno en los leads de GA4.'],

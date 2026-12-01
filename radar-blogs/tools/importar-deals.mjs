@@ -175,10 +175,19 @@ const mes = (v) => {
   return null
 }
 
+// Antes de que existiera el campo de URL en el CRM no hay nada que atribuir, y
+// contar esos meses como cero sería peor que no contarlos: parecería que los
+// blogs no vendían. Se descartan y el panel dice desde cuándo mide.
+const desdeMes = z.desdeMes || null
+
 const celdas = new Map()
 const meses = new Set()
-const cuenta = { total: 0, sinUrl: 0, sinPagina: 0, sinFecha: 0, ganados: 0, atribuidos: 0 }
+const cuenta = {
+  total: 0, sinUrl: 0, sinPagina: 0, sinFecha: 0, ganados: 0, atribuidos: 0,
+  antesDeLaVentana: 0
+}
 const urlsHuerfanas = new Map()
+const porMes = new Map()
 
 for (const fila of filas.slice(1)) {
   cuenta.total++
@@ -188,6 +197,16 @@ for (const fila of filas.slice(1)) {
   if (esGanado) cuenta.ganados++
 
   if (!clave) { cuenta.sinFecha++; continue }
+  if (desdeMes && clave < desdeMes) { cuenta.antesDeLaVentana++; continue }
+
+  // Cobertura mes a mes: si un mes baja de golpe, es que se dejó de rellenar
+  // la URL, no que se dejara de vender.
+  const cm = porMes.get(clave) || { deals: 0, conUrl: 0, ganados: 0, ganadosConUrl: 0 }
+  cm.deals++
+  if (url) cm.conUrl++
+  if (esGanado) { cm.ganados++; if (url) cm.ganadosConUrl++ }
+  porMes.set(clave, cm)
+
   if (!url) { cuenta.sinUrl++; continue }
 
   const destino = mapa.get(url)
@@ -216,6 +235,8 @@ const salida = {
   fuente: 'zoho',
   actualizado: new Date().toISOString().slice(0, 10),
   origen: ruta,
+  desdeMes: desdeMes || mesesOrdenados[0] || null,
+  motivoVentana: z.motivoVentana || null,
   stagesGanados: z.stagesGanados || null,
   columnas: z.columnas,
   claves: ['deals', 'ganados', 'ingresos'],
@@ -223,6 +244,7 @@ const salida = {
   idiomas,
   paginas: paginasDoc.paginas.map((p) => p.id),
   cobertura: cuenta,
+  porMes: Object.fromEntries([...porMes.entries()].sort()),
   filas: [...celdas.entries()].map(([k, v]) => {
     const [p, l, m] = k.split('|')
     return [Number(p), Number(l), iMes[m], v.deals, v.ganados, Math.round(v.ingresos)]
@@ -233,14 +255,24 @@ await writeFile(join(DATOS, 'deals.json'), JSON.stringify(salida) + '\n')
 
 const ingresos = salida.filas.reduce((a, f) => a + f[5], 0)
 console.log('deals.json escrito con atribución real.\n')
-console.log('  deals en el archivo    ' + cuenta.total)
-console.log('  ganados                ' + cuenta.ganados)
-console.log('  atribuidos a una página ' + cuenta.atribuidos)
-console.log('  sin URL                ' + cuenta.sinUrl)
-console.log('  sin fecha utilizable   ' + cuenta.sinFecha)
+console.log('  deals en el archivo        ' + cuenta.total)
+console.log('  ganados                    ' + cuenta.ganados)
+if (desdeMes) console.log('  descartados por ser anteriores a ' + desdeMes + '  ' + cuenta.antesDeLaVentana)
+console.log('  atribuidos a una página    ' + cuenta.atribuidos)
+console.log('  sin URL                    ' + cuenta.sinUrl)
+console.log('  sin fecha utilizable       ' + cuenta.sinFecha)
 console.log('  con URL fuera del catálogo ' + cuenta.sinPagina)
 console.log('\n  meses: ' + mesesOrdenados.length + ' · filas: ' + salida.filas.length +
-  ' · ingresos ganados: ' + Math.round(ingresos).toLocaleString('es-ES') + ' EUR')
+  ' · ingresos ganados atribuidos: ' + Math.round(ingresos).toLocaleString('es-ES') + ' EUR')
+
+console.log('\n  Relleno de la URL mes a mes (si cae, es que se dejó de rellenar):')
+console.log('    mes       deals  con URL   ganados  con URL')
+for (const [m, c] of Object.entries(salida.porMes)) {
+  console.log('    ' + m + String(c.deals).padStart(8) +
+    (100 * c.conUrl / c.deals).toFixed(0).padStart(8) + '%' +
+    String(c.ganados).padStart(10) +
+    (c.ganados ? (100 * c.ganadosConUrl / c.ganados).toFixed(0).padStart(8) + '%' : '       —'))
+}
 
 if (urlsHuerfanas.size) {
   console.log('\nLas URLs más frecuentes que no están en el catálogo:')

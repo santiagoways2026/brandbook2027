@@ -66,16 +66,43 @@ usa la métrica `keyEvents` de GA4: en esta propiedad está marcada sobre
 `session_start` y `blog_pageview`, que no son conversiones de nada, y daría casi
 dos millones de «conversiones» al año en vez de 117.232.
 
-**Deals e ingresos** · de Zoho, que guarda en cada deal la URL que lo originó y
-el stage. Cada venta se cuelga de su página y el dinero solo cuenta cuando el
-stage dice que está ganada. Sin repartos y sin estimaciones.
+**Deals e ingresos** · de Zoho, que guarda en cada deal la URL y el stage. Cada
+venta se cuelga de su página, el dinero solo cuenta cuando el stage dice `Won`, y
+el deal se apunta en el mes en que entró, no en el que se cerró: así es
+comparable con el tráfico de ese mes. Sin repartos y sin estimaciones.
 
 GA4 no sirve para esto: en esta propiedad no hay ecommerce y `totalRevenue` es 0.
 
-Mientras Zoho no esté conectado, el panel funciona con un plan B que sí estima:
+**Desde abril de 2026, y no antes.** El CRM no guardaba la URL hasta ese mes, así
+que de enero a marzo no hay nada que atribuir. Esos meses quedan fuera de los
+gráficos de deals en lugar de pintarse como cero, que se leería como que no se
+vendió nada. Desde mayo la URL viene rellena en el 85-88 % de los deals; el resto
+entra por teléfono o correo y no trae página, así que el dinero atribuido es un
+suelo, no el total.
+
+Mientras Zoho no esté importado, el panel funciona con un plan B que sí estima:
 los deals de cada mes en Way Ops repartidos entre las páginas en proporción a sus
 `generate_lead`, valorados al ticket medio. La cabecera lo dice con un sello
 naranja, «Deals estimados», para que nadie confunda una cosa con la otra.
+
+### Por qué los blogs salen con tan poco dinero
+
+Es la pregunta que va a hacer todo el mundo al abrir el panel, así que conviene
+tenerla clara: **las dos columnas no miden lo mismo.**
+
+La URL del deal es la página **donde se rellenó el formulario**, que casi siempre
+es una ficha de producto. Las conversiones de GA4 cuentan las sesiones que
+**empezaron** en esa página y acabaron dejando un lead. Un blog que trae a alguien
+que después pide presupuesto en la ficha del Camino Francés aparece en la columna
+de conversiones, no en la de ingresos.
+
+De ahí que los 259 páginas repartan así los 10,56 M€ atribuidos de abril a
+noviembre: comerciales 9,71 M€, distributivas 677 k€, y los blogs 180 k€ entre
+los tres grupos. Eso no significa que el blog aporte el 1,7 % del negocio;
+significa que casi nadie cierra desde un post.
+
+**Para juzgar un post, mira usuarios y conversión.** Los ingresos de su fila son
+el mérito de la página del formulario, no suyo.
 
 ## Lo que hay que saber antes de usarlo
 

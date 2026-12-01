@@ -10,11 +10,12 @@
    "url": "URL",
    "stage": "Stage",
    "importe": "Amount",
-   "fecha": "Closing Date"
+   "fecha": "Created Time"
   },
   "stagesGanados": [
-   "Closed Won"
+   "Won"
   ],
-  "nota": "Nombres de ejemplo. Lanza importar-deals.mjs con --columnas sobre el export real y pon aqui los que salgan."
+  "desdeMes": "2026-04",
+  "motivoVentana": "El campo URL se anadio al CRM en abril de 2026. Antes no hay nada que atribuir, asi que esos meses no se cuentan en vez de contarse como cero."
  }
 }

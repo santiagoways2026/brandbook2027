@@ -61,12 +61,26 @@ node radar-blogs/tools/importar-deals.mjs ruta\al\export.csv --columnas
 Eso solo imprime las cabeceras del CSV. Copia los nombres exactos al bloque
 `zoho` de `datos/config.json`:
 
+Lo que hay puesto hoy, que es lo que encaja con el export actual:
+
 ```json
 "zoho": {
-  "columnas": { "url": "URL", "stage": "Stage", "importe": "Amount", "fecha": "Closing Date" },
-  "stagesGanados": ["Closed Won"]
+  "columnas": { "url": "URL", "stage": "Stage", "importe": "Amount", "fecha": "Created Time" },
+  "stagesGanados": ["Won"],
+  "desdeMes": "2026-04"
 }
 ```
+
+Tres decisiones ahí dentro, por si hay que cambiarlas:
+
+- **`fecha` es `Created Time`, no `Closing Date`.** El deal se apunta en el mes en
+  que entró, que es cuando la página hizo su trabajo. Con la fecha de cierre, una
+  venta de octubre aparecería en marzo del año siguiente y no cuadraría con
+  ningún tráfico.
+- **`stagesGanados` es `Won`.** Los demás stages del CRM son Lost, Sent, Cold,
+  Toma de contacto, Stand by, Pending, Hot y Seguimiento.
+- **`desdeMes` es abril de 2026**, que es cuando se añadió el campo URL. Los meses
+  anteriores no se cuentan.
 
 Y ya con el mapeo puesto:
 

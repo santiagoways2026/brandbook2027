@@ -8,6 +8,14 @@
         "tools/servidor.py"
       ],
       "port": 8899
+    },
+    {
+      "name": "receptor",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "rankings/scripts/receptor.py"
+      ],
+      "port": 8901
     }
   ]
 }

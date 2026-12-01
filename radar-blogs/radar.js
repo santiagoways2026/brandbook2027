@@ -212,7 +212,7 @@ function sumar (acc, r) {
   acc.movil += r.movil || 0
   acc.escritorio += r.escritorio || 0
   acc.tablet += r.tablet || 0
-  const m = monetizar(r)
+  const m = r.dealsPropios || monetizar(r)
   acc.dealsNuevos += m.nuevos
   acc.dealsGanados += m.ganados
   acc.ingresos += m.ingresos
@@ -222,23 +222,96 @@ function sumar (acc, r) {
 const duracionMedia = (acc) => (acc.sesiones ? acc.segundos / acc.sesiones : 0)
 const conversion = (acc) => (acc.sesiones ? acc.conversiones / acc.sesiones : 0)
 
+// ── El periodo «desde el cambio de cada página» ────────────
+// Sumar el año entero de un post curado en octubre le apunta nueve meses de
+// tráfico que no son suyos. En este modo cada página cuenta solo desde su
+// propia fecha de curación o rediseño, y eso exige el dato diario: las fechas
+// caen a mitad de mes.
+
+const DESDE_CAMBIO = 'desde-cambio'
+const modoDesdeCambio = () => estado.periodo === DESDE_CAMBIO
+
+let DIARIAS = null          // «pagina» -> [{idioma, fecha, usuarios, sesiones, conversiones}]
+let PAGINA_POR_ID = null
+
+function indexarDiariasGA4 () {
+  DIARIAS = new Map()
+  const d = D['metricas-diarias']
+  if (!d || !Array.isArray(d.filas)) return
+  for (const f of d.filas) {
+    const id = d.paginas[f[0]]
+    if (!DIARIAS.has(id)) DIARIAS.set(id, [])
+    DIARIAS.get(id).push({
+      idioma: d.idiomas[f[1]], fecha: d.fechas[f[2]],
+      usuarios: f[3], sesiones: f[4], conversiones: f[5]
+    })
+  }
+}
+
 function mesesDelPeriodo () {
   const todos = MET.meses
-  if (estado.periodo === 'anio') return todos
+  if (estado.periodo === 'anio' || modoDesdeCambio()) return todos
   if (estado.periodo === 'trimestre') return todos.slice(-3)
   if (estado.periodo === 'mes') return todos.slice(-1)
   return todos.filter((m) => m === estado.periodo)
 }
 
 function registrosDe (idPagina, meses, idioma) {
+  if (modoDesdeCambio()) return registrosDesdeCambio(idPagina, meses, idioma)
   const todos = MET.porPagina.get(idPagina) || []
   return todos.filter((r) => meses.includes(r.mes) && (idioma === 'todos' || r.idioma === idioma))
+}
+
+// Registros mensuales reconstruidos desde el día del cambio. Traen sus propios
+// deals, porque los del índice mensual incluirían los días anteriores al cambio
+// dentro del mes en que ocurrió.
+function registrosDesdeCambio (idPagina, meses, idioma) {
+  const p = PAGINA_POR_ID.get(idPagina)
+  const ref = p && referenciaDe(p)
+  if (!ref || !DIARIAS) return []
+
+  const porClave = new Map()
+  const toma = (mes, l) => {
+    const k = mes + '|' + l
+    let r = porClave.get(k)
+    if (!r) {
+      r = {
+        pagina: idPagina, idioma: l, mes,
+        usuarios: 0, sesiones: 0, duracion: 0, conversiones: 0,
+        movil: 0, escritorio: 0, tablet: 0,
+        dealsPropios: { nuevos: 0, ganados: 0, ingresos: 0 }
+      }
+      porClave.set(k, r)
+    }
+    return r
+  }
+  const vale = (f) => f.fecha >= ref.fecha && (idioma === 'todos' || f.idioma === idioma)
+
+  for (const f of DIARIAS.get(idPagina) || []) {
+    if (!vale(f)) continue
+    const r = toma(f.fecha.slice(0, 7), f.idioma)
+    r.usuarios += f.usuarios
+    r.sesiones += f.sesiones
+    r.conversiones += f.conversiones
+  }
+  for (const f of DEALS_DIA.get(idPagina) || []) {
+    if (!vale(f)) continue
+    const d = toma(f.fecha.slice(0, 7), f.idioma).dealsPropios
+    d.nuevos += f.nuevos
+    d.ganados += f.ganados
+    d.ingresos += f.ingresos
+  }
+
+  const salida = [...porClave.values()]
+  return meses ? salida.filter((r) => meses.includes(r.mes)) : salida
 }
 
 function paginasFiltradas () {
   const busca = estado.buscar.trim().toLowerCase()
   return D.paginas.paginas.filter((p) => {
     if (estado.seccion !== 'todas' && p.seccion !== estado.seccion) return false
+    // En este modo solo caben las páginas que tienen una fecha desde la que medir.
+    if (modoDesdeCambio() && !(referenciaDe(p) && DIARIAS.has(p.id))) return false
     if (!busca) return true
     const enUrl = Object.values(p.urls).some((u) => u.toLowerCase().includes(busca))
     return p.titulo.toLowerCase().includes(busca) || p.id.toLowerCase().includes(busca) || enUrl
@@ -263,7 +336,9 @@ function filasTabla () {
 }
 
 function periodoAnterior (meses) {
-  if (!meses.length) return []
+  // Desde el cambio no hay «periodo anterior» con el que comparar: cada página
+  // arranca en una fecha distinta. Para eso está la pestaña de antes y después.
+  if (modoDesdeCambio() || !meses.length) return []
   const i = MET.meses.indexOf(meses[0])
   const desde = Math.max(0, i - meses.length)
   return MET.meses.slice(desde, i)
@@ -402,7 +477,9 @@ function pintarKpis () {
   const tarjetas = [
     { etiqueta: 'Usuarios', cifra: num(acc.usuarios), pie: delta(acc.usuarios, prev.usuarios) },
     { etiqueta: 'Sesiones', cifra: num(acc.sesiones), pie: delta(acc.sesiones, prev.sesiones) },
-    { etiqueta: 'Duración media', cifra: duracion(duracionMedia(acc)), pie: 'minutos por sesión' },
+    modoDesdeCambio()
+      ? { etiqueta: 'Duración media', cifra: '—', pie: 'el dato diario de GA4 no trae duración' }
+      : { etiqueta: 'Duración media', cifra: duracion(duracionMedia(acc)), pie: 'minutos por sesión' },
     { etiqueta: 'Conversión', cifra: pct(conversion(acc)), pie: num(acc.conversiones) + ' conversiones en GA4' },
     { etiqueta: 'Deals nuevos', cifra: num(acc.dealsNuevos), pie: pieDeals(meses, prev.dealsNuevos, acc.dealsNuevos) },
     { etiqueta: 'Deals ganados', cifra: num(acc.dealsGanados), pie: pieDeals(meses, prev.dealsGanados, acc.dealsGanados) },
@@ -423,8 +500,13 @@ function pintarSecciones () {
     ? D.paginas.secciones
     : D.paginas.secciones.filter((s) => s.id === estado.seccion)
 
-  document.getElementById('rejilla-secciones').innerHTML = secciones.map((s) => {
-    const ids = D.paginas.paginas.filter((p) => p.seccion === s.id).map((p) => p.id)
+  const rejilla = document.getElementById('rejilla-secciones')
+  rejilla.innerHTML = secciones.map((s) => {
+    const ids = D.paginas.paginas
+      .filter((p) => p.seccion === s.id &&
+        (!modoDesdeCambio() || (referenciaDe(p) && DIARIAS.has(p.id))))
+      .map((p) => p.id)
+    if (!ids.length) return ''
     const porMes = meses.map((m) => ids.flatMap((id) => registrosDe(id, [m], estado.idioma)).reduce(sumar, VACIO()))
     const total = porMes.reduce((a, b) => {
       a.usuarios += b.usuarios; a.ingresos += b.ingresos
@@ -458,6 +540,7 @@ function pintarSecciones () {
         '<span class="dato-pie">' + ids.length + ' páginas</span>' +
       '</div>' +
       '<p class="dato-pie">' + escapar(s.descripcion) + '</p>' +
+      avisoDeFechas(s.id) +
       '<div class="tarjeta-seccion__cifras">' +
         minicifra('Usuarios', num(total.usuarios)) +
         minicifra('Conversión', pct(total.sesiones ? total.conversiones / total.sesiones : 0)) +
@@ -470,6 +553,30 @@ function pintarSecciones () {
       '<div>' + leyenda([{ nombre: 'Deals ganados', color: COLOR.deals }]) + grGanados + '</div>' +
       '</article>'
   }).join('')
+}
+
+// Una sección cuyas páginas tienen fecha de cambio no se puede leer sin saber
+// cuándo empezó el trabajo: si el primer post de alguien es de octubre, los
+// meses anteriores del gráfico no son suyos.
+function avisoDeFechas (idSeccion) {
+  const fechas = D.paginas.paginas
+    .filter((p) => p.seccion === idSeccion)
+    .map((p) => referenciaDe(p))
+    .filter(Boolean)
+    .map((r) => r.fecha)
+    .sort()
+  if (!fechas.length) return ''
+
+  const primera = fechaLarga(fechas[0])
+  const ultima = fechaLarga(fechas[fechas.length - 1])
+  const rango = fechas[0] === fechas[fechas.length - 1] ? 'el ' + primera : 'entre el ' + primera + ' y el ' + ultima
+
+  return '<p class="dato-pie aviso-nota">' + escapar(modoDesdeCambio()
+    ? 'Cada página cuenta desde su propia fecha de cambio, ' + rango + '. Por eso los primeros meses salen bajos: ' +
+      'todavía no había páginas que contar.'
+    : 'Cuidado al leer esto: estas páginas se cambiaron ' + rango + ', así que lo anterior a esas fechas es lo que ' +
+      'esas URLs ya hacían, no el resultado del trabajo. En el filtro de periodo tienes «Desde el cambio de cada página».'
+  ) + '</p>'
 }
 
 const minicifra = (etiqueta, valor) =>
@@ -495,6 +602,13 @@ function pintarRepartos () {
         grBarras(porIdioma.map((i) => ({ nombre: i.nombre, valor: i.ingresos })), { formato: euro, color: COLOR.sesiones }) + '</div>' +
     '</div>'
 
+  const caja = document.getElementById('reparto-dispositivo')
+  if (modoDesdeCambio()) {
+    caja.innerHTML = '<p class="vacio">El reparto por dispositivo sale del dato mensual de GA4, que no se puede ' +
+      'cortar por el día del cambio. Vuelve a «Todo el año» para verlo.</p>'
+    return
+  }
+
   const acc = ids.flatMap((id) => registrosDe(id, meses, estado.idioma)).reduce(sumar, VACIO())
   const dispositivos = [
     { nombre: 'Móvil', valor: acc.movil, color: COLOR.dispositivo[0] },
@@ -505,7 +619,7 @@ function pintarRepartos () {
   // a dividir sesiones en GA4, así que la suma no cuadra con el KPI de sesiones.
   // La proporción sí es buena.
   const totalDisp = dispositivos.reduce((a, d) => a + d.valor, 0) || 1
-  document.getElementById('reparto-dispositivo').innerHTML =
+  caja.innerHTML =
     leyenda(dispositivos.map((d) => ({ nombre: d.nombre, color: d.color }))) +
     grBarras(dispositivos.map((d) => ({ ...d, valor: (d.valor / totalDisp) * 100 })),
       { formato: (v) => nf1.format(v) + ' %' }) +
@@ -520,7 +634,7 @@ const COLUMNAS = [
   { campo: 'titulo', etiqueta: 'Página', texto: true },
   { campo: 'usuarios', etiqueta: 'Usuarios', formato: num },
   { campo: 'sesiones', etiqueta: 'Sesiones', formato: num },
-  { campo: 'duracion', etiqueta: 'Duración', formato: duracion },
+  { campo: 'duracion', etiqueta: 'Duración', formato: (v) => (modoDesdeCambio() ? '—' : duracion(v)) },
   { campo: 'conversionPct', etiqueta: 'Conversión', formato: pct },
   { campo: 'dealsNuevos', etiqueta: 'Deals nuevos', formato: num },
   { campo: 'dealsGanados', etiqueta: 'Deals ganados', formato: num },
@@ -1010,6 +1124,7 @@ function montarFiltros () {
   const meses = MET.meses
   sel('f-periodo').innerHTML =
     '<option value="anio">Todo el año</option>' +
+    '<option value="' + DESDE_CAMBIO + '">Desde el cambio de cada página</option>' +
     '<option value="trimestre">Últimos 3 meses</option>' +
     '<option value="mes">Último mes</option>' +
     meses.slice().reverse().map((m) => '<option value="' + m + '">' + escapar(mesCorto(m) + ' ' + m.slice(0, 4)) + '</option>').join('')
@@ -1212,7 +1327,9 @@ cargar().then((datos) => {
       '<code>node radar-blogs/tools/generar-demo.mjs</code> o carga los reales siguiendo ACTUALIZAR.md.</p>'
     return
   }
+  PAGINA_POR_ID = new Map(D.paginas.paginas.map((p) => [p.id, p]))
   indexarDeals()
+  indexarDiariasGA4()
   montarFiltros()
   montarPestanas()
   montarTabla()

@@ -85,10 +85,11 @@
     { "url": "https://santiagoways.com/es/en-bicicleta/", "titulo": "En bicicleta" }
   ],
   "fechasCuracion": {
-    "_comentario": "Normalmente vacio. La fecha de curacion sale sola del article:published_time de cada post, porque al republicar un post curado se le pone fecha nueva. Si algun dia un post se cura sin tocar esa fecha, se fija aqui: \"id-del-post\": \"AAAA-MM-DD\"."
+    "_comentario": "Normalmente vacio. La fecha de curacion sale sola del article:published_time de cada post, porque al republicar un post curado se le pone fecha nueva. Si algun dia un post se cura sin tocar esa fecha, se fija aqui: \"id-del-post\": \"AAAA-MM-DD\". Lo que se ponga aqui manda sobre lo detectado.",
+    "opiniones": "2026-08-18"
   },
   "notas": {
-    "opiniones": "Actualizada el 23 de octubre, pero se viene revisando desde mayo, asi que el antes y el despues de esta no separan nada limpio."
+    "opiniones": "La fecha de curacion esta puesta a mano: la pagina dice 23 de octubre, pero la curacion fue el 18 de agosto."
   },
   "excluir": [
     "https://santiagoways.com/es/checkout/",

@@ -57,7 +57,9 @@ la mueve cualquier retoque posterior, y en 46 de los 48 posts las dos fechas no
 coinciden. Medir desde la de modificación daba un «después» que era casi todo
 noviembre y hacía parecer que la curación empeoraba las cosas. Si algún día un
 post se cura sin tocar la fecha de publicación, se fija a mano en
-`fechasCuracion` dentro de `catalogo-base.json`.
+`fechasCuracion` dentro de `catalogo-base.json`, y lo que se ponga ahí manda
+sobre lo detectado. Hoy hay una: `opiniones` se curó el 18 de agosto aunque la
+página diga 23 de octubre.
 
 Dos avisos van escritos en esa pestaña, porque sin ellos los números engañan. El
 Camino tiene temporada y eso mueve los números en los dos sentidos: un post
@@ -90,6 +92,20 @@ algo que los datos no cuentan: por ejemplo que `opiniones` se viene revisando
 desde mayo, así que su antes y su después no separan nada limpio.
 
 Arriba, cuatro filtros que afectan a todo: sección, idioma, periodo y búsqueda.
+
+**«Desde el cambio de cada página»**, en el filtro de periodo, es el que contesta
+«¿qué ha producido este trabajo?». Cada página cuenta solo desde su fecha de
+curación o rediseño, no desde enero. Importa más de lo que parece: el primer post
+de Justine es del 9 de octubre, así que en la vista de todo el año su sección
+arrastra nueve meses de tráfico que no son suyos. En la otra vista, esos nueve
+meses no se cuentan.
+
+Se apoya en el dato diario, porque las fechas caen a mitad de mes. A cambio, en
+ese modo no hay duración media ni reparto por dispositivo: GA4 solo los da en el
+corte mensual. Y solo salen las 53 páginas que tienen fecha de cambio.
+
+En la vista de todo el año, las secciones con fecha de cambio llevan un aviso
+recordando desde cuándo cuenta el trabajo.
 
 ## De dónde sale cada número
 

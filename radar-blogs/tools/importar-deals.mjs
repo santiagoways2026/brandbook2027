@@ -13,7 +13,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 
 const DATOS = join(dirname(fileURLToPath(import.meta.url)), '..', 'datos')
 
@@ -238,7 +238,9 @@ const mesesOrdenados = [...new Set(diasOrdenados.map((d) => d.slice(0, 7)))].sor
 const salida = {
   fuente: 'zoho',
   actualizado: new Date().toISOString().slice(0, 10),
-  origen: ruta,
+  // Solo el nombre del archivo: la ruta completa lleva el usuario de Windows y
+  // esto acaba en el repositorio.
+  origen: basename(ruta),
   desdeMes: desdeMes || mesesOrdenados[0] || null,
   desdeFecha: (desdeMes ? desdeMes + '-01' : diasOrdenados[0]) || null,
   motivoVentana: z.motivoVentana || null,

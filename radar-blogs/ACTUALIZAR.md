@@ -98,41 +98,6 @@ dice cuántos deals no ha podido colgar de ninguna página y cuáles son las URL
 huérfanas más repetidas: si alguna debería seguirse, se añade al catálogo
 (paso 3).
 
-## 2b. Way Ops · solo mientras no haya Zoho
-
-Esto es el plan B, y produce estimaciones. Mientras `deals.json` tenga fuente
-`wayops`, el panel avisa con un sello naranja.
-
-Pídeselo a Claude así:
-
-```
-Actualiza radar-blogs/datos/wayops-crudo.json con Way Ops:
-
-1. Para cada mes del año en curso, search_trips con count 1 y filtros
-   created_date entre el 1 y el último día del mes, y trip_name contiene "SW".
-   Apunta el all_count: ese es el número de deals del mes.
-   El filtro "SW" deja fuera Orbis Ways, que no se sigue aquí.
-
-2. Para el año entero, el mismo filtro más business_trip_price less_than
-   1000, 2000, 3000, 5000, 10000, 15000 y 25000. Apunta los siete all_count
-   en tramosPrecio.acumulados, y el total del año en tramosPrecio.total.
-
-3. Actualiza el campo actualizado con la fecha de hoy.
-
-Después lanza: node radar-blogs/tools/deals.mjs
-```
-
-`deals.mjs` calcula el ticket medio a partir de los tramos y escribe
-`datos/deals.json`.
-
-**Por qué por tramos y no sumando precios.** Sumar los 7.810 precios uno a uno
-serían cientos de llamadas. Siete llamadas de conteo dan el ticket medio con un
-error de unas pocas decenas de euros, que para repartir atribución sobra.
-
-**Lo que Way Ops no da:** el idioma del viaje. Por eso no hay corte de deals por
-idioma y el panel reparte los del mes según el peso de cada idioma en los leads
-de GA4.
-
 ## 3. El catálogo de páginas · solo cuando cambia
 
 Si se publican blogs nuevos, cambia quién ha curado qué, o se rediseña otra
@@ -189,5 +154,6 @@ y abrir http://localhost:8899/radar-blogs/ . Mirar que:
 | «Sin credenciales» | El token de OAuth ha caducado: `google_auth.py --auth` |
 | El panel dice «Datos de ejemplo» | `metricas.json` sigue siendo el de `generar-demo.mjs` |
 | Una página sale a cero | Cambió su slug: hay que rehacer el paso 3 |
-| Los ingresos se disparan | `wayops-crudo.json` tiene un mes contado dos veces |
+| Los ingresos se disparan | El export de Zoho trae meses repetidos, o se importó dos veces |
+| La cabecera dice «Sin datos de deals» | `deals.json` no viene de Zoho: vuelve al paso 2 |
 | El panel no carga abierto con doble clic | `fetch` no funciona en `file://`: usa `salidas/radar-blogs.html` o el servidor |

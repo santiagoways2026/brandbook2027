@@ -319,6 +319,19 @@ select.campo__control {
 .rediseno__alto { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; margin: 0 0 14px; }
 .rediseno__nombre { font-size: 17px; font-weight: 700; }
 .rediseno__rejilla { display: grid; gap: 20px; grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.4fr); align-items: start; }
+
+/* Lo acumulado desde el cambio: la cifra que se busca al abrir la tarjeta. */
+.acumulado {
+  margin: 0 0 16px; padding: 12px 14px;
+  background: var(--brote); border-radius: 10px;
+  border: 1px solid var(--linea);
+}
+.acumulado__titulo {
+  margin: 0 0 8px; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--sendero);
+}
+.acumulado__cifras { display: flex; gap: 28px; flex-wrap: wrap; }
+.acumulado .dato-pie { margin-top: 8px; }
 .comparativa { display: grid; gap: 12px; }
 .comparativa__linea { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: baseline; }
 .comparativa__que { font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }

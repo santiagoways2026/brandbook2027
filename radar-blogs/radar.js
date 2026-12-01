@@ -105,82 +105,91 @@ function indexar (m) {
   return { ...m, porPagina }
 }
 
-// ── Modelo de ingresos ─────────────────────────────────────
-// GA4 sabe qué página trajo al usuario y cuántas conversiones
-// dejó. Way Ops sabe cuántos deals se cerraron de verdad y por
-// cuánto dinero. Ninguna de las dos sabe las dos cosas, así que
-// se reparten los deals reales de cada mes e idioma entre las
-// páginas, en proporción a sus conversiones de GA4.
-
-const cacheFactor = new Map()
-
-function factorYTicket (mes, idioma) {
-  const k = mes + '|' + idioma
-  if (cacheFactor.has(k)) return cacheFactor.get(k)
-
-  const mesWO = D.deals && D.deals.meses ? D.deals.meses[mes] : null
-  const sitio = D.metricas.leadsSitio ? D.metricas.leadsSitio[mes] : null
-  let r = { factor: 0, ticket: 0, hayDeals: false }
-
-  if (mesWO && mesWO.deals > 0 && sitio && sitio.total > 0) {
-    // El denominador son los leads de TODO el sitio, no solo los del catálogo.
-    // Así estas páginas se llevan la parte de deals que les corresponde por su
-    // peso en los leads, y no el 100 % de lo que vendió la empresa.
-    const celdaWO = mesWO.idiomas && mesWO.idiomas[idioma]
-    if (celdaWO && celdaWO.deals > 0 && sitio[idioma] > 0) {
-      r = { factor: celdaWO.deals / sitio[idioma], ticket: celdaWO.ingresos / celdaWO.deals, hayDeals: true }
-    } else {
-      r = { factor: mesWO.deals / sitio.total, ticket: mesWO.ingresos / mesWO.deals, hayDeals: true }
-    }
-  }
-  cacheFactor.set(k, r)
-  return r
-}
-
 // ── Índice de deals ────────────────────────────────────────
-// Una sola tabla «pagina|idioma|mes -> deals e ingresos», se llene como se
-// llene. Con Zoho conectado son los deals de verdad, con su URL de origen y su
-// stage. Sin Zoho, el reparto de arriba. El resto del panel no nota la
-// diferencia; solo el sello de la cabecera y la metodología la cuentan.
+// Solo deals confirmados: los que Zoho marca como ganados, colgados de la
+// página de su campo URL. Aquí no se estima nada. Si no hay datos de deals, el
+// panel lo dice y deja las columnas de dinero vacías, en vez de inventarlas.
 
-let DEALS = null
-let DEALS_REALES = false
-// Los meses en los que hay datos de deals. Fuera de ellos no se pinta un cero,
-// que se leería como «no vendió nada»: se deja fuera del gráfico.
+let DEALS = null        // «pagina|idioma|mes» -> {ganados, ingresos}, para los totales
+let DEALS_DIA = null    // «pagina» -> [{idioma, fecha, ganados, ingresos}], para «desde X»
+let DEALS_DESDE = null  // primer dia con datos de deals
+let HAY_DEALS = false
+// Los meses con datos de deals. Fuera de ellos no se pinta un cero, que se
+// leería como «no vendió nada»: se deja fuera del gráfico.
 let MESES_DEALS = null
 
 function indexarDeals () {
-  const m = new Map()
+  DEALS = new Map()
+  DEALS_DIA = new Map()
+  MESES_DEALS = new Set()
+  DEALS_DESDE = null
+  HAY_DEALS = false
+
   const d = D.deals
+  if (!d || d.fuente !== 'zoho' || !Array.isArray(d.filas)) return
 
-  if (d && d.fuente === 'zoho' && Array.isArray(d.filas)) {
-    DEALS_REALES = true
-    MESES_DEALS = new Set(d.meses)
-    for (const f of d.filas) {
-      m.set(d.paginas[f[0]] + '|' + d.idiomas[f[1]] + '|' + d.meses[f[2]],
-        { deals: f[3], ganados: f[4], ingresos: f[5] })
-    }
-    return m
-  }
+  HAY_DEALS = true
+  DEALS_DESDE = d.desdeFecha || (d.fechas && d.fechas[0]) || null
 
-  DEALS_REALES = false
-  MESES_DEALS = new Set(MET.meses)
-  for (const [idPagina, filas] of MET.porPagina) {
-    for (const r of filas) {
-      const { factor, ticket } = factorYTicket(r.mes, r.idioma)
-      const deals = (r.conversiones || 0) * factor
-      m.set(idPagina + '|' + r.idioma + '|' + r.mes, { deals, ganados: deals, ingresos: deals * ticket })
-    }
+  for (const f of d.filas) {
+    const pagina = d.paginas[f[0]]
+    const idioma = d.idiomas[f[1]]
+    const fecha = d.fechas[f[2]]
+    const ganados = f[4]
+    const ingresos = f[5]
+
+    const mes = fecha.slice(0, 7)
+    MESES_DEALS.add(mes)
+    const k = pagina + '|' + idioma + '|' + mes
+    const c = DEALS.get(k) || { ganados: 0, ingresos: 0 }
+    c.ganados += ganados
+    c.ingresos += ingresos
+    DEALS.set(k, c)
+
+    if (!DEALS_DIA.has(pagina)) DEALS_DIA.set(pagina, [])
+    DEALS_DIA.get(pagina).push({ idioma, fecha, ganados, ingresos })
   }
-  return m
 }
 
-const VACIO_DEAL = { deals: 0, ganados: 0, ingresos: 0 }
+const VACIO_DEAL = { deals: 0, ingresos: 0 }
 
 function monetizar (registro) {
   const c = DEALS.get(registro.pagina + '|' + registro.idioma + '|' + registro.mes)
   if (!c) return VACIO_DEAL
   return { deals: c.ganados, ingresos: c.ingresos }
+}
+
+// Deals ganados e ingresos de una página desde un día concreto. Es lo que
+// contesta «cuánto ha dado este post desde que se curó».
+function dealsDesde (idPagina, desde, idioma) {
+  const filas = DEALS_DIA.get(idPagina)
+  const acc = { deals: 0, ingresos: 0, desdeReal: desde, recortado: false }
+  if (DEALS_DESDE && desde < DEALS_DESDE) {
+    acc.desdeReal = DEALS_DESDE
+    acc.recortado = true
+  }
+  if (!filas) return acc
+  for (const f of filas) {
+    if (f.fecha < acc.desdeReal) continue
+    if (idioma !== 'todos' && f.idioma !== idioma) continue
+    acc.deals += f.ganados
+    acc.ingresos += f.ingresos
+  }
+  return acc
+}
+
+// Deals ganados e ingresos entre dos días, para la comparativa antes/después.
+function dealsEntre (idPagina, desde, hasta, idioma) {
+  const filas = DEALS_DIA.get(idPagina)
+  const acc = { deals: 0, ingresos: 0, fiable: !DEALS_DESDE || desde >= DEALS_DESDE }
+  if (!filas) return acc
+  for (const f of filas) {
+    if (f.fecha < desde || f.fecha >= hasta) continue
+    if (idioma !== 'todos' && f.idioma !== idioma) continue
+    acc.deals += f.ganados
+    acc.ingresos += f.ingresos
+  }
+  return acc
 }
 
 // ── Agregación ─────────────────────────────────────────────
@@ -443,7 +452,7 @@ function pintarSecciones () {
         minicifra('Ingresos', euro(total.ingresos)) +
       '</div>' +
       '<div>' + leyenda([{ nombre: 'Usuarios', color: COLOR.usuarios }]) + grUsuarios + '</div>' +
-      '<div>' + leyenda([{ nombre: 'Deals estimados', color: COLOR.deals }]) + grDeals + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Deals ganados', color: COLOR.deals }]) + grDeals + '</div>' +
       '</article>'
   }).join('')
 }
@@ -467,7 +476,7 @@ function pintarRepartos () {
     '<div class="detalle__rejilla">' +
       '<div>' + leyenda([{ nombre: 'Usuarios', color: COLOR.usuarios }]) +
         grBarras(porIdioma.map((i) => ({ nombre: i.nombre, valor: i.usuarios })), { color: COLOR.usuarios }) + '</div>' +
-      '<div>' + leyenda([{ nombre: 'Ingresos estimados', color: COLOR.sesiones }]) +
+      '<div>' + leyenda([{ nombre: 'Ingresos confirmados', color: COLOR.sesiones }]) +
         grBarras(porIdioma.map((i) => ({ nombre: i.nombre, valor: i.ingresos })), { formato: euro, color: COLOR.sesiones }) + '</div>' +
     '</div>'
 
@@ -599,7 +608,7 @@ function detalleDe (p) {
   return '<tr class="detalle"><td colspan="' + (COLUMNAS.length + 1) + '"><div class="detalle__caja">' +
     '<div class="detalle__rejilla">' +
       '<div>' + leyenda([{ nombre: 'Usuarios por mes', color: COLOR.usuarios }]) + grUsuarios + '</div>' +
-      '<div>' + leyenda([{ nombre: 'Deals estimados por mes', color: COLOR.deals }]) + grDeals + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Deals ganados por mes', color: COLOR.deals }]) + grDeals + '</div>' +
       '<div>' + leyenda([{ nombre: 'Usuarios por idioma', color: COLOR.usuarios }]) +
         grBarras(porIdioma, { color: COLOR.usuarios }) + '</div>' +
     '</div>' +
@@ -625,10 +634,12 @@ const SECCIONES_CURADAS = ['blogs-justine', 'blogs-samuel']
 // que la de modificación la mueve cualquier retoque posterior. De los 48 posts
 // curados, 46 tienen las dos fechas distintas, así que la diferencia importa.
 function referenciaDe (p) {
-  if (p.rediseno) return { fecha: p.rediseno, motivo: 'rediseño', verbo: 'Rediseñada' }
+  if (p.rediseno) {
+    return { fecha: p.rediseno, motivo: 'rediseño', verbo: 'Rediseñada', desde: 'el rediseño' }
+  }
   if (SECCIONES_CURADAS.includes(p.seccion)) {
     const fecha = p.curacion || p.publicado
-    if (fecha) return { fecha, motivo: 'curación', verbo: 'Publicada' }
+    if (fecha) return { fecha, motivo: 'curación', verbo: 'Publicada', desde: 'la curación' }
   }
   return null
 }
@@ -639,6 +650,11 @@ const VENTANA_MAXIMA = 90
 
 // Por debajo de esto la tasa de conversión es ruido, no señal.
 const MUESTRA_MINIMA = 30
+
+// Si la ventana de antes no llega a estos usuarios, esa URL no existía: lo que
+// hay no es una curación de un post con historia, es un post nuevo. Mezclarlos
+// infla el resultado, porque un post nuevo siempre «mejora» desde cero.
+const UMBRAL_SIN_HISTORIA = 30
 
 function pintarCambios () {
   const diarias = D['metricas-diarias']
@@ -682,32 +698,48 @@ function pintarCambios () {
 
     let resumen
     if (!medibles.length) {
-      resumen = 'Ninguna tiene todavía datos suficientes a los dos lados del cambio.'
+      resumen = '<p class="bloque__nota">Ninguna tiene todavía datos suficientes a los dos lados del cambio.</p>'
     } else {
-      // El recuento de páginas que mejoran engaña: en un post con 300 sesiones
-      // y dos conversiones, la tasa salta por nada. El agregado del grupo pesa
-      // cada página por su tamaño y es lo que de verdad dice si esto funciona.
-      const t = medibles.reduce((a, m) => {
-        a.sesAntes += m.antes.sesiones; a.sesDespues += m.despues.sesiones
-        a.convAntes += m.antes.conversiones; a.convDespues += m.despues.conversiones
-        a.usuAntes += m.antes.usuarios; a.usuDespues += m.despues.usuarios
+      // Dos agregados, no uno. El recuento de páginas que mejoran engaña (en un
+      // post con 300 sesiones y dos conversiones la tasa salta por nada), y
+      // mezclar URLs nuevas con curaciones engaña más todavía: una URL nueva
+      // siempre «mejora», porque parte de cero.
+      const conHistoria = medibles.filter((m) => !m.esNueva)
+      const nuevas = medibles.filter((m) => m.esNueva)
+
+      const suma = (lista) => lista.reduce((a, m) => {
+        a.ses += m.antes.sesiones; a.sesD += m.despues.sesiones
+        a.conv += m.antes.conversiones; a.convD += m.despues.conversiones
+        a.usu += m.antes.usuarios; a.usuD += m.despues.usuarios
         return a
-      }, { sesAntes: 0, sesDespues: 0, convAntes: 0, convDespues: 0, usuAntes: 0, usuDespues: 0 })
+      }, { ses: 0, sesD: 0, conv: 0, convD: 0, usu: 0, usuD: 0 })
 
-      const cAntes = t.sesAntes ? t.convAntes / t.sesAntes : 0
-      const cDespues = t.sesDespues ? t.convDespues / t.sesDespues : 0
+      const linea = (lista) => {
+        const t = suma(lista)
+        return 'usuarios ' + num(t.usu) + ' → ' + num(t.usuD) +
+          ', conversiones ' + num(t.conv) + ' → ' + num(t.convD) +
+          ', conversión ' + pct(t.ses ? t.conv / t.ses : 0) + ' → ' + pct(t.sesD ? t.convD / t.sesD : 0)
+      }
 
-      resumen = medibles.length + ' de ' + paginas.length + ' ya tienen datos suficientes. ' +
-        'Sumando todas: usuarios ' + num(t.usuAntes) + ' → ' + num(t.usuDespues) + ', ' +
-        'conversiones ' + num(t.convAntes) + ' → ' + num(t.convDespues) + ', ' +
-        'conversión ' + pct(cAntes) + ' → ' + pct(cDespues) + '. ' +
-        'Página a página mejora en ' + mejoran + ' y empeora en ' + (medibles.length - mejoran) + '.'
+      resumen = '<p class="bloque__nota">' + medibles.length + ' de ' + paginas.length +
+        ' ya tienen datos suficientes. Página a página mejora la conversión en ' + mejoran +
+        ' y empeora en ' + (medibles.length - mejoran) + '.</p>'
+
+      if (conHistoria.length) {
+        resumen += '<p class="bloque__nota"><strong>Curaciones de verdad (' + conHistoria.length +
+          '):</strong> ' + escapar(linea(conHistoria)) + '. Son las que tenían tráfico antes del cambio, ' +
+          'así que el antes y el después comparan algo.</p>'
+      }
+      if (nuevas.length) {
+        resumen += '<p class="bloque__nota"><strong>URLs nuevas (' + nuevas.length + '):</strong> ' +
+          escapar(linea(nuevas)) + '. Estas no tenían tráfico antes, así que su mejora es que existen: ' +
+          'van aparte para no inflar lo de arriba.</p>'
+      }
     }
 
     return '<section class="bloque">' +
       '<div class="bloque__cabecera">' +
-        '<h3 class="bloque__titulo">' + escapar(g.nombre) + '</h3>' +
-        '<p class="bloque__nota">' + escapar(resumen) + '</p>' +
+        '<h3 class="bloque__titulo">' + escapar(g.nombre) + '</h3>' + resumen +
       '</div>' + tarjetas.map((t) => t.html).join('') + '</section>'
   }).join('')
 
@@ -722,6 +754,7 @@ function tarjetaCambio (p, serie, diarias) {
   let iRef = -1
   let antes = null
   let despues = null
+  let esNueva = false
 
   if (!serie) {
     comparativa = '<p class="vacio">Sin datos diarios para esta página.</p>'
@@ -742,10 +775,26 @@ function tarjetaCambio (p, serie, diarias) {
       const convDespues = despues.sesiones ? despues.conversiones / despues.sesiones : 0
       mejoraConversion = convDespues > convAntes
 
+      esNueva = antes.usuarios < UMBRAL_SIN_HISTORIA
       const pocaMuestra = Math.min(antes.conversiones, despues.conversiones) < MUESTRA_MINIMA
+
+      // Los mismos días, pero en euros. Las fechas salen del propio eje diario
+      // para que las dos ventanas sean exactamente las mismas.
+      const fIni = diarias.fechas[Math.max(0, iRef - ventana)]
+      const fRef = diarias.fechas[iRef]
+      const fFin = diarias.fechas[iRef + ventana] || '9999-12-31'
+      const eurAntes = dealsEntre(p.id, fIni, fRef, estado.idioma)
+      const eurDespues = dealsEntre(p.id, fRef, fFin, estado.idioma)
+      const dineroFiable = HAY_DEALS && eurAntes.fiable
+
       comparativa =
         '<p class="dato-pie">Ventana de ' + ventana + ' días a cada lado del ' + escapar(fechaLarga(ref.fecha)) + '.' +
+        (esNueva ? ' <span class="sello sello--aviso">URL nueva</span>' : '') +
         (pocaMuestra ? ' <span class="sello sello--aviso">Muestra pequeña</span>' : '') + '</p>' +
+        (esNueva
+          ? '<p class="dato-pie dato-pie--bajo">Antes del cambio esta URL casi no tenía tráfico, así que no hay ' +
+            'curación que medir: lo que se ve es un post nuevo arrancando.</p>'
+          : '') +
         '<div class="comparativa">' +
           '<div class="comparativa__linea"><span class="comparativa__que"></span>' +
             '<span class="comparativa__valor dato-pie">antes</span>' +
@@ -755,8 +804,43 @@ function tarjetaCambio (p, serie, diarias) {
           lineaComparativa('Sesiones', antes.sesiones, despues.sesiones, num) +
           lineaComparativa('Conversiones', antes.conversiones, despues.conversiones, dec) +
           lineaComparativa('Conversión', convAntes, convDespues, pct) +
-        '</div>'
+          (dineroFiable
+            ? lineaComparativa('Deals ganados', eurAntes.deals, eurDespues.deals, num) +
+              lineaComparativa('Ingresos', eurAntes.ingresos, eurDespues.ingresos, euro)
+            : '') +
+        '</div>' +
+        (HAY_DEALS && !dineroFiable
+          ? '<p class="dato-pie dato-pie--bajo">Sin comparación en euros: la ventana de antes empieza antes de ' +
+            escapar(fechaLarga(DEALS_DESDE)) + ', que es cuando el CRM empezó a guardar la URL.</p>'
+          : '')
     }
+  }
+
+  // Lo que ha dado la página desde el cambio, sin cortar por ventana: la
+  // pregunta de «cuánto dinero ha traído este post desde que se curó».
+  let desdeElCambio = ''
+  if (HAY_DEALS && !DEALS_DIA.has(p.id)) {
+    // Ni un solo deal en todo el periodo: no es que no venda desde el cambio,
+    // es que en esta página no se cierra nunca. Decirlo evita leer un cero como
+    // un fracaso.
+    desdeElCambio = '<div class="acumulado">' +
+      '<p class="acumulado__titulo">Sin ventas cerradas en esta página</p>' +
+      '<p class="dato-pie">Ningún deal del CRM apunta a esta URL en todo el periodo: el formulario está en las ' +
+      'páginas a las que manda, no aquí. Su trabajo se mide en usuarios y conversión.</p>' +
+      '</div>'
+  } else if (HAY_DEALS) {
+    const acumulado = dealsDesde(p.id, ref.fecha, estado.idioma)
+    desdeElCambio = '<div class="acumulado">' +
+      '<p class="acumulado__titulo">Desde ' + escapar(ref.desde) +
+      (acumulado.recortado ? ', contando desde ' + escapar(fechaLarga(acumulado.desdeReal)) : '') + '</p>' +
+      '<div class="acumulado__cifras">' +
+        minicifra('Deals ganados', num(acumulado.deals)) +
+        minicifra('Ingresos', euro(acumulado.ingresos)) +
+      '</div>' +
+      (acumulado.recortado
+        ? '<p class="dato-pie">El CRM no guardaba la URL antes de esa fecha, así que lo anterior no se puede contar.</p>'
+        : '') +
+      '</div>'
   }
 
   const grafico = serie
@@ -777,10 +861,11 @@ function tarjetaCambio (p, serie, diarias) {
       '</span>' +
     '</div>' +
     (p.nota ? '<p class="dato-pie aviso-nota">' + escapar(p.nota) + '</p>' : '') +
+    desdeElCambio +
     '<div class="rediseno__rejilla"><div>' + comparativa + '</div><div>' + grafico + '</div></div>' +
     '</article>'
 
-  return { html, medible, mejoraConversion, antes, despues }
+  return { html, medible, mejoraConversion, esNueva, antes, despues }
 }
 
 function lineaComparativa (que, antes, despues, formato) {
@@ -824,9 +909,9 @@ function pintarEstado () {
   const sello = esDemo
     ? '<span class="sello sello--aviso">Datos de ejemplo</span>'
     : '<span class="sello sello--real">GA4 · ' + escapar(m.propiedad || 'conectado') + '</span>'
-  const selloDeals = DEALS_REALES
-    ? '<span class="sello sello--real">Deals reales de Zoho</span>'
-    : '<span class="sello sello--aviso">Deals estimados</span>'
+  const selloDeals = HAY_DEALS
+    ? '<span class="sello sello--real">Deals confirmados de Zoho</span>'
+    : '<span class="sello sello--aviso">Sin datos de deals</span>'
   const periodo = m.meses ? mesCorto(m.meses[0]) + ' – ' + mesCorto(m.meses[m.meses.length - 1]) + ' ' + m.meses[0].slice(0, 4) : ''
   document.getElementById('estado').innerHTML = sello + selloDeals +
     '<p class="dato-pie">' + escapar(periodo) + ' · ' + D.paginas.paginas.length + ' páginas · 5 idiomas</p>' +
@@ -855,38 +940,35 @@ function pintarMetodologia () {
      'El evento «' + (m.eventoClave || '—') + '» de GA4 sobre esa misma página de destino. No se usa la métrica keyEvents, ' +
      'porque en esta propiedad está marcada sobre session_start y blog_pageview, que no son conversiones de nada.'],
     ['Qué parte del sitio cubre esto', cobertura],
-    ['Deals e ingresos', DEALS_REALES
-      ? 'Zoho, con el campo de URL de cada deal: cada venta va a la página que la trajo, sin repartos ni estimaciones. ' +
-        'El dinero solo cuenta cuando el stage dice «Won», y el deal se apunta en el mes en que entró, no en el que ' +
-        'se cerró, que es lo que lo hace comparable con el tráfico de ese mes' +
+    ['Deals e ingresos', HAY_DEALS
+      ? 'Solo deals confirmados: los que Zoho marca como ganados. Aquí no se estima nada, y un deal que sigue abierto ' +
+        'no cuenta hasta que se gane. Cada uno va a la página de su campo URL, y se apunta en el día en que entró, no ' +
+        'en el que se cerró, que es lo que lo hace comparable con el tráfico de ese momento' +
         (deals.cobertura ? '. De ' + num(deals.cobertura.total) + ' deals exportados, ' +
           num(deals.cobertura.ganados) + ' están ganados y ' + num(deals.cobertura.atribuidos) +
           ' se han podido colgar de una página del catálogo' : '') + '.'
-      : 'Provisional, hasta conectar Zoho. Way Ops da los deals cerrados de cada mes (exactos) y el ticket medio' +
-        (deals.ticketMedio ? ' (' + euro(deals.ticketMedio) + ', estimado por tramos de precio)' : '') +
-        ', pero no guarda la URL de origen, así que esos deals se reparten entre las páginas en proporción a sus ' +
-        'conversiones de GA4. Son estimaciones de atribución, no cifras contables.'],
-    ['Por qué los blogs salen con tan poco dinero', DEALS_REALES
-      ? 'Porque las dos columnas no miden lo mismo. La URL del deal es la página donde se rellenó el formulario, que ' +
-        'casi siempre es una ficha de producto. Las conversiones de GA4 cuentan las sesiones que empezaron en esa ' +
-        'página y acabaron dejando un lead. Un blog que trae a alguien que después pide presupuesto en la ficha del ' +
-        'Camino Francés aparece en la columna de conversiones, no en la de ingresos. Así que la conversión es el ' +
-        'mérito del blog y los ingresos son el mérito de la página del formulario: para juzgar un post, mira primero ' +
-        'usuarios y conversión.'
-      : 'Con el reparto de Way Ops esta pregunta no se puede contestar.'],
-    ['Desde cuándo se mide el dinero', DEALS_REALES
-      ? 'El CRM no guardaba la URL de origen hasta abril de 2026, así que de enero a marzo no hay nada que atribuir. ' +
-        'Esos meses quedan fuera de los gráficos de deals en vez de pintarse como cero, que se leería como que no se ' +
-        'vendió nada. Desde mayo la URL viene rellena en el 85-88 % de los deals; el resto entra en el CRM por ' +
-        'teléfono o correo y no trae página de origen, así que el dinero atribuido es un suelo, no el total.'
-      : 'Con el reparto de Way Ops se cubre todo el año, pero son estimaciones. Conecta Zoho para medir de verdad.'],
+      : 'No hay datos de deals cargados, así que las columnas de dinero salen vacías. Se cargan importando el export ' +
+        'de Zoho con tools/importar-deals.mjs.'],
+    ['Por qué los blogs salen con tan poco dinero',
+     'Porque las dos columnas no miden lo mismo. La URL del deal es la página donde se rellenó el formulario, que ' +
+     'casi siempre es una ficha de producto. Las conversiones de GA4 cuentan las sesiones que empezaron en esa ' +
+     'página y acabaron dejando un lead. Un blog que trae a alguien que después pide presupuesto en la ficha del ' +
+     'Camino Francés aparece en la columna de conversiones, no en la de ingresos. Así que la conversión es el ' +
+     'mérito del blog y los ingresos son el mérito de la página del formulario: para juzgar un post, mira primero ' +
+     'usuarios y conversión.'],
+    ['Desde cuándo se mide el dinero',
+     'El CRM no guardaba la URL de origen hasta abril de 2026, así que de enero a marzo no hay nada que atribuir. ' +
+     'Esos meses quedan fuera de los gráficos de deals en vez de pintarse como cero, que se leería como que no se ' +
+     'vendió nada. Desde mayo la URL viene rellena en el 85-88 % de los deals; el resto entra en el CRM por ' +
+     'teléfono o correo y no trae página de origen, así que el dinero atribuido es un suelo, no el total.'],
     ['Idiomas',
-     'Cada página se sigue en sus cinco URLs. El mapa de traducciones sale del selector de idioma de la web y se regenera con ' +
-     'tools/descubrir-urls.mjs. Way Ops no da el idioma, así que el reparto por idioma viene del peso de cada uno en los leads de GA4.'],
-    ['Rediseños y actualización',
-     'Las distributivas rediseñadas llevan además datos diarios: con datos de mes no se vería un cambio del día 22. ' +
+     'Cada página se sigue en sus cinco URLs. El mapa de traducciones sale del selector de idioma de la web y se ' +
+     'regenera con tools/descubrir-urls.mjs. El idioma de un deal sale de su propia URL, así que el corte por idioma ' +
+     'es tan real como el resto.'],
+    ['Antes y después, y actualización',
+     'Las páginas con fecha de cambio llevan además datos diarios: con datos de mes no se vería un cambio del día 22. ' +
      'Nada se actualiza solo: se pide desde Claude siguiendo ACTUALIZAR.md. ' +
-     (deals.actualizado ? 'Way Ops al ' + fechaLarga(deals.actualizado) + '.' : '')]
+     (deals.actualizado ? 'Deals al ' + fechaLarga(deals.actualizado) + '.' : '')]
   ]
   document.getElementById('metodologia').innerHTML = items.map(([t, p]) =>
     '<div class="pie__item"><h3>' + escapar(t) + '</h3><p>' + escapar(p) + '</p></div>').join('')
@@ -986,7 +1068,7 @@ function avisar (boton, texto) {
 
 async function descargarCsv (boton) {
   const filas = filasTabla()
-  const cabecera = ['pagina', 'url', 'seccion', 'rediseno', 'usuarios', 'sesiones', 'duracion_seg', 'conversiones', 'conversion_pct', 'deals_estimados', 'ingresos_estimados']
+  const cabecera = ['pagina', 'url', 'seccion', 'rediseno', 'usuarios', 'sesiones', 'duracion_seg', 'conversiones', 'conversion_pct', 'deals_ganados', 'ingresos_confirmados']
   const cuerpo = filas.map((f) => [
     f.pagina.titulo, f.pagina.urls.es, f.pagina.seccion, f.pagina.rediseno || '',
     Math.round(f.usuarios), Math.round(f.sesiones), Math.round(f.duracion),
@@ -1102,7 +1184,7 @@ cargar().then((datos) => {
       '<code>node radar-blogs/tools/generar-demo.mjs</code> o carga los reales siguiendo ACTUALIZAR.md.</p>'
     return
   }
-  DEALS = indexarDeals()
+  indexarDeals()
   montarFiltros()
   montarPestanas()
   montarTabla()

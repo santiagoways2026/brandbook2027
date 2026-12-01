@@ -166,12 +166,14 @@ const importe = (v) => {
   return Number.isFinite(n) ? n : 0
 }
 
-const mes = (v) => {
+// Se guarda el dia entero, no el mes: las fechas de curacion caen a mitad de
+// mes y el panel tiene que poder sumar «desde el 14 de mayo».
+const dia = (v) => {
   const s = String(v || '').trim()
-  let m = /^(\d{4})-(\d{2})/.exec(s)
-  if (m) return m[1] + '-' + m[2]
+  let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s)
+  if (m) return m[1] + '-' + m[2] + '-' + m[3]
   m = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/.exec(s)          // dd/mm/aaaa
-  if (m) return m[3] + '-' + String(m[2]).padStart(2, '0')
+  if (m) return m[3] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0')
   return null
 }
 
@@ -181,7 +183,7 @@ const mes = (v) => {
 const desdeMes = z.desdeMes || null
 
 const celdas = new Map()
-const meses = new Set()
+const dias = new Set()
 const cuenta = {
   total: 0, sinUrl: 0, sinPagina: 0, sinFecha: 0, ganados: 0, atribuidos: 0,
   antesDeLaVentana: 0
@@ -192,11 +194,12 @@ const porMes = new Map()
 for (const fila of filas.slice(1)) {
   cuenta.total++
   const url = normaliza(fila[indice.url])
-  const clave = mes(fila[indice.fecha])
+  const fecha = dia(fila[indice.fecha])
+  const clave = fecha ? fecha.slice(0, 7) : null
   const esGanado = ganados.has(String(fila[indice.stage] || '').trim().toLowerCase())
   if (esGanado) cuenta.ganados++
 
-  if (!clave) { cuenta.sinFecha++; continue }
+  if (!fecha) { cuenta.sinFecha++; continue }
   if (desdeMes && clave < desdeMes) { cuenta.antesDeLaVentana++; continue }
 
   // Cobertura mes a mes: si un mes baja de golpe, es que se dejó de rellenar
@@ -216,8 +219,8 @@ for (const fila of filas.slice(1)) {
     continue
   }
 
-  meses.add(clave)
-  const k = destino[0] + '|' + destino[1] + '|' + clave
+  dias.add(fecha)
+  const k = destino[0] + '|' + destino[1] + '|' + fecha
   const celda = celdas.get(k) || { deals: 0, ganados: 0, ingresos: 0 }
   celda.deals++
   if (esGanado) {
@@ -228,26 +231,30 @@ for (const fila of filas.slice(1)) {
   cuenta.atribuidos++
 }
 
-const mesesOrdenados = [...meses].sort()
-const iMes = Object.fromEntries(mesesOrdenados.map((m, i) => [m, i]))
+const diasOrdenados = [...dias].sort()
+const iDia = Object.fromEntries(diasOrdenados.map((d, i) => [d, i]))
+const mesesOrdenados = [...new Set(diasOrdenados.map((d) => d.slice(0, 7)))].sort()
 
 const salida = {
   fuente: 'zoho',
   actualizado: new Date().toISOString().slice(0, 10),
   origen: ruta,
   desdeMes: desdeMes || mesesOrdenados[0] || null,
+  desdeFecha: (desdeMes ? desdeMes + '-01' : diasOrdenados[0]) || null,
   motivoVentana: z.motivoVentana || null,
   stagesGanados: z.stagesGanados || null,
   columnas: z.columnas,
+  grano: 'diario',
   claves: ['deals', 'ganados', 'ingresos'],
+  fechas: diasOrdenados,
   meses: mesesOrdenados,
   idiomas,
   paginas: paginasDoc.paginas.map((p) => p.id),
   cobertura: cuenta,
   porMes: Object.fromEntries([...porMes.entries()].sort()),
   filas: [...celdas.entries()].map(([k, v]) => {
-    const [p, l, m] = k.split('|')
-    return [Number(p), Number(l), iMes[m], v.deals, v.ganados, Math.round(v.ingresos)]
+    const [p, l, f] = k.split('|')
+    return [Number(p), Number(l), iDia[f], v.deals, v.ganados, Math.round(v.ingresos)]
   }).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2])
 }
 
@@ -262,7 +269,8 @@ console.log('  atribuidos a una página    ' + cuenta.atribuidos)
 console.log('  sin URL                    ' + cuenta.sinUrl)
 console.log('  sin fecha utilizable       ' + cuenta.sinFecha)
 console.log('  con URL fuera del catálogo ' + cuenta.sinPagina)
-console.log('\n  meses: ' + mesesOrdenados.length + ' · filas: ' + salida.filas.length +
+console.log('\n  dias: ' + diasOrdenados.length + ' · meses: ' + mesesOrdenados.length +
+  ' · filas: ' + salida.filas.length +
   ' · ingresos ganados atribuidos: ' + Math.round(ingresos).toLocaleString('es-ES') + ' EUR')
 
 console.log('\n  Relleno de la URL mes a mes (si cae, es que se dejó de rellenar):')

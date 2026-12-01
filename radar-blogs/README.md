@@ -1,7 +1,7 @@
 # Radar de blogs
 
 Seguimiento de qué rinde cada página de santiagoways.com: tráfico de Google
-Analytics, deals y facturación de Way Ops, y las dos cosas cruzadas para saber
+Analytics y deals ganados de Zoho, cruzados para saber
 cuánto dinero hay detrás de cada blog.
 
 259 páginas, seis secciones, cinco idiomas, mes a mes.
@@ -65,6 +65,20 @@ El resumen de cada grupo suma todas las páginas, que es lo que de verdad dice s
 la curación funciona: contar en cuántas sube la tasa da el mismo peso a un post
 con 10.000 sesiones que a uno con 200.
 
+**Y las separa en dos.** Una URL que antes del cambio no tenía tráfico no es una
+curación: es un post nuevo, y siempre «mejora» porque parte de cero. Mezclarlos
+infla el resultado, así que el resumen da dos líneas, con el corte en 30 usuarios
+en toda la ventana de antes. De los 42 posts medibles de Samuel, 18 son
+curaciones con historia y 24 son URLs nuevas; la cifra que vale para juzgar el
+trabajo de curación es la de las 18.
+
+Encima de cada tarjeta va lo acumulado **desde el cambio**: deals ganados e
+ingresos desde ese día hasta hoy, sin cortar por ventana. Es la respuesta a
+«cuánto ha traído este post desde que se curó», separada de la comparación.
+Cuando una página no recibe ninguna venta en todo el periodo, lo dice en vez de
+enseñar un cero: las distributivas rediseñadas están en ese caso, porque el
+formulario vive en las fichas de producto a las que mandan.
+
 Una página puede llevar además una nota escrita a mano en `notas`, para avisar de
 algo que los datos no cuentan: por ejemplo que `opiniones` se viene revisando
 desde mayo, así que su antes y su después no separan nada limpio.
@@ -96,10 +110,13 @@ vendió nada. Desde mayo la URL viene rellena en el 85-88 % de los deals; el res
 entra por teléfono o correo y no trae página, así que el dinero atribuido es un
 suelo, no el total.
 
-Mientras Zoho no esté importado, el panel funciona con un plan B que sí estima:
-los deals de cada mes en Way Ops repartidos entre las páginas en proporción a sus
-`generate_lead`, valorados al ticket medio. La cabecera lo dice con un sello
-naranja, «Deals estimados», para que nadie confunda una cosa con la otra.
+**Solo deals confirmados.** Un deal abierto no cuenta hasta que se gane, y aquí
+no se estima nada: si no hay datos de deals cargados, las columnas de dinero
+salen vacías y la cabecera lo dice. El reparto proporcional que hubo al principio
+(repartir los deals de Way Ops según los leads) está fuera del panel.
+
+Los deals se guardan **por día**, no por mes, porque las fechas de curación caen
+a mitad de mes y hay que poder sumar «desde el 14 de mayo».
 
 ### Por qué los blogs salen con tan poco dinero
 
@@ -129,11 +146,9 @@ el mérito de la página del formulario, no suyo.
   que el total real de la propiedad (5,7 M). Cada página por separado está bien;
   el total no.
 - **El reparto por dispositivo se da en porcentaje** por lo mismo.
-- Con el plan B de Way Ops activo: **el ticket medio es uno para todo el año**,
-  estimado por tramos de precio; **Way Ops no da el idioma del viaje**, así que el
-  corte por idioma sale del peso de cada idioma en los leads; y solo se sigue la
-  marca **Santiago Ways** (`trip_name` empieza por SW). Nada de esto aplica una vez
-  que entran los deals de Zoho.
+- **Un deal abierto no cuenta.** Solo entra el dinero de los que Zoho marca como
+  ganados, así que los meses más recientes siempre van a crecer según se cierren
+  los que siguen vivos.
 - **Un deal solo se atribuye si su URL está en el catálogo.** El importador dice
   en cada pasada cuántos se han quedado fuera y qué URLs son; si alguna importa,
   se añade al catálogo.
@@ -142,7 +157,7 @@ el mérito de la página del formulario, no suyo.
 
 Una vez al mes, siguiendo [`ACTUALIZAR.md`](ACTUALIZAR.md). La versión corta:
 abrir Claude Code aquí y pedirle que lo actualice siguiendo ese archivo. GA4 va
-por script; Way Ops, por unas quince consultas MCP.
+por script; los deals, importando el export de Zoho.
 
 ## Los archivos
 
@@ -153,15 +168,13 @@ datos/
   paginas.json                      las 259 páginas con sus 5 URLs y sus fechas · descubrir-urls
   metricas.json                     GA4 mensual · lo genera ga4.py
   metricas-diarias.json             GA4 diario de las 53 páginas con fecha de cambio · ga4.py
-  wayops-crudo.json                 plan B: lo que se lee de Way Ops, a mano
-  deals.json                        deals e ingresos · importar-deals.mjs (Zoho) o deals.mjs (Way Ops)
+  deals.json                        deals ganados e ingresos por dia · importar-deals.mjs
   config.json                       propiedad de GA4, evento de conversión y mapeo de columnas de Zoho
 scripts/
   ga4.py                            baja GA4
 tools/
   descubrir-urls.mjs                sitemaps + traducciones + fechas -> paginas.json
   importar-deals.mjs                export CSV de Zoho -> deals.json con atribución real
-  deals.mjs                         plan B: wayops-crudo.json -> deals.json estimado
   empaquetar.mjs                    todo en salidas/radar-blogs.html
   generar-demo.mjs                  datos inventados, por si hace falta ver el panel sin GA4
 ```

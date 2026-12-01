@@ -55,6 +55,21 @@ sacar cuatro clics, porque sus buenos puestos están en consultas minúsculas y 
 consultas gordas están en la página dos. Por eso al lado va el reparto, que es lo
 que de verdad dice dónde estás.
 
+**El bloque se puede filtrar por país.** El selector vive dentro del propio
+bloque, no en la barra de filtros de arriba, porque solo afecta a Google: GA4 y
+Zoho no se cortan por país y ponerlo arriba daría a entender que sí. Cambia las
+cuatro cifras, el reparto y las dos tablas de consultas, y se recuerda al pasar
+de una página a otra.
+
+De cada página se guarda un **top 10 de países**. Seis van siempre que tengan
+algún dato: España, Reino Unido, Estados Unidos, Alemania, Portugal e Italia.
+Son los mercados que se miran, y sin fijarlos una página con mucho tráfico
+latinoamericano los dejaría fuera y no se podría comparar con las demás. Los
+otros cuatro huecos los ocupan los que más impresiones traen en esa página.
+
+Merece la pena mirarlo: en el post del Apóstol, México tiene más clics que
+España, y eso en el total no se ve.
+
 **Las URLs con ancla quedan fuera.** Google reporta por separado los enlaces a
 secciones que a veces enseña bajo un resultado, del tipo
 `…/apostol-santiago-el-mayor/#Leyendas_de_Santiago_apostol`. En este sitio son

@@ -63,10 +63,17 @@ La ventana son 28 días acabando hace tres, porque Search Console va con ese
 retraso. Se compara contra los 28 anteriores. Ambas cosas se cambian con
 `--dias` o en el bloque `gsc` de `datos/config.json`.
 
-**Por qué no se guardan todas las consultas.** Una URL de blog sale en más de
-cien consultas distintas; las del catálogo entero serían unas ciento cuarenta mil
-filas. Se guardan los totales, el reparto por tramo de posición y siete
-consultas por URL: las cuatro que más clics traen y tres que están a un paso.
+**Por qué no se guarda todo.** Una URL de blog sale en más de cien consultas
+distintas y en más de cien países; guardarlo entero serían cientos de miles de
+filas. Por cada URL se queda con los totales, el reparto por tramo de posición y
+siete consultas: las cuatro que más clics traen y tres que están a un paso.
+
+**Países.** Un top 10 por página. Los seis de `PAISES_FIJOS` en el script
+(España, Reino Unido, Estados Unidos, Alemania, Portugal e Italia) entran
+siempre que tengan algún dato; los otros cuatro huecos van por impresiones. El
+desglose de consultas solo para los seis con más volumen de esa página, y a
+partir de 30 impresiones. Si quieres cambiar la lista fija o el tamaño del top,
+están los dos arriba del todo del script.
 
 **Dos cosas que hace el script y conviene no deshacer.** Deja fuera las URLs con
 ancla, que Google reporta aparte y aquí son el 22 % de las impresiones con el

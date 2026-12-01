@@ -70,6 +70,7 @@ const estado = {
   idioma: 'todos',
   periodo: 'anio',
   buscar: '',
+  pais: 'todos',
   orden: { campo: 'usuarios', sentido: -1 },
   abiertas: new Set(),
   vista: 'resumen'
@@ -756,7 +757,12 @@ function detalleDe (p) {
 // aquí solo hay búsqueda orgánica, así que los clics no se pueden comparar con
 // los usuarios del resto del panel. El bloque lo dice.
 
-let RANKINGS = null   // «pagina|idioma» -> {clics, impresiones, posicion, previo, reparto, consultas}
+let RANKINGS = null   // «pagina|idioma» -> {clics, impresiones, posicion, previo, celda}
+
+// Los mismos seis que fija el script de descarga: así el selector enseña
+// siempre los mercados que se miran, aunque esa página venda poco allí.
+const PAISES_FIJOS = ['esp', 'gbr', 'usa', 'deu', 'prt', 'ita']
+const PAISES_EN_SELECTOR = 10
 
 function indexarRankings () {
   RANKINGS = new Map()
@@ -764,14 +770,14 @@ function indexarRankings () {
   if (!r || !Array.isArray(r.filas)) return
   for (const f of r.filas) {
     const k = r.paginas[f[0]] + '|' + r.idiomas[f[1]]
-    const bruto = f[0] + '|' + f[1]
     RANKINGS.set(k, {
       clics: f[2],
       impresiones: f[3],
       posicion: f[4],
       previo: f[5] < 0 ? null : { clics: f[5], impresiones: f[6], posicion: f[7] },
-      reparto: (r.reparto || {})[bruto] || null,
-      consultas: (r.consultas || {})[bruto] || null
+      // Desglose por país, con la clave «todos» para la suma. Solo lo tienen
+      // las URLs que pasaron el umbral de impresiones.
+      celda: (r.celdas || {})[f[0] + '|' + f[1]] || null
     })
   }
 }
@@ -779,50 +785,87 @@ function indexarRankings () {
 // Suma de los idiomas que toque. La posición media se pondera por impresiones:
 // promediar posiciones a pelo daría el mismo peso a una URL con tres
 // impresiones que a una con tres mil.
-function rankingDe (idPagina, idioma) {
+function rankingDe (idPagina, idioma, pais) {
   if (!RANKINGS || !RANKINGS.size) return null
   const idiomas = idioma === 'todos' ? D.paginas.idiomas : [idioma]
+  const todosLosPaises = !pais || pais === 'todos'
+
   const acc = {
     clics: 0, impresiones: 0, posicionPeso: 0,
     previo: { clics: 0, impresiones: 0, posicionPeso: 0, hay: false },
     reparto: [0, 0, 0, 0, 0], hayReparto: false,
-    consultas: null, idiomaConsultas: null, mejorImpresiones: -1
+    consultas: null, idiomaConsultas: null, mejorImpresiones: -1,
+    paises: new Map(), sinDesglosePais: false
   }
   let hay = false
 
   for (const l of idiomas) {
     const c = RANKINGS.get(idPagina + '|' + l)
     if (!c) continue
-    hay = true
-    acc.clics += c.clics
-    acc.impresiones += c.impresiones
-    acc.posicionPeso += c.posicion * c.impresiones
-    if (c.previo) {
-      acc.previo.hay = true
-      acc.previo.clics += c.previo.clics
-      acc.previo.impresiones += c.previo.impresiones
-      acc.previo.posicionPeso += c.previo.posicion * c.previo.impresiones
+    const celda = c.celda
+    // Qué cifras se usan: las del país elegido si las hay, o las de la URL
+    // entera cuando el filtro está en «todos».
+    const trozo = celda ? celda[todosLosPaises ? 'todos' : pais] : null
+
+    if (todosLosPaises) {
+      hay = true
+      acc.clics += c.clics
+      acc.impresiones += c.impresiones
+      acc.posicionPeso += c.posicion * c.impresiones
+      if (c.previo) {
+        acc.previo.hay = true
+        acc.previo.clics += c.previo.clics
+        acc.previo.impresiones += c.previo.impresiones
+        acc.previo.posicionPeso += c.previo.posicion * c.previo.impresiones
+      }
+    } else if (trozo) {
+      hay = true
+      acc.clics += trozo.t[0]
+      acc.impresiones += trozo.t[1]
+      acc.posicionPeso += trozo.t[2] * trozo.t[1]
     }
-    if (c.reparto) {
+
+    if (trozo && trozo.r) {
       acc.hayReparto = true
-      c.reparto.forEach((v, i) => { acc.reparto[i] += v })
+      trozo.r.forEach((v, i) => { acc.reparto[i] += v })
     }
     // Las consultas no se mezclan entre idiomas: se enseñan las del idioma que
     // más impresiones trae, y se dice cuál es.
-    if (c.consultas && c.impresiones > acc.mejorImpresiones) {
-      acc.mejorImpresiones = c.impresiones
-      acc.consultas = c.consultas
+    const impr = trozo ? trozo.t[1] : c.impresiones
+    if (trozo && trozo.q && impr > acc.mejorImpresiones) {
+      acc.mejorImpresiones = impr
+      acc.consultas = trozo.q
       acc.idiomaConsultas = l
+    }
+    if (!todosLosPaises && celda && !trozo) acc.sinDesglosePais = true
+
+    // La lista del selector: los países que esta página tiene en algún idioma.
+    if (celda) {
+      for (const [p, v] of Object.entries(celda)) {
+        if (p === 'todos') continue
+        acc.paises.set(p, (acc.paises.get(p) || 0) + v.t[1])
+      }
     }
   }
   if (!hay) return null
+
+  // Cada idioma trae su propio top 10, así que juntando los cinco salen más de
+  // veinte. Se recorta otra vez a diez: los fijos que tengan datos y, con los
+  // huecos que queden, los de más impresiones.
+  const ordenados = [...acc.paises.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p)
+  const paises = ordenados.filter((p) => PAISES_FIJOS.includes(p))
+  for (const p of ordenados) {
+    if (paises.length >= PAISES_EN_SELECTOR) break
+    if (!paises.includes(p)) paises.push(p)
+  }
+  paises.sort((a, b) => acc.paises.get(b) - acc.paises.get(a))
 
   return {
     clics: acc.clics,
     impresiones: acc.impresiones,
     posicion: acc.impresiones ? acc.posicionPeso / acc.impresiones : 0,
     ctr: acc.impresiones ? acc.clics / acc.impresiones : 0,
-    previo: acc.previo.hay
+    previo: todosLosPaises && acc.previo.hay
       ? {
           clics: acc.previo.clics,
           impresiones: acc.previo.impresiones,
@@ -833,7 +876,9 @@ function rankingDe (idPagina, idioma) {
     reparto: acc.hayReparto ? acc.reparto : null,
     consultas: acc.consultas,
     idiomaConsultas: acc.idiomaConsultas,
-    variosIdiomas: idiomas.length > 1
+    variosIdiomas: idiomas.length > 1,
+    paises,
+    sinDesglosePais: acc.sinDesglosePais
   }
 }
 
@@ -873,14 +918,35 @@ function tablaConsultas (titulo, filas, nota) {
 }
 
 function bloqueGoogle (p) {
-  const r = rankingDe(p.id, estado.idioma)
   const meta = D.rankings || {}
   const v = meta.ventana
+  const nombresPais = meta.nombresPais || {}
+
+  // Si el país elegido no existe en esta página, se cae a «todos» en vez de
+  // enseñar un bloque vacío: el filtro es global y las páginas no coinciden.
+  const disponible = rankingDe(p.id, estado.idioma, 'todos')
+  const pais = disponible && disponible.paises.includes(estado.pais) ? estado.pais : 'todos'
+  const r = rankingDe(p.id, estado.idioma, pais)
 
   if (!r) {
     return '<div class="google"><p class="google__titulo">En Google</p>' +
       '<p class="vacio">Esta URL no tuvo impresiones en Search Console en la ventana medida.</p></div>'
   }
+
+  const selector = r.paises.length
+    ? '<label class="google__pais">País' +
+        '<select class="campo__control" data-pais aria-label="Filtrar los datos de Google por país">' +
+          '<option value="todos"' + (pais === 'todos' ? ' selected' : '') + '>Todos los países</option>' +
+          r.paises.map((c) => '<option value="' + escapar(c) + '"' + (c === pais ? ' selected' : '') + '>' +
+            escapar(nombresPais[c] || c.toUpperCase()) + '</option>').join('') +
+        '</select>' +
+      '</label>'
+    : ''
+
+  const avisoPais = estado.pais !== 'todos' && pais === 'todos'
+    ? '<p class="dato-pie">Esta página no tiene suficientes datos de ' +
+      escapar(nombresPais[estado.pais] || estado.pais.toUpperCase()) + ', así que se enseña el total.</p>'
+    : ''
 
   const cifras =
     '<div class="google__cifras">' +
@@ -928,9 +994,13 @@ function bloqueGoogle (p) {
           'scripts/gsc.py sin la opción --sin-consultas.</p>')
 
   return '<div class="google">' +
-    '<p class="google__titulo">En Google' +
-      (v ? ' · ' + escapar(fechaLarga(v.desde) + ' a ' + fechaLarga(v.hasta)) : '') + '</p>' +
-    cifras + barra + consultas +
+    '<div class="google__alto">' +
+      '<p class="google__titulo">En Google' +
+        (v ? ' · ' + escapar(fechaLarga(v.desde) + ' a ' + fechaLarga(v.hasta)) : '') +
+        (pais !== 'todos' ? ' · ' + escapar(nombresPais[pais] || pais.toUpperCase()) : '') + '</p>' +
+      selector +
+    '</div>' +
+    avisoPais + cifras + barra + consultas +
     '<p class="dato-pie dato-pie--bajo">Solo búsqueda orgánica de Google. Estos clics no son ' +
     'los usuarios del resto del panel, que incluyen pago, directo y referencia: no se restan.</p>' +
     '</div>'
@@ -1374,6 +1444,16 @@ function montarTabla () {
     estado.orden = estado.orden.campo === campo
       ? { campo, sentido: -estado.orden.sentido }
       : { campo, sentido: campo === 'titulo' ? 1 : -1 }
+    pintarTabla()
+  })
+
+  // El país vive en el bloque de Google, no en la barra de filtros, porque solo
+  // afecta a ese bloque. Pero se recuerda: así se puede ir mirando página por
+  // página desde el mismo país sin volver a elegirlo.
+  document.getElementById('tabla-cuerpo').addEventListener('change', (e) => {
+    const sel = e.target.closest('select[data-pais]')
+    if (!sel) return
+    estado.pais = sel.value
     pintarTabla()
   })
 

@@ -441,3 +441,15 @@ select.campo__control {
   text-align: left; padding-left: 0; color: var(--tinta);
   word-break: break-word; min-width: 0;
 }
+
+.google__alto {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  align-items: center; justify-content: space-between; margin: 0 0 12px;
+}
+.google__alto .google__titulo { margin: 0; }
+.google__pais {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--tinta-2);
+}
+.google__pais select { width: auto; min-width: 150px; font-size: 13px; padding: 6px 30px 6px 10px; }

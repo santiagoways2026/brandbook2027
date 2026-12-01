@@ -31,11 +31,65 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.path.join(AQUI, "..", "datos")
 SCRIPTS_SEO = os.path.expanduser(r"~/.claude/skills/seo/scripts")
 
-# Cuántas consultas se guardan por URL.
+# Cuántas consultas se guardan por URL y país.
 TOP_CONSULTAS = 4
 CERCA_CONSULTAS = 3
 # «A un paso»: ya sales en la primera o segunda página pero casi nadie te pulsa.
 CERCA_DESDE, CERCA_HASTA = 4.0, 15.0
+
+# Hay 229 países en los datos y 34 concentran el 95 % de los clics, así que no
+# tiene sentido guardarlos todos por URL: se guarda un top 10 por página.
+#
+# Seis van siempre, aunque esa página concreta venda poco allí: son los mercados
+# que se miran. Sin esto, una página con mucho tráfico latinoamericano dejaría
+# fuera a Reino Unido o Portugal y no se podría comparar entre páginas.
+PAISES_TOTALES = 10
+PAISES_FIJOS = ("esp", "gbr", "usa", "deu", "prt", "ita")
+# El desglose de consultas es lo que ocupa, así que solo para los países con
+# volumen suficiente como para que la lista diga algo.
+PAISES_CONSULTAS = 6
+MIN_IMPRESIONES_CONSULTAS = 30
+
+NOMBRES_PAIS = {
+    "esp": "España", "usa": "Estados Unidos", "deu": "Alemania", "ita": "Italia",
+    "prt": "Portugal", "gbr": "Reino Unido", "mex": "México", "bra": "Brasil",
+    "can": "Canadá", "arg": "Argentina", "aus": "Australia", "irl": "Irlanda",
+    "fra": "Francia", "nld": "Países Bajos", "che": "Suiza", "aut": "Austria",
+    "bel": "Bélgica", "col": "Colombia", "chl": "Chile", "per": "Perú",
+    "ury": "Uruguay", "ven": "Venezuela", "ecu": "Ecuador", "cri": "Costa Rica",
+    "pan": "Panamá", "dom": "Rep. Dominicana", "gtm": "Guatemala", "pry": "Paraguay",
+    "bol": "Bolivia", "cub": "Cuba", "pol": "Polonia", "swe": "Suecia",
+    "nor": "Noruega", "dnk": "Dinamarca", "fin": "Finlandia", "cze": "Chequia",
+    "hun": "Hungría", "rou": "Rumanía", "grc": "Grecia", "tur": "Turquía",
+    "isr": "Israel", "zaf": "Sudáfrica", "nzl": "Nueva Zelanda", "jpn": "Japón",
+    "kor": "Corea del Sur", "chn": "China", "ind": "India", "rus": "Rusia",
+    "ukr": "Ucrania", "mar": "Marruecos", "sgp": "Singapur", "phl": "Filipinas",
+    "hrv": "Croacia", "pri": "Puerto Rico", "ago": "Angola", "lux": "Luxemburgo",
+    "bgd": "Bangladés", "mys": "Malasia", "moz": "Mozambique", "mlt": "Malta",
+    "idn": "Indonesia", "tha": "Tailandia", "est": "Estonia", "and": "Andorra",
+    "svk": "Eslovaquia", "vnm": "Vietnam", "alb": "Albania", "svn": "Eslovenia",
+    "are": "Emiratos Árabes", "pak": "Pakistán", "egy": "Egipto", "tun": "Túnez",
+    "ltu": "Lituania", "bgr": "Bulgaria", "slv": "El Salvador", "smr": "San Marino",
+    "hnd": "Honduras", "sau": "Arabia Saudí", "aze": "Azerbaiyán", "cpv": "Cabo Verde",
+    "irn": "Irán", "hkg": "Hong Kong", "cyp": "Chipre", "bfa": "Burkina Faso",
+    "dza": "Argelia", "blr": "Bielorrusia", "bih": "Bosnia", "arm": "Armenia",
+    "jor": "Jordania", "cuw": "Curazao", "srb": "Serbia", "ken": "Kenia",
+    "nic": "Nicaragua", "lva": "Letonia", "isl": "Islandia", "qat": "Catar",
+    "mlt2": "Malta", "geo": "Georgia", "lka": "Sri Lanka", "npl": "Nepal",
+    "nga": "Nigeria", "gha": "Ghana", "tza": "Tanzania", "uga": "Uganda",
+    "mkd": "Macedonia del Norte", "mne": "Montenegro", "mda": "Moldavia",
+    "kaz": "Kazajistán", "uzb": "Uzbekistán", "twn": "Taiwán", "mac": "Macao",
+    "guy": "Guyana", "blz": "Belice", "jam": "Jamaica", "tto": "Trinidad y Tobago",
+    "bhs": "Bahamas", "brb": "Barbados", "guf": "Guayana Francesa",
+    "glp": "Guadalupe", "mtq": "Martinica", "reu": "Reunión", "myt": "Mayotte",
+    "ncl": "Nueva Caledonia", "pyf": "Polinesia Francesa", "mco": "Mónaco",
+    "lie": "Liechtenstein", "gib": "Gibraltar", "gum": "Guam", "vir": "Islas Vírgenes",
+    "cmr": "Camerún", "tgo": "Togo", "irq": "Irak", "caf": "Rep. Centroafricana",
+    "mdv": "Maldivas", "mdg": "Madagascar", "som": "Somalia", "gnb": "Guinea-Bisáu",
+    "lbn": "Líbano",
+    # Google agrupa aquí lo que no sabe situar. No es un país.
+    "zzz": "Región desconocida",
+}
 
 
 def api():
@@ -120,11 +174,69 @@ def totales_por_pagina(cliente, sitio, ini, fin):
 
 
 def consultas_de(cliente, sitio, url, ini, fin):
+    """Consultas de una URL, cruzadas por país.
+
+    Pedir «consulta y país» en vez de solo «consulta» no cuesta ninguna
+    petición más, solo el doble de filas, y es lo que permite responder «¿qué
+    me buscan en México?» además de «¿qué me buscan?».
+    """
     return consulta(cliente, sitio, {
-        "startDate": ini, "endDate": fin, "dimensions": ["query"],
+        "startDate": ini, "endDate": fin, "dimensions": ["query", "country"],
         "dimensionFilterGroups": [{"filters": [
             {"dimension": "page", "operator": "equals", "expression": url}]}],
-    }, tope=25000)
+    }, tope=50000)
+
+
+def resume(filas_consulta):
+    """De las filas «consulta × país» de una URL saca lo que se guarda.
+
+    Devuelve un diccionario país -> {totales, reparto, consultas}, con la clave
+    especial «todos» que suma los países. Cada consulta aparece una vez por
+    país, así que para «todos» hay que volver a juntarlas por texto.
+    """
+    por_pais = defaultdict(list)
+    for x in filas_consulta:
+        por_pais[x["keys"][1]].append(x)
+
+    # «todos»: la misma consulta sumada entre países.
+    juntas = {}
+    for x in filas_consulta:
+        q = x["keys"][0]
+        c = juntas.setdefault(q, {"keys": [q], "clicks": 0, "impressions": 0, "peso": 0.0})
+        c["clicks"] += x["clicks"]
+        c["impressions"] += x["impressions"]
+        c["peso"] += x["position"] * x["impressions"]
+    for c in juntas.values():
+        c["position"] = c["peso"] / c["impressions"] if c["impressions"] else 0.0
+    por_pais["todos"] = list(juntas.values())
+
+    salida = {}
+    for pais, filas in por_pais.items():
+        clics = sum(x["clicks"] for x in filas)
+        impresiones = sum(x["impressions"] for x in filas)
+        peso = sum(x["position"] * x["impressions"] for x in filas)
+        tramos = [0, 0, 0, 0]
+        for x in filas:
+            pos = x["position"]
+            tramos[0 if pos <= 3 else 1 if pos <= 10 else 2 if pos <= 20 else 3] += 1
+        salida[pais] = {
+            "t": [clics, impresiones, round(peso / impresiones if impresiones else 0, 1)],
+            "r": [len(filas)] + tramos,
+            "filas": filas,
+        }
+    return salida
+
+
+def elige_consultas(filas):
+    """Las cuatro que más clics traen y tres que están a un paso, sin repetir."""
+    fila = lambda x: [x["keys"][0][:90], int(x["clicks"]), int(x["impressions"]),
+                      round(x["position"], 1)]
+    top = sorted(filas, key=lambda z: (-z["clicks"], -z["impressions"]))[:TOP_CONSULTAS]
+    ya = {x["keys"][0] for x in top}
+    cerca = [x for x in sorted(
+        (x for x in filas if CERCA_DESDE <= x["position"] <= CERCA_HASTA),
+        key=lambda z: -z["impressions"]) if x["keys"][0] not in ya][:CERCA_CONSULTAS]
+    return {"top": [fila(x) for x in top], "cerca": [fila(x) for x in cerca]}
 
 
 def main():
@@ -177,9 +289,8 @@ def main():
     delCatalogo = {r: v for r, v in ahora.items() if r in mapa}
     print(f"  de ellas, del catálogo    : {len(delCatalogo)}")
 
-    # ── Consultas, solo donde hay volumen que merezca la pena ──────────────
-    consultas_por_celda = {}
-    reparto = {}
+    # ── Consultas y países, solo donde hay volumen que merezca la pena ─────
+    celdas = {}
     candidatas = sorted(
         (r for r, v in delCatalogo.items() if v["impresiones"] >= minimo),
         key=lambda r: -delCatalogo[r]["impresiones"])
@@ -190,15 +301,14 @@ def main():
         # existe en vez de volver a pedirlo todo.
         try:
             viejo = lee_json("rankings.json")
-            consultas_por_celda = viejo.get("consultas", {})
-            reparto = viejo.get("reparto", {})
-            print(f"\nConservando {len(consultas_por_celda)} desgloses de consultas ya descargados.")
+            celdas = viejo.get("celdas", {})
+            print(f"\nConservando el desglose de {len(celdas)} URLs ya descargado.")
         except FileNotFoundError:
-            sys.exit("No hay rankings.json previo del que conservar las consultas.")
+            sys.exit("No hay rankings.json previo del que conservar el desglose.")
     elif a.sin_consultas:
-        print("\nSaltando las consultas (--sin-consultas).")
+        print("\nSaltando el desglose (--sin-consultas).")
     else:
-        print(f"\nConsultas de {len(candidatas)} URLs con {minimo}+ impresiones...")
+        print(f"\nConsultas y países de {len(candidatas)} URLs con {minimo}+ impresiones...")
         for n, ruta in enumerate(candidatas, 1):
             i_pag, i_idioma, url = mapa[ruta]
             try:
@@ -206,27 +316,35 @@ def main():
             except Exception as e:
                 print(f"  ! {url}: {e}")
                 continue
+            if not filas:
+                continue
 
-            tramos = [0, 0, 0, 0]
-            for x in filas:
-                pos = x["position"]
-                tramos[0 if pos <= 3 else 1 if pos <= 10 else 2 if pos <= 20 else 3] += 1
-            reparto[f"{i_pag}|{i_idioma}"] = [len(filas)] + tramos
+            resumen = resume(filas)
 
-            porClics = sorted(filas, key=lambda z: (-z["clicks"], -z["impressions"]))[:TOP_CONSULTAS]
-            cerca = sorted(
-                (x for x in filas if CERCA_DESDE <= x["position"] <= CERCA_HASTA),
-                key=lambda z: -z["impressions"])
-            # Que no se repita arriba y abajo.
-            yaEstan = {x["keys"][0] for x in porClics}
-            cerca = [x for x in cerca if x["keys"][0] not in yaEstan][:CERCA_CONSULTAS]
+            # Top 10 por página: primero los seis fijos que tengan algún dato,
+            # después los que más impresiones traen hasta completar.
+            ordenados = sorted(
+                ((p, v) for p, v in resumen.items() if p != "todos"),
+                key=lambda kv: -kv[1]["t"][1])
+            elegidos = [(p, v) for p, v in ordenados if p in PAISES_FIJOS]
+            for p, v in ordenados:
+                if len(elegidos) >= PAISES_TOTALES:
+                    break
+                if p not in PAISES_FIJOS:
+                    elegidos.append((p, v))
+            elegidos.sort(key=lambda kv: -kv[1]["t"][1])
 
-            fila = lambda x: [x["keys"][0][:90], int(x["clicks"]), int(x["impressions"]),
-                              round(x["position"], 1)]
-            consultas_por_celda[f"{i_pag}|{i_idioma}"] = {
-                "top": [fila(x) for x in porClics],
-                "cerca": [fila(x) for x in cerca],
-            }
+            celda = {"todos": {"t": resumen["todos"]["t"], "r": resumen["todos"]["r"],
+                               "q": elige_consultas(resumen["todos"]["filas"])}}
+            conConsultas = 0
+            for pais, v in elegidos:
+                entrada = {"t": v["t"], "r": v["r"]}
+                if conConsultas < PAISES_CONSULTAS and v["t"][1] >= MIN_IMPRESIONES_CONSULTAS:
+                    entrada["q"] = elige_consultas(v["filas"])
+                    conConsultas += 1
+                celda[pais] = entrada
+
+            celdas[f"{i_pag}|{i_idioma}"] = celda
             if n % 50 == 0:
                 print(f"  {n}/{len(candidatas)}")
 
@@ -257,8 +375,9 @@ def main():
         "claves": ["clics", "impresiones", "posicion", "clicsPrev", "impresionesPrev", "posicionPrev"],
         "idiomas": idiomas,
         "paginas": [pg["id"] for pg in paginas_doc["paginas"]],
-        "reparto": reparto,
-        "consultas": consultas_por_celda,
+        "nombresPais": {p: NOMBRES_PAIS.get(p, p.upper())
+                        for celda in celdas.values() for p in celda if p != "todos"},
+        "celdas": celdas,
         "filas": filas,
     }
 
@@ -270,7 +389,7 @@ def main():
     peso = os.path.getsize(ruta_salida) / 1024
     clics = sum(f[2] for f in filas)
     impresiones = sum(f[3] for f in filas)
-    print(f"\nrankings.json: {len(filas)} filas, {len(consultas_por_celda)} con consultas, "
+    print(f"\nrankings.json: {len(filas)} filas, {len(celdas)} con desglose, "
           f"{peso:.0f} KB")
     print(f"El catálogo suma {clics:,} clics y {impresiones:,} impresiones en la ventana."
           .replace(",", "."))

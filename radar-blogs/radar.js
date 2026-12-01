@@ -619,10 +619,16 @@ function hitoEnMeses (meses, iso, texto) {
 const SECCIONES_CURADAS = ['blogs-justine', 'blogs-samuel']
 
 // A partir de qué día tiene sentido medir esta página, y por qué.
+//
+// Para un post curado la fecha buena es la de publicación, no la de última
+// modificación: al republicar un post curado se le pone fecha nueva, mientras
+// que la de modificación la mueve cualquier retoque posterior. De los 48 posts
+// curados, 46 tienen las dos fechas distintas, así que la diferencia importa.
 function referenciaDe (p) {
   if (p.rediseno) return { fecha: p.rediseno, motivo: 'rediseño', verbo: 'Rediseñada' }
-  if (SECCIONES_CURADAS.includes(p.seccion) && p.actualizado) {
-    return { fecha: p.actualizado, motivo: 'curación', verbo: 'Última publicación' }
+  if (SECCIONES_CURADAS.includes(p.seccion)) {
+    const fecha = p.curacion || p.publicado
+    if (fecha) return { fecha, motivo: 'curación', verbo: 'Publicada' }
   }
   return null
 }
@@ -648,8 +654,10 @@ function pintarCambios () {
   nota.innerHTML = 'Se comparan dos ventanas del mismo largo: los días transcurridos desde el cambio, y los mismos ' +
     'días justo antes, hasta un máximo de ' + VENTANA_MAXIMA + ' a cada lado. Datos diarios del ' +
     escapar(fechaLarga(diarias.fechas[0])) + ' al ' + escapar(fechaLarga(diarias.fechas[diarias.fechas.length - 1])) + '.' +
-    '<br>Dos avisos antes de sacar conclusiones. El Camino tiene temporada, así que una ventana de otoño ' +
-    'siempre pierde tráfico contra una de verano: la caída de usuarios casi nunca es culpa del cambio. ' +
+    '<br>Dos avisos antes de sacar conclusiones. El Camino tiene temporada, y eso mueve los números en los dos ' +
+    'sentidos: un post curado en primavera compara el invierno contra el verano y sale favorecido; uno rediseñado ' +
+    'en octubre compara el verano contra el otoño y sale perjudicado. La tasa de conversión aguanta mejor esa ' +
+    'distorsión que el número de usuarios, así que es el dato al que hacer más caso. ' +
     'Y en un blog las conversiones son pocas, así que la tasa salta por nada; las comparaciones con menos de ' +
     MUESTRA_MINIMA + ' conversiones a un lado van marcadas.'
 
@@ -723,7 +731,7 @@ function tarjetaCambio (p, serie, diarias) {
     const ventana = Math.min(diasDespues, iRef, VENTANA_MAXIMA)
 
     if (ventana < 7) {
-      comparativa = '<p class="vacio">' + escapar(ref.verbo.toLowerCase() === 'rediseñada' ? 'Rediseñada' : 'Publicada') +
+      comparativa = '<p class="vacio">' + escapar(ref.verbo) +
         ' el ' + escapar(fechaLarga(ref.fecha)) + '. Con ' + diasDespues + ' día' + (diasDespues === 1 ? '' : 's') +
         ' de datos todavía no se puede comparar: hacen falta siete a cada lado.</p>'
     } else {
@@ -764,9 +772,11 @@ function tarjetaCambio (p, serie, diarias) {
     '<div class="rediseno__alto">' +
       '<span class="rediseno__nombre">' + escapar(p.titulo) + '</span>' +
       '<span class="dato-pie">' + escapar(ref.verbo) + ' el ' + escapar(fechaLarga(ref.fecha)) +
-      (p.publicado && p.publicado !== ref.fecha ? ' · original del ' + escapar(fechaLarga(p.publicado)) : '') +
+      (p.actualizado && p.actualizado !== ref.fecha
+        ? ' · retocada el ' + escapar(fechaLarga(p.actualizado)) : '') +
       '</span>' +
     '</div>' +
+    (p.nota ? '<p class="dato-pie aviso-nota">' + escapar(p.nota) + '</p>' : '') +
     '<div class="rediseno__rejilla"><div>' + comparativa + '</div><div>' + grafico + '</div></div>' +
     '</article>'
 

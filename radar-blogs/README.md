@@ -41,17 +41,33 @@ versiones. Hay botón de descarga en CSV.
 
 **Antes y después** · para cada página que cambió en una fecha concreta, dos
 ventanas del mismo largo a cada lado de esa fecha. Las distributivas se miden
-desde su rediseño; los posts de Justine y de Samuel, desde su última fecha de
-publicación, que se lee sola del `article:modified_time` de cada página.
+desde su rediseño; los posts de Justine y de Samuel, desde su fecha de
+publicación.
+
+**Publicación, no modificación.** Son dos campos distintos y la diferencia
+cambia el resultado. Al republicar un post curado se le pone fecha nueva, así
+que `article:published_time` *es* la fecha de curación. `article:modified_time`
+la mueve cualquier retoque posterior, y en 46 de los 48 posts las dos fechas no
+coinciden. Medir desde la de modificación daba un «después» que era casi todo
+noviembre y hacía parecer que la curación empeoraba las cosas. Si algún día un
+post se cura sin tocar la fecha de publicación, se fija a mano en
+`fechasCuracion` dentro de `catalogo-base.json`.
 
 Dos avisos van escritos en esa pestaña, porque sin ellos los números engañan. El
-Camino tiene temporada, así que una ventana de otoño siempre pierde tráfico
-contra una de verano: la caída de usuarios casi nunca es culpa del cambio. Y en
-un blog las conversiones son pocas, así que la tasa salta por nada; las
-comparaciones con menos de 30 conversiones a un lado van marcadas como muestra
-pequeña. El resumen de cada grupo suma todas las páginas, que es lo que de verdad
-dice si la curación funciona: contar en cuántas sube la tasa da el mismo peso a
-un post con 10.000 sesiones que a uno con 200.
+Camino tiene temporada y eso mueve los números en los dos sentidos: un post
+curado en primavera compara invierno contra verano y sale favorecido; uno
+rediseñado en octubre compara verano contra otoño y sale perjudicado. La tasa de
+conversión aguanta mejor esa distorsión que el número de usuarios. Y en un blog
+las conversiones son pocas, así que la tasa salta por nada: las comparaciones con
+menos de 30 conversiones a un lado van marcadas como muestra pequeña.
+
+El resumen de cada grupo suma todas las páginas, que es lo que de verdad dice si
+la curación funciona: contar en cuántas sube la tasa da el mismo peso a un post
+con 10.000 sesiones que a uno con 200.
+
+Una página puede llevar además una nota escrita a mano en `notas`, para avisar de
+algo que los datos no cuentan: por ejemplo que `opiniones` se viene revisando
+desde mayo, así que su antes y su después no separan nada limpio.
 
 Arriba, cuatro filtros que afectan a todo: sección, idioma, periodo y búsqueda.
 

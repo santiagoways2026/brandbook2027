@@ -156,7 +156,22 @@ await Promise.all(Array.from({ length: CONCURRENCIA }, async () => {
   }
 }))
 
-// --- 4. Salida -------------------------------------------------------------
+// --- 4. Correcciones a mano ------------------------------------------------
+// La fecha de curacion sale sola de article:published_time, porque al
+// republicar un post curado se le pone fecha nueva. Aqui solo entran las
+// excepciones y las notas que escribe una persona en catalogo-base.json.
+
+const fijadas = base.fechasCuracion || {}
+const notas = base.notas || {}
+let conFechaFijada = 0
+for (const p of catalogo.values()) {
+  const fijada = fijadas[p.id]
+  if (fijada && /^\d{4}-\d{2}-\d{2}$/.test(fijada)) { p.curacion = fijada; conFechaFijada++ }
+  if (notas[p.id]) p.nota = notas[p.id]
+}
+if (conFechaFijada) console.log('\nFechas de curacion fijadas a mano: ' + conFechaFijada)
+
+// --- 5. Salida -------------------------------------------------------------
 
 const orden = base.secciones.map((s) => s.id)
 const paginas = [...catalogo.values()].sort((a, b) =>

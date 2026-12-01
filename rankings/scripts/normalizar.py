@@ -172,9 +172,16 @@ def normaliza_mercado(m, ini, fin, series=None):
         "fuera": sum(1 for f in nuestras if f["estado"] in ("fuera", "sale")),
     }
 
+    # Cada mercado tiene sus propios competidores en Semrush: comparar España
+    # con los rivales de Reino Unido no significa nada.
+    rivales = m.get("rivales")
+    if rivales is None:
+        rivales = [d for d in serie["doms"] if d != NUESTRO]
+
     return {
         "cod": m["cod"], "nombre": m["nombre"], "id": m["id"], "hitos": hitos,
-        "resumen": resumen, "serie": serie, "tags": lista_tags, "keywords": nuestras,
+        "rivales": rivales, "resumen": resumen, "serie": serie,
+        "tags": lista_tags, "keywords": nuestras,
     }
 
 
@@ -196,7 +203,7 @@ def main():
     series = ultimas_series()
     mercados = [normaliza_mercado(m, ini, fin, series.get(m["cod"])) for m in crudo["mercados"]]
 
-    rivales = sorted({d for m in mercados for d in m["serie"]["doms"] if d != NUESTRO})
+    rivales = sorted({d for m in mercados for d in m["rivales"]})
     plataforma = {
         "generado": crudo.get("generado") or datetime.utcnow().isoformat() + "Z",
         "origen": os.path.basename(ruta),

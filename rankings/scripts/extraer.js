@@ -30,13 +30,18 @@
     ["28607786_4449259", "Portugal", "pt"],
   ];
 
-  // Nosotros primero; el resto son los competidores del proyecto.
-  const DOMINIOS = [
-    "*.santiagoways.com/*",
-    "*.pilgrim.es/*",
-    "*.tubuencamino.com/*",
-    "*.viajecaminodesantiago.com/*",
-  ];
+  // Cada mercado tiene SUS competidores en Semrush, no los mismos. Salen de la
+  // URL de la vista Overview de cada target (los parámetros domain_2, domain_3…).
+  // Si se añade o se quita un rival en Semrush, hay que actualizarlo aquí.
+  const RIVALES = {
+    es: ["pilgrim.es", "tubuencamino.com", "viajecaminodesantiago.com"],
+    uk: ["caminoways.com", "followthecamino.com"],
+    us: ["caminoways.com", "followthecamino.com"],
+    de: ["tubuencamino.com"],
+    it: ["viajecaminodesantiago.com"],
+    pt: [],
+  };
+  const NOSOTROS = "*.santiagoways.com/*";
 
   const BASE = "https://www.semrush.com/tracking/web-api/";
   const PROYECTO = "28607786";
@@ -57,7 +62,8 @@
   const salida = { generado: new Date().toISOString(), rango: { ini: INI, fin: FIN }, mercados: [] };
 
   for (const [id, nombre, cod] of MERCADOS) {
-    const m = { id, nombre, cod, keywords: [], serie: null };
+    const m = { id, nombre, cod, rivales: RIVALES[cod], keywords: [], serie: null };
+    const DOMINIOS = [NOSOTROS].concat(RIVALES[cod].map((d) => "*." + d + "/*"));
 
     // 1. Keywords con sus tags y la posición de cada dominio en las dos fechas
     //    extremas. Pedir ini y fin a la vez da el «antes y después» en una

@@ -66,6 +66,16 @@ h3 { font-size: 15px; font-weight: 700 }
 
 /* --- cabecera --- */
 .cabecera { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between }
+.rincon { display: flex; flex-direction: column; align-items: flex-end; gap: 10px }
+.tema {
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--papel); color: var(--tinta-2); border: 1px solid var(--niebla);
+  border-radius: 999px; padding: 7px 13px;
+}
+.tema:hover { border-color: var(--ways); color: var(--sendero) }
+.tema:focus-visible { outline: 2px solid var(--ways); outline-offset: 2px }
+.tema svg { width: 14px; height: 14px; flex: none }
 .sello { font-size: 12px; color: var(--tinta-2); text-align: right }
 .sello b { display: block; color: var(--tinta); font-size: 15px; font-weight: 700 }
 
@@ -180,7 +190,10 @@ footer.pie code { background: var(--brote); border: 1px solid var(--niebla); bor
       <h1>Mirador de posiciones</h1>
       <p class="sub">Cómo ha evolucionado Santiago Ways en los buscadores desde finales de febrero, mercado a mercado, con los rivales que seguimos en Semrush.</p>
     </div>
-    <div class="sello" id="sello"></div>
+    <div class="rincon">
+      <button class="tema" id="tema" type="button" aria-pressed="false"></button>
+      <div class="sello" id="sello"></div>
+    </div>
   </header>
 
   <div class="cifras" id="cifras"></div>
@@ -227,6 +240,79 @@ footer.pie code { background: var(--brote); border: 1px solid var(--niebla); bor
   function color(tok) {
     return getComputedStyle(document.documentElement).getPropertyValue(tok).trim() || "#888";
   }
+
+  // --- tema ----------------------------------------------------------------
+  // El tema por defecto es el del sistema. En cuanto alguien pulsa el boton,
+  // su eleccion manda y se recuerda solo en su navegador.
+  var TEMA = "mirador-tema";
+
+  function temaEfectivo() {
+    var puesto = document.documentElement.getAttribute("data-theme");
+    if (puesto) return puesto;
+    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+
+  function iconoTema(oscuro) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 20 20");
+    svg.setAttribute("aria-hidden", "true");
+    if (oscuro) {
+      var c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", "10"); c.setAttribute("cy", "10"); c.setAttribute("r", "3.8");
+      c.setAttribute("fill", "currentColor");
+      svg.appendChild(c);
+      for (var i = 0; i < 8; i++) {
+        var a = i * Math.PI / 4;
+        var l = document.createElementNS(ns, "line");
+        l.setAttribute("x1", (10 + Math.cos(a) * 6.4).toFixed(2));
+        l.setAttribute("y1", (10 + Math.sin(a) * 6.4).toFixed(2));
+        l.setAttribute("x2", (10 + Math.cos(a) * 8.6).toFixed(2));
+        l.setAttribute("y2", (10 + Math.sin(a) * 8.6).toFixed(2));
+        l.setAttribute("stroke", "currentColor");
+        l.setAttribute("stroke-width", "1.8");
+        l.setAttribute("stroke-linecap", "round");
+        svg.appendChild(l);
+      }
+    } else {
+      var p = document.createElementNS(ns, "path");
+      p.setAttribute("d", "M16.2 12.6A7.1 7.1 0 0 1 7.4 3.8a7.3 7.3 0 1 0 8.8 8.8z");
+      p.setAttribute("fill", "currentColor");
+      svg.appendChild(p);
+    }
+    return svg;
+  }
+
+  function dibujaBotonTema() {
+    var b = $("tema");
+    if (!b) return;
+    var oscuro = temaEfectivo() === "dark";
+    while (b.firstChild) b.removeChild(b.firstChild);
+    b.setAttribute("aria-pressed", oscuro ? "true" : "false");
+    b.setAttribute("aria-label", oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+    b.appendChild(iconoTema(oscuro));
+    b.appendChild(document.createTextNode(oscuro ? "Modo claro" : "Modo oscuro"));
+  }
+
+  function aplicaTema(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem(TEMA, t); } catch (e) { /* ventana privada: solo esta sesion */ }
+    dibujaBotonTema();
+    // Las graficas llevan el color escrito dentro del SVG, no en CSS, asi que
+    // cambiar los tokens no basta: hay que volver a pintarlas.
+    if (plat) pinta();
+  }
+
+  (function arrancaTema() {
+    var guardado = null;
+    try { guardado = localStorage.getItem(TEMA); } catch (e) { /* sin almacenamiento */ }
+    if (guardado === "dark" || guardado === "light") document.documentElement.setAttribute("data-theme", guardado);
+    dibujaBotonTema();
+    var b = $("tema");
+    if (b) b.addEventListener("click", function () {
+      aplicaTema(temaEfectivo() === "dark" ? "light" : "dark");
+    });
+  })();
 
   // --- carga ---------------------------------------------------------------
   Promise.all([
@@ -327,7 +413,10 @@ footer.pie code { background: var(--brote); border: 1px solid var(--niebla); bor
 
     var fechas = m.serie.fechas;
     var series = [];
-    var nombres = [plat.nuestro].concat(plat.rivales);
+    // Los rivales son los de ESTE mercado, los que están dados de alta en su
+    // campaña de Semrush. No son los mismos en todos: comparar España con los
+    // rivales de Reino Unido no diría nada.
+    var nombres = [plat.nuestro].concat(m.rivales || []);
     nombres.forEach(function (dom, i) {
       var d = m.serie.doms[dom];
       if (!d) return;
@@ -336,6 +425,9 @@ footer.pie code { background: var(--brote); border: 1px solid var(--niebla); bor
 
     p.appendChild(lineas(fechas, series, "%", function (f) { return fechaCorta(f); }));
     p.appendChild(leyenda(series));
+    p.appendChild(el("p", "sub", (m.rivales && m.rivales.length)
+      ? "Rivales de este mercado en Semrush: " + m.rivales.join(", ") + "."
+      : "Este mercado no tiene rivales dados de alta en Semrush, así que solo se ve nuestra línea."));
     return p;
   }
 

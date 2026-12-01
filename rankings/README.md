@@ -198,17 +198,21 @@ en noviembre).
 | Portugal | 43,4 | 24,2 | mejora 19,1 |
 | Italia | 47,5 | 19,1 | mejora 28,4 |
 
-**`pilgrim.es` nos adelanta en cuatro de los seis mercados**, y en la portada de
-Semrush no se ve porque ahí solo salen tres competidores.
+**En los mercados de habla inglesa no estamos compitiendo.** Cada mercado tiene
+sus propios rivales dados de alta en Semrush, y comparándonos con los que
+corresponden a cada uno:
 
-| Mercado | Visibilidad hoy (Semrush) |
-|---|---|
-| España | pilgrim 17,8% · **nosotros 14,3%** · viajecamino 14,1% · tubuencamino 9,1% |
-| Reino Unido | pilgrim 11,8% · **nosotros 10,2%** · viajecamino 1,0% |
-| Estados Unidos | pilgrim 10,0% · **nosotros 9,2%** · viajecamino 2,0% |
-| Alemania | **nosotros 6,1%** · viajecamino 4,3% · pilgrim 4,0% |
-| Italia | pilgrim 21,9% · viajecamino 10,7% · tubuencamino 5,5% · **nosotros 5,2%** |
-| Portugal | tubuencamino 6,8% · **nosotros 6,1%** · viajecamino 4,4% |
+| Mercado | Nosotros | Rivales de ese mercado |
+|---|---:|---|
+| España | 14,7% | **pilgrim.es 17,0%**, viajecaminodesantiago 14,1%, tubuencamino 8,9% |
+| Reino Unido | 10,7% | **caminoways 45,7%**, **followthecamino 37,3%** |
+| Estados Unidos | 9,2% | **caminoways 43,3%**, followthecamino 20,7% |
+| Alemania | **7,3%** | tubuencamino 2,8% |
+| Italia | 6,3% | **viajecaminodesantiago 10,1%** |
+| Portugal | 6,6% | ninguno dado de alta |
+
+En Reino Unido y Estados Unidos `caminoways.com` nos cuadruplica. Alemania es el
+único mercado donde vamos por delante.
 
 **El Camino Inglés se ha hundido en España.** `camino ingles santiago` (1.600
 de volumen) pasa de posición 2,4 a 25,5, y `camino ingles de santiago` de 8,9 a
@@ -220,12 +224,14 @@ a la 8, `año jacobeo` de 23,8 a 9,2 y `camino de la plata` de 30,5 a 12,8.
 `que llevar al camino de santiago` sube de 10,8 a 6,4 y multiplica por cinco sus
 clics.
 
-### Lo que falta por comprobar
+**Por qué cae España** tiene su propia investigación en
+[`DIAGNOSTICO.md`](DIAGNOSTICO.md), con los números y lo que queda sin explicar.
+En resumen: el trabajo de febrero a marzo funcionó y fue la mejor marca de los
+16 meses; los seis mercados se tuercen a la vez entre abril y mayo; y las
+páginas en otros idiomas se comen a las españolas en 1.716 consultas, un
+porcentaje de impresiones que se dobló en dos meses.
 
-- **Por qué cae España** mientras suben los mercados nuevos. Puede ser
-  reparto de esfuerzo, puede ser canibalización (Semrush marca 154 de 218
-  keywords afectadas y 90 páginas caníbales) o puede ser pérdida frente a
-  `pilgrim.es`. Está sin responder.
+### Lo que falta por comprobar
 - **Si la caída de clics de noviembre es real** o es el mes incompleto.
   Se sabrá en diciembre.
 - **Las 58 keywords comparables de Semrush en España** dan 21 que suben, 19 que

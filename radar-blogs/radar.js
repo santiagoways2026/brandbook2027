@@ -79,6 +79,7 @@ const COLOR = {
   usuarios: 'var(--serie-1)',
   sesiones: 'var(--serie-2)',
   deals: 'var(--serie-2)',
+  dealsNuevos: 'var(--serie-3)',
   ingresos: 'var(--serie-1)',
   dispositivo: ['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)']
 }
@@ -138,32 +139,33 @@ function indexarDeals () {
     const ganados = f[4]
     const ingresos = f[5]
 
+    const nuevos = f[3]   // todos los deals que entraron, ganados o no
+
     const mes = fecha.slice(0, 7)
     MESES_DEALS.add(mes)
     const k = pagina + '|' + idioma + '|' + mes
-    const c = DEALS.get(k) || { ganados: 0, ingresos: 0 }
+    const c = DEALS.get(k) || { nuevos: 0, ganados: 0, ingresos: 0 }
+    c.nuevos += nuevos
     c.ganados += ganados
     c.ingresos += ingresos
     DEALS.set(k, c)
 
     if (!DEALS_DIA.has(pagina)) DEALS_DIA.set(pagina, [])
-    DEALS_DIA.get(pagina).push({ idioma, fecha, ganados, ingresos })
+    DEALS_DIA.get(pagina).push({ idioma, fecha, nuevos, ganados, ingresos })
   }
 }
 
-const VACIO_DEAL = { deals: 0, ingresos: 0 }
+const VACIO_DEAL = { nuevos: 0, ganados: 0, ingresos: 0 }
 
 function monetizar (registro) {
-  const c = DEALS.get(registro.pagina + '|' + registro.idioma + '|' + registro.mes)
-  if (!c) return VACIO_DEAL
-  return { deals: c.ganados, ingresos: c.ingresos }
+  return DEALS.get(registro.pagina + '|' + registro.idioma + '|' + registro.mes) || VACIO_DEAL
 }
 
 // Deals ganados e ingresos de una página desde un día concreto. Es lo que
 // contesta «cuánto ha dado este post desde que se curó».
 function dealsDesde (idPagina, desde, idioma) {
   const filas = DEALS_DIA.get(idPagina)
-  const acc = { deals: 0, ingresos: 0, desdeReal: desde, recortado: false }
+  const acc = { nuevos: 0, ganados: 0, ingresos: 0, desdeReal: desde, recortado: false }
   if (DEALS_DESDE && desde < DEALS_DESDE) {
     acc.desdeReal = DEALS_DESDE
     acc.recortado = true
@@ -172,7 +174,8 @@ function dealsDesde (idPagina, desde, idioma) {
   for (const f of filas) {
     if (f.fecha < acc.desdeReal) continue
     if (idioma !== 'todos' && f.idioma !== idioma) continue
-    acc.deals += f.ganados
+    acc.nuevos += f.nuevos
+    acc.ganados += f.ganados
     acc.ingresos += f.ingresos
   }
   return acc
@@ -181,12 +184,13 @@ function dealsDesde (idPagina, desde, idioma) {
 // Deals ganados e ingresos entre dos días, para la comparativa antes/después.
 function dealsEntre (idPagina, desde, hasta, idioma) {
   const filas = DEALS_DIA.get(idPagina)
-  const acc = { deals: 0, ingresos: 0, fiable: !DEALS_DESDE || desde >= DEALS_DESDE }
+  const acc = { nuevos: 0, ganados: 0, ingresos: 0, fiable: !DEALS_DESDE || desde >= DEALS_DESDE }
   if (!filas) return acc
   for (const f of filas) {
     if (f.fecha < desde || f.fecha >= hasta) continue
     if (idioma !== 'todos' && f.idioma !== idioma) continue
-    acc.deals += f.ganados
+    acc.nuevos += f.nuevos
+    acc.ganados += f.ganados
     acc.ingresos += f.ingresos
   }
   return acc
@@ -196,7 +200,8 @@ function dealsEntre (idPagina, desde, hasta, idioma) {
 
 const VACIO = () => ({
   usuarios: 0, sesiones: 0, segundos: 0, conversiones: 0,
-  deals: 0, ingresos: 0, movil: 0, escritorio: 0, tablet: 0
+  dealsNuevos: 0, dealsGanados: 0, ingresos: 0,
+  movil: 0, escritorio: 0, tablet: 0
 })
 
 function sumar (acc, r) {
@@ -208,7 +213,8 @@ function sumar (acc, r) {
   acc.escritorio += r.escritorio || 0
   acc.tablet += r.tablet || 0
   const m = monetizar(r)
-  acc.deals += m.deals
+  acc.dealsNuevos += m.nuevos
+  acc.dealsGanados += m.ganados
   acc.ingresos += m.ingresos
   return acc
 }
@@ -398,7 +404,8 @@ function pintarKpis () {
     { etiqueta: 'Sesiones', cifra: num(acc.sesiones), pie: delta(acc.sesiones, prev.sesiones) },
     { etiqueta: 'Duración media', cifra: duracion(duracionMedia(acc)), pie: 'minutos por sesión' },
     { etiqueta: 'Conversión', cifra: pct(conversion(acc)), pie: num(acc.conversiones) + ' conversiones en GA4' },
-    { etiqueta: 'Deals ganados', cifra: dec(acc.deals), pie: pieDeals(meses, prev.deals, acc.deals) },
+    { etiqueta: 'Deals nuevos', cifra: num(acc.dealsNuevos), pie: pieDeals(meses, prev.dealsNuevos, acc.dealsNuevos) },
+    { etiqueta: 'Deals ganados', cifra: num(acc.dealsGanados), pie: pieDeals(meses, prev.dealsGanados, acc.dealsGanados) },
     { etiqueta: 'Ingresos', cifra: euro(acc.ingresos), pie: pieDeals(meses, prev.ingresos, acc.ingresos) }
   ]
 
@@ -420,23 +427,29 @@ function pintarSecciones () {
     const ids = D.paginas.paginas.filter((p) => p.seccion === s.id).map((p) => p.id)
     const porMes = meses.map((m) => ids.flatMap((id) => registrosDe(id, [m], estado.idioma)).reduce(sumar, VACIO()))
     const total = porMes.reduce((a, b) => {
-      a.usuarios += b.usuarios; a.deals += b.deals; a.ingresos += b.ingresos
+      a.usuarios += b.usuarios; a.ingresos += b.ingresos
+      a.dealsNuevos += b.dealsNuevos; a.dealsGanados += b.dealsGanados
       a.sesiones += b.sesiones; a.conversiones += b.conversiones
       return a
-    }, { usuarios: 0, deals: 0, ingresos: 0, sesiones: 0, conversiones: 0 })
+    }, { usuarios: 0, dealsNuevos: 0, dealsGanados: 0, ingresos: 0, sesiones: 0, conversiones: 0 })
+
+    // Tres gráficos, no uno con tres series: los deals nuevos son veinte veces
+    // más que los ganados, así que en el mismo eje la línea de ganados sería
+    // una raya pegada al cero.
+    const mesesConDeals = meses.filter((m) => MESES_DEALS.has(m))
+    const serieDeals = (clave) => mesesConDeals.map((m) => porMes[meses.indexOf(m)][clave])
 
     const grUsuarios = grLinea({
       etiquetas: meses, etiquetaX: mesCorto, titulo: 'Usuarios de ' + s.nombre,
       series: [{ nombre: 'Usuarios', color: COLOR.usuarios, valores: porMes.map((m) => m.usuarios) }]
     })
-    const mesesConDeals = meses.filter((m) => MESES_DEALS.has(m))
-    const grDeals = grLinea({
-      etiquetas: mesesConDeals, etiquetaX: mesCorto, titulo: 'Deals de ' + s.nombre, formato: dec,
-      series: [{
-        nombre: 'Deals',
-        color: COLOR.deals,
-        valores: mesesConDeals.map((m) => porMes[meses.indexOf(m)].deals)
-      }]
+    const grNuevos = grLinea({
+      etiquetas: mesesConDeals, etiquetaX: mesCorto, titulo: 'Deals nuevos de ' + s.nombre,
+      series: [{ nombre: 'Deals nuevos', color: COLOR.dealsNuevos, valores: serieDeals('dealsNuevos') }]
+    })
+    const grGanados = grLinea({
+      etiquetas: mesesConDeals, etiquetaX: mesCorto, titulo: 'Deals ganados de ' + s.nombre,
+      series: [{ nombre: 'Deals ganados', color: COLOR.deals, valores: serieDeals('dealsGanados') }]
     })
 
     return '<article class="tarjeta tarjeta-seccion">' +
@@ -448,11 +461,13 @@ function pintarSecciones () {
       '<div class="tarjeta-seccion__cifras">' +
         minicifra('Usuarios', num(total.usuarios)) +
         minicifra('Conversión', pct(total.sesiones ? total.conversiones / total.sesiones : 0)) +
-        minicifra('Deals', dec(total.deals)) +
+        minicifra('Deals nuevos', num(total.dealsNuevos)) +
+        minicifra('Ganados', num(total.dealsGanados)) +
         minicifra('Ingresos', euro(total.ingresos)) +
       '</div>' +
       '<div>' + leyenda([{ nombre: 'Usuarios', color: COLOR.usuarios }]) + grUsuarios + '</div>' +
-      '<div>' + leyenda([{ nombre: 'Deals ganados', color: COLOR.deals }]) + grDeals + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Deals nuevos', color: COLOR.dealsNuevos }]) + grNuevos + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Deals ganados', color: COLOR.deals }]) + grGanados + '</div>' +
       '</article>'
   }).join('')
 }
@@ -507,7 +522,8 @@ const COLUMNAS = [
   { campo: 'sesiones', etiqueta: 'Sesiones', formato: num },
   { campo: 'duracion', etiqueta: 'Duración', formato: duracion },
   { campo: 'conversionPct', etiqueta: 'Conversión', formato: pct },
-  { campo: 'deals', etiqueta: 'Deals', formato: dec },
+  { campo: 'dealsNuevos', etiqueta: 'Deals nuevos', formato: num },
+  { campo: 'dealsGanados', etiqueta: 'Deals ganados', formato: num },
   { campo: 'ingresos', etiqueta: 'Ingresos', formato: euro }
 ]
 
@@ -586,14 +602,17 @@ function detalleDe (p) {
     hito
   })
   const mesesConDeals = meses.filter((m) => MESES_DEALS.has(m))
-  const grDeals = grLinea({
-    etiquetas: mesesConDeals, etiquetaX: mesCorto, titulo: 'Deals de ' + p.titulo, formato: dec,
-    series: [{
-      nombre: 'Deals',
-      color: COLOR.deals,
-      valores: mesesConDeals.map((m) => porMes[meses.indexOf(m)].deals)
-    }],
-    hito: hito && hitoEnMeses(mesesConDeals, ref.fecha, ref.motivo)
+  const hitoDeals = hito && hitoEnMeses(mesesConDeals, ref.fecha, ref.motivo)
+  const serieDeals = (clave) => mesesConDeals.map((m) => porMes[meses.indexOf(m)][clave])
+  const grNuevos = grLinea({
+    etiquetas: mesesConDeals, etiquetaX: mesCorto, titulo: 'Deals nuevos de ' + p.titulo,
+    series: [{ nombre: 'Deals nuevos', color: COLOR.dealsNuevos, valores: serieDeals('dealsNuevos') }],
+    hito: hitoDeals
+  })
+  const grGanados = grLinea({
+    etiquetas: mesesConDeals, etiquetaX: mesCorto, titulo: 'Deals ganados de ' + p.titulo,
+    series: [{ nombre: 'Deals ganados', color: COLOR.deals, valores: serieDeals('dealsGanados') }],
+    hito: hitoDeals
   })
 
   const porIdioma = D.paginas.idiomas.map((l) => {
@@ -608,7 +627,8 @@ function detalleDe (p) {
   return '<tr class="detalle"><td colspan="' + (COLUMNAS.length + 1) + '"><div class="detalle__caja">' +
     '<div class="detalle__rejilla">' +
       '<div>' + leyenda([{ nombre: 'Usuarios por mes', color: COLOR.usuarios }]) + grUsuarios + '</div>' +
-      '<div>' + leyenda([{ nombre: 'Deals ganados por mes', color: COLOR.deals }]) + grDeals + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Deals nuevos por mes', color: COLOR.dealsNuevos }]) + grNuevos + '</div>' +
+      '<div>' + leyenda([{ nombre: 'Deals ganados por mes', color: COLOR.deals }]) + grGanados + '</div>' +
       '<div>' + leyenda([{ nombre: 'Usuarios por idioma', color: COLOR.usuarios }]) +
         grBarras(porIdioma, { color: COLOR.usuarios }) + '</div>' +
     '</div>' +
@@ -805,7 +825,8 @@ function tarjetaCambio (p, serie, diarias) {
           lineaComparativa('Conversiones', antes.conversiones, despues.conversiones, dec) +
           lineaComparativa('Conversión', convAntes, convDespues, pct) +
           (dineroFiable
-            ? lineaComparativa('Deals ganados', eurAntes.deals, eurDespues.deals, num) +
+            ? lineaComparativa('Deals nuevos', eurAntes.nuevos, eurDespues.nuevos, num) +
+              lineaComparativa('Deals ganados', eurAntes.ganados, eurDespues.ganados, num) +
               lineaComparativa('Ingresos', eurAntes.ingresos, eurDespues.ingresos, euro)
             : '') +
         '</div>' +
@@ -834,7 +855,8 @@ function tarjetaCambio (p, serie, diarias) {
       '<p class="acumulado__titulo">Desde ' + escapar(ref.desde) +
       (acumulado.recortado ? ', contando desde ' + escapar(fechaLarga(acumulado.desdeReal)) : '') + '</p>' +
       '<div class="acumulado__cifras">' +
-        minicifra('Deals ganados', num(acumulado.deals)) +
+        minicifra('Deals nuevos', num(acumulado.nuevos)) +
+        minicifra('Deals ganados', num(acumulado.ganados)) +
         minicifra('Ingresos', euro(acumulado.ingresos)) +
       '</div>' +
       (acumulado.recortado
@@ -1068,13 +1090,19 @@ function avisar (boton, texto) {
 
 async function descargarCsv (boton) {
   const filas = filasTabla()
-  const cabecera = ['pagina', 'url', 'seccion', 'rediseno', 'usuarios', 'sesiones', 'duracion_seg', 'conversiones', 'conversion_pct', 'deals_ganados', 'ingresos_confirmados']
-  const cuerpo = filas.map((f) => [
-    f.pagina.titulo, f.pagina.urls.es, f.pagina.seccion, f.pagina.rediseno || '',
-    Math.round(f.usuarios), Math.round(f.sesiones), Math.round(f.duracion),
-    Math.round(f.conversiones), (f.conversionPct * 100).toFixed(2),
-    f.deals.toFixed(2), Math.round(f.ingresos)
-  ])
+  const cabecera = ['pagina', 'url', 'seccion', 'fecha_cambio', 'motivo_cambio',
+    'usuarios', 'sesiones', 'duracion_seg', 'conversiones', 'conversion_pct',
+    'deals_nuevos', 'deals_ganados', 'ingresos']
+  const cuerpo = filas.map((f) => {
+    const ref = referenciaDe(f.pagina)
+    return [
+      f.pagina.titulo, f.pagina.urls.es, f.pagina.seccion,
+      ref ? ref.fecha : '', ref ? ref.motivo : '',
+      Math.round(f.usuarios), Math.round(f.sesiones), Math.round(f.duracion),
+      Math.round(f.conversiones), (f.conversionPct * 100).toFixed(2),
+      f.dealsNuevos, f.dealsGanados, Math.round(f.ingresos)
+    ]
+  })
   const csv = [cabecera, ...cuerpo]
     .map((f) => f.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(';'))
     .join('\r\n')

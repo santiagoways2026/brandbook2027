@@ -32,12 +32,18 @@ de la fecha.
 
 ## Las tres pestañas
 
-**Resumen** · los totales del filtro activo, cada sección con su evolución de
-usuarios y de deals, y el reparto por idioma y por dispositivo.
+**Resumen** · los totales del filtro activo y, por sección, tres gráficos
+apilados: usuarios, deals nuevos y deals ganados. Van en tres y no en uno porque
+los deals nuevos son unas veinte veces más que los ganados, así que compartiendo
+eje la línea de ganados sería una raya pegada al cero. Debajo, el reparto por
+idioma y por dispositivo.
 
-**Páginas** · la tabla. Ordena por cualquier columna y el triángulo de cada fila
-despliega su evolución mes a mes, su reparto por idioma y los enlaces a sus cinco
-versiones. Hay botón de descarga en CSV.
+**Páginas** · la tabla. Deals nuevos y deals ganados van en columnas separadas:
+lo primero es lo que la página levanta, lo segundo lo que acaba cerrándose, y la
+diferencia entre las dos es lo que de verdad se discute en una reunión. Ordena
+por cualquier columna, y el triángulo de cada fila despliega su evolución mes a
+mes, su reparto por idioma y los enlaces a sus cinco versiones. Hay botón de
+descarga en CSV, con las mismas columnas más la fecha de cambio de cada página.
 
 **Antes y después** · para cada página que cambió en una fecha concreta, dos
 ventanas del mismo largo a cada lado de esa fecha. Las distributivas se miden

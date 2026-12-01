@@ -103,7 +103,13 @@ for (const [seccion, urls] of Object.entries(base.autoria)) {
   for (const u of urls) autoria.set(limpia(u), seccion)
 }
 
+// Comerciales declaradas a mano: las que no cuelgan de un hub de camino y por
+// la ruta pasarian por otra cosa. Camino Ingles, Finisterre y bicicleta venden
+// directamente, no reparten trafico hacia otras.
+const comercialesFijas = new Set((base.comerciales || []).map(limpia))
+
 const esComercial = (u) => {
+  if (comercialesFijas.has(u)) return true
   const ruta = sinDominio(u)
   return (ruta.startsWith('/es/camino-de-santiago/') || ruta.startsWith('/es/camino-primitivo/')) &&
     !distributivas.has(u)

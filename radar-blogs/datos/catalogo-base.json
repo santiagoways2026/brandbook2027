@@ -77,12 +77,13 @@
     { "url": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/", "titulo": "Camino Portugues", "rediseno": "2026-11-17" },
     { "url": "https://santiagoways.com/es/camino-de-santiago/camino-portugues-por-la-costa/", "titulo": "Camino Portugues por la costa", "rediseno": "2026-11-24" },
     { "url": "https://santiagoways.com/es/camino-de-santiago/camino-del-norte/", "titulo": "Camino del Norte", "rediseno": "2026-11-26" },
-    { "url": "https://santiagoways.com/es/camino-primitivo/", "titulo": "Camino Primitivo", "rediseno": "2026-11-30" },
-    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-ingles/", "titulo": "Camino Ingles" },
-    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-lebaniego/", "titulo": "Camino Lebaniego" },
-    { "url": "https://santiagoways.com/es/camino-de-santiago/via-francigena/", "titulo": "Via Francigena" },
-    { "url": "https://santiagoways.com/es/camino-de-santiago-a-finisterre/", "titulo": "Camino a Finisterre" },
-    { "url": "https://santiagoways.com/es/en-bicicleta/", "titulo": "En bicicleta" }
+    { "url": "https://santiagoways.com/es/camino-primitivo/", "titulo": "Camino Primitivo", "rediseno": "2026-11-30" }
+  ],
+  "_notaDistributivas": "Camino Ingles, Camino a Finisterre y En bicicleta no estan aqui: son comerciales, no hubs. Estan en la lista de abajo.",
+  "comerciales": [
+    "https://santiagoways.com/es/camino-de-santiago/camino-ingles/",
+    "https://santiagoways.com/es/camino-de-santiago-a-finisterre/",
+    "https://santiagoways.com/es/en-bicicleta/"
   ],
   "fechasCuracion": {
     "_comentario": "Normalmente vacio. La fecha de curacion sale sola del article:published_time de cada post, porque al republicar un post curado se le pone fecha nueva. Si algun dia un post se cura sin tocar esa fecha, se fija aqui: \"id-del-post\": \"AAAA-MM-DD\". Lo que se ponga aqui manda sobre lo detectado.",
@@ -93,8 +94,11 @@
     "opiniones": "La fecha de curacion esta puesta a mano: la pagina dice 23 de octubre, pero la curacion fue el 18 de agosto.",
     "apostol-santiago-el-mayor": "La fecha de curacion esta puesta a mano: la pagina dice 16 de febrero, pero la curacion fue el 26 de mayo."
   },
+  "_notaExcluir": "Fuera del radar por completo. El Camino Lebaniego y la Via Francigena no se venden, asi que su trafico no dice nada que haya que seguir aqui.",
   "excluir": [
     "https://santiagoways.com/es/checkout/",
-    "https://santiagoways.com/es/blog/"
+    "https://santiagoways.com/es/blog/",
+    "https://santiagoways.com/es/camino-de-santiago/camino-lebaniego/",
+    "https://santiagoways.com/es/camino-de-santiago/via-francigena/"
   ]
 }

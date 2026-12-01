@@ -307,10 +307,20 @@ function registrosDesdeCambio (idPagina, meses, idioma) {
   return meses ? salida.filter((r) => meses.includes(r.mes)) : salida
 }
 
+// «blogs» no es una sección del catálogo: es el atajo para ver los tres grupos
+// de blog juntos, que es como se mira casi siempre.
+const TODOS_LOS_BLOGS = 'blogs'
+
+function seccionEncaja (idSeccion) {
+  if (estado.seccion === 'todas') return true
+  if (estado.seccion === TODOS_LOS_BLOGS) return idSeccion.startsWith('blogs')
+  return idSeccion === estado.seccion
+}
+
 function paginasFiltradas () {
   const busca = estado.buscar.trim().toLowerCase()
   return D.paginas.paginas.filter((p) => {
-    if (estado.seccion !== 'todas' && p.seccion !== estado.seccion) return false
+    if (!seccionEncaja(p.seccion)) return false
     // En este modo solo caben las páginas que tienen una fecha desde la que medir.
     if (modoDesdeCambio() && !(referenciaDe(p) && DIARIAS.has(p.id))) return false
     if (!busca) return true
@@ -497,9 +507,7 @@ function pintarKpis () {
 
 function pintarSecciones () {
   const meses = mesesDelPeriodo()
-  const secciones = estado.seccion === 'todas'
-    ? D.paginas.secciones
-    : D.paginas.secciones.filter((s) => s.id === estado.seccion)
+  const secciones = D.paginas.secciones.filter((s) => seccionEncaja(s.id))
 
   const rejilla = document.getElementById('rejilla-secciones')
   rejilla.innerHTML = secciones.map((s) => {
@@ -1074,7 +1082,7 @@ function pintarCambios () {
     { id: 'distributivas', nombre: 'Distributivas rediseñadas' },
     { id: 'blogs-justine', nombre: 'Blogs de Justine' },
     { id: 'blogs-samuel', nombre: 'Blogs de Samuel' }
-  ].filter((g) => estado.seccion === 'todas' || estado.seccion === g.id)
+  ].filter((g) => seccionEncaja(g.id))
 
   const html = grupos.map((g) => {
     const paginas = D.paginas.paginas
@@ -1381,6 +1389,7 @@ function montarFiltros () {
   const sel = (id) => document.getElementById(id)
 
   sel('f-seccion').innerHTML = '<option value="todas">Todas las secciones</option>' +
+    '<option value="' + TODOS_LOS_BLOGS + '">Todos los blogs</option>' +
     D.paginas.secciones.map((s) => '<option value="' + s.id + '">' + escapar(s.nombre) + '</option>').join('')
 
   sel('f-idioma').innerHTML = '<option value="todos">Todos los idiomas</option>' +

@@ -4,7 +4,7 @@ Seguimiento de qué rinde cada página de santiagoways.com: tráfico de Google
 Analytics y deals ganados de Zoho, cruzados para saber
 cuánto dinero hay detrás de cada blog.
 
-259 páginas, seis secciones, cinco idiomas, mes a mes.
+257 páginas, seis secciones, cinco idiomas, mes a mes.
 
 ```powershell
 python tools/servidor.py
@@ -22,8 +22,10 @@ archivo.
 | Blogs de Samuel | Posts curados o creados por Samuel | 42 |
 | Resto de blogs | El resto del blog, aparte | 156 |
 | News | La sección de actualidad | 13 |
-| Páginas comerciales | Fichas de itinerario: lo que se vende | 30 |
-| Páginas distributivas | Home y hubs de camino | 12 |
+| Páginas comerciales | Fichas de itinerario: lo que se vende | 33 |
+| Páginas distributivas | Home y hubs de camino | 7 |
+
+El Camino Lebaniego y la Vía Francigena no están: no se venden, así que su tráfico no dice nada que seguir aquí. El Camino Inglés, el de Finisterre y el de bicicleta cuentan como comerciales y no como distributivas, porque tienen su propio formulario y cierran ventas: de las doce distributivas originales, eran las únicas tres que lo hacían.
 
 Cinco distributivas se rediseñaron entre octubre y noviembre de 2026. Esas llevan
 además datos **diarios**, porque con datos mensuales no se vería un cambio del
@@ -135,6 +137,10 @@ desde mayo, así que su antes y su después no separan nada limpio.
 
 Arriba, cuatro filtros que afectan a todo: sección, idioma, periodo y búsqueda.
 
+En el de sección, **«Todos los blogs»** junta los tres grupos de blog (Justine,
+Samuel y el resto) sin mezclarlos con comerciales ni distributivas, que es como
+se mira casi siempre. No es una sección del catálogo: es un atajo.
+
 **«Desde el cambio de cada página»**, en el filtro de periodo, es el que contesta
 «¿qué ha producido este trabajo?». Cada página cuenta solo desde su fecha de
 curación o rediseño, no desde enero. Importa más de lo que parece: el primer post
@@ -229,7 +235,7 @@ por script; los deals, importando el export de Zoho.
 index.html  radar.css  radar.js     el panel
 datos/
   catalogo-base.json                lo único que se edita a mano: autoría y rediseños
-  paginas.json                      las 259 páginas con sus 5 URLs y sus fechas · descubrir-urls
+  paginas.json                      las 257 páginas con sus 5 URLs y sus fechas · descubrir-urls
   metricas.json                     GA4 mensual · lo genera ga4.py
   metricas-diarias.json             GA4 diario de las 53 páginas con fecha de cambio · ga4.py
   rankings.json                     Search Console por URL · lo genera gsc.py

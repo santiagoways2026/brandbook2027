@@ -518,9 +518,14 @@ function pintarKpis () {
     { etiqueta: 'Ingresos', cifra: euro(acc.ingresos), pie: pieDeals(meses, prev.ingresos, acc.ingresos) }
   ]
 
+  // Cuanto más larga la cifra, más pequeña: si no, los millones de euros se
+  // salen de la caja.
+  const tamano = (cifra) => cifra.length >= 11 ? ' kpi__cifra--larga'
+    : cifra.length >= 9 ? ' kpi__cifra--media' : ''
+
   document.getElementById('kpis').innerHTML = tarjetas.map((t) =>
     '<div class="kpi"><p class="kpi__etiqueta">' + escapar(t.etiqueta) + '</p>' +
-    '<div class="kpi__cifra">' + escapar(t.cifra) + '</div>' +
+    '<div class="kpi__cifra' + tamano(t.cifra) + '">' + escapar(t.cifra) + '</div>' +
     '<p class="kpi__pie">' + t.pie + '</p></div>').join('')
 }
 

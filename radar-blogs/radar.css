@@ -226,7 +226,7 @@ select.campo__control {
 
 .kpis {
   display: grid; gap: 12px; margin: 0 0 36px;
-  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
 }
 .kpi {
   background: var(--superficie); border: 1px solid var(--linea);
@@ -236,7 +236,12 @@ select.campo__control {
   margin: 0 0 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--tinta-2);
 }
+/* La cifra se encoge cuando es larga. «10.605.148 €» a 29px pide 180 px y la
+   caja da 158: sin esto, los euros se salen. El tamaño lo decide el número de
+   caracteres al pintar, así que una cifra corta no pierde presencia. */
 .kpi__cifra { font-size: 29px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.kpi__cifra--media { font-size: 24px; }
+.kpi__cifra--larga { font-size: 20px; letter-spacing: -0.01em; }
 .kpi__pie { margin: 6px 0 0; font-size: 12px; color: var(--tinta-2); }
 .delta { font-weight: 700; }
 .delta--sube { color: var(--sube); }

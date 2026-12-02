@@ -636,12 +636,13 @@ const estaTrabajada = (p) => !!(referenciaDe(p) || p.trabajada)
 
 // Los tres grupos de blog van juntos: la pregunta es cuánto blog se ha tocado,
 // no cuánto ha tocado cada uno.
+// News no está: es una sección nueva, no hay nada que curar ahí, y una barra
+// a cero que nunca va a moverse solo añade ruido.
 const GRUPOS_PROGRESO = [
-  { nombre: 'Blogs', secciones: ['blogs-justine', 'blogs-samuel', 'blogs-resto'] },
+  { nombre: 'Blogs', secciones: SECCIONES_BLOG },
   { nombre: 'Páginas comerciales', secciones: ['comerciales'] },
   { nombre: 'Páginas distributivas', secciones: ['distributivas'] },
-  { nombre: 'Etapas', secciones: ['etapas'] },
-  { nombre: 'News', secciones: ['news'] }
+  { nombre: 'Etapas', secciones: ['etapas'] }
 ]
 
 function pintarProgreso () {
@@ -672,7 +673,7 @@ function pintarProgreso () {
       '</div>'
   }).join('') + '</div>' +
   '<p class="dato-pie dato-pie--bajo">En total, ' + num(totales.h) + ' de ' + num(totales.t) +
-  ' páginas del radar llevan trabajo encima (' + nf0.format(Math.round((totales.h / totales.t) * 100)) +
+  ' páginas de estos grupos llevan trabajo encima (' + nf0.format(Math.round((totales.h / totales.t) * 100)) +
   ' %). Las comerciales marcadas se trabajaron sin dejar fecha, así que cuentan aquí pero no salen en ' +
   '«Antes y después», donde hace falta saber desde cuándo medir.</p>'
 }

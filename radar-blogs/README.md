@@ -35,14 +35,22 @@ de la fecha.
 
 ## Las tres pestañas
 
-**Resumen** · los KPIs, **cuánto se ha tocado**: por cada grupo, las páginas curadas, creadas o rediseñadas sobre el total. Una página cuenta como trabajada si tiene fecha de curación o rediseño, o si está marcada a mano en `trabajadas` dentro de `catalogo-base.json`, que es el caso de las siete comerciales que se trabajaron sin dejar fecha. Esas cuentan para el progreso pero no salen en «Antes y después», donde hace falta saber desde cuándo medir.
+**Resumen** · los totales del filtro activo y, debajo, **cuánto se ha tocado**:
+por grupo, las páginas curadas, creadas o rediseñadas sobre el total. Salen
+blogs, comerciales, distributivas y etapas; News no, porque es una sección nueva
+y no hay nada que curar ahí.
 
-**Resumen** · los totales del filtro activo y, debajo del progreso, un único
-bloque de evolución con tres gráficos: usuarios, deals nuevos y deals ganados.
-Van en tres y no en uno porque los deals nuevos son unas veinte veces más que
-los ganados, así que compartiendo eje la línea de ganados sería una raya pegada
-al cero. El bloque, y también el reparto por idioma y el de dispositivo, siguen al
-filtro de sección de arriba: no tienen control propio.
+Una página cuenta como trabajada si tiene fecha de curación o rediseño, o si
+está marcada en `trabajadas` dentro de `catalogo-base.json`. Esa lista es para
+las que se trabajaron sin dejar fecha: cuentan en el progreso pero no salen en
+«Antes y después», donde hace falta saber desde cuándo medir. Hoy está vacía,
+porque las seis comerciales trabajadas acabaron teniendo fecha.
+
+Después va un único bloque de **evolución** con tres gráficos: usuarios, deals
+nuevos y deals ganados. Van en tres y no en uno porque los deals nuevos son unas
+veinte veces más que los ganados, así que compartiendo eje la línea de ganados
+sería una raya pegada al cero. Ese bloque, el reparto por idioma y el de
+dispositivo siguen al filtro de sección de arriba: no tienen control propio.
 
 En el desplegable de cada página hay además un bloque **En Google**, con datos de
 Search Console de los últimos 28 días: clics, impresiones, CTR y posición media

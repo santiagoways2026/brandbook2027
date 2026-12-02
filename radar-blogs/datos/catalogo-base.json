@@ -1,0 +1,115 @@
+{
+  "dominio": "https://santiagoways.com",
+  "idiomas": ["es", "en", "de", "it", "pt"],
+  "nombresIdioma": {
+    "es": "Espanol",
+    "en": "Ingles",
+    "de": "Aleman",
+    "it": "Italiano",
+    "pt": "Portugues"
+  },
+  "secciones": [
+    { "id": "blogs-justine", "nombre": "Blogs de Justine", "descripcion": "Posts curados o creados por la nueva copywriter." },
+    { "id": "blogs-samuel", "nombre": "Blogs de Samuel", "descripcion": "Posts curados o creados por Samuel." },
+    { "id": "blogs-resto", "nombre": "Resto de blogs", "descripcion": "El resto del blog: ni curados ni creados en esta tanda." },
+    { "id": "news", "nombre": "News", "descripcion": "La seccion de actualidad de la marca." },
+    { "id": "comerciales", "nombre": "Paginas comerciales", "descripcion": "Fichas de itinerario: lo que se vende." },
+    { "id": "distributivas", "nombre": "Paginas distributivas", "descripcion": "Home y hubs de camino que reparten trafico hacia las comerciales." },
+    { "id": "etapas", "nombre": "Etapas", "descripcion": "Las fichas de cada etapa del camino. No se han tocado todavia." }
+  ],
+  "autoria": {
+    "blogs-justine": [
+      "https://santiagoways.com/es/camino-santiago-diciembre/",
+      "https://santiagoways.com/es/guia-camino-primitivo/",
+      "https://santiagoways.com/es/hacer-el-camino-de-santiago-en-pareja/",
+      "https://santiagoways.com/es/camino-finisterre-etapas/",
+      "https://santiagoways.com/es/camino-santiago-noviembre/",
+      "https://santiagoways.com/es/camino-primitivo-etapas/"
+    ],
+    "blogs-samuel": [
+      "https://santiagoways.com/es/opiniones/",
+      "https://santiagoways.com/es/guia-camino-de-santiago/",
+      "https://santiagoways.com/es/como-llegar-a-tui/",
+      "https://santiagoways.com/es/etapas-camino-del-norte/",
+      "https://santiagoways.com/es/xacobeo/",
+      "https://santiagoways.com/es/guia-camino-santiago-desde-baiona/",
+      "https://santiagoways.com/es/imprescindibles-camino-de-santiago/",
+      "https://santiagoways.com/es/como-llegar-a-sarria/",
+      "https://santiagoways.com/es/credencial-del-peregrino/",
+      "https://santiagoways.com/es/como-ir-pamplona-saint-jean-pied-de-port/",
+      "https://santiagoways.com/es/guia-camino-del-norte/",
+      "https://santiagoways.com/es/etapas-camino-frances-desde-saint-jean-pied-de-port/",
+      "https://santiagoways.com/es/alojamientos-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/transporte-de-mochilas-en-el-camino-de-santiago/",
+      "https://santiagoways.com/es/seguridad-camino-de-santiago/",
+      "https://santiagoways.com/es/etapas-camino-portugues-por-la-costa/",
+      "https://santiagoways.com/es/mejor-epoca-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/guia-camino-portugues-desde-tui/",
+      "https://santiagoways.com/es/camino-de-santiago-solo-o-acompanado/",
+      "https://santiagoways.com/es/etapas-camino-ingles/",
+      "https://santiagoways.com/es/planificar-camino-de-santiago/",
+      "https://santiagoways.com/es/camino-de-santiago-sarria-o-tui/",
+      "https://santiagoways.com/es/dificultad-camino-del-norte/",
+      "https://santiagoways.com/es/etapas-camino-portugues-desde-tui/",
+      "https://santiagoways.com/es/camino-de-santiago-para-principiantes/",
+      "https://santiagoways.com/es/guia-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/coste-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/camino-de-santiago-organizado-o-por-libre/",
+      "https://santiagoways.com/es/que-llevar-camino-de-santiago/",
+      "https://santiagoways.com/es/camino-frances-o-portugues/",
+      "https://santiagoways.com/es/camino-de-santiago-corriendo/",
+      "https://santiagoways.com/es/que-camino-de-santiago-elegir/",
+      "https://santiagoways.com/es/etapas-camino-frances-desde-sarria/",
+      "https://santiagoways.com/es/calzado-camino-de-santiago/",
+      "https://santiagoways.com/es/seniors-camino-de-santiago/",
+      "https://santiagoways.com/es/alojamiento-camino-de-santiago-albergues-hostales-hoteles/",
+      "https://santiagoways.com/es/ropa-camino-santiago/",
+      "https://santiagoways.com/es/camino-santiago-dolor-rodillas/",
+      "https://santiagoways.com/es/camino-de-santiago-mujeres-sola-seguridad/",
+      "https://santiagoways.com/es/apostol-santiago-el-mayor/",
+      "https://santiagoways.com/es/estar-en-forma-camino-de-santiago/",
+      "https://santiagoways.com/es/camino-portugues-central-o-costa/"
+    ]
+  },
+  "distributivas": [
+    { "url": "https://santiagoways.com/es/", "titulo": "Home" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/", "titulo": "Camino de Santiago" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-frances/", "titulo": "Camino Frances", "rediseno": "2026-10-22" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-portugues/", "titulo": "Camino Portugues", "rediseno": "2026-11-17" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-portugues-por-la-costa/", "titulo": "Camino Portugues por la costa", "rediseno": "2026-11-24" },
+    { "url": "https://santiagoways.com/es/camino-de-santiago/camino-del-norte/", "titulo": "Camino del Norte", "rediseno": "2026-11-26" },
+    { "url": "https://santiagoways.com/es/camino-primitivo/", "titulo": "Camino Primitivo", "rediseno": "2026-11-30" }
+  ],
+  "_notaDistributivas": "Camino Ingles, Camino a Finisterre y En bicicleta no estan aqui: son comerciales, no hubs. Estan en la lista de abajo.",
+  "comerciales": [
+    "https://santiagoways.com/es/camino-de-santiago/camino-ingles/",
+    "https://santiagoways.com/es/camino-de-santiago-a-finisterre/",
+    "https://santiagoways.com/es/en-bicicleta/"
+  ],
+  "_notaTrabajadas": "Paginas trabajadas de las que no se sabe la fecha. Cuentan en el contador de progreso del resumen, pero no salen en «Antes y despues» porque no hay desde cuando medir. Las que tienen fecha van en fechasCuracion y no hace falta repetirlas aqui.",
+  "trabajadas": [],
+  "fechasCuracion": {
+    "_comentario": "Normalmente vacio. La fecha de curacion sale sola del article:published_time de cada post, porque al republicar un post curado se le pone fecha nueva. Si algun dia un post se cura sin tocar esa fecha, se fija aqui: \"id-del-post\": \"AAAA-MM-DD\". Lo que se ponga aqui manda sobre lo detectado.",
+    "opiniones": "2026-08-18",
+    "apostol-santiago-el-mayor": "2026-05-26",
+
+    "camino-de-santiago/camino-frances/de-sarria-a-santiago": "2026-10-02",
+    "camino-de-santiago/camino-portugues/oporto-santiago": "2026-10-15",
+    "camino-de-santiago/camino-portugues-por-la-costa/desde-baiona": "2026-10-16",
+    "camino-de-santiago/camino-portugues/tui": "2026-10-23",
+    "camino-de-santiago/camino-frances/st-jean-pied-de-port-a-santiago": "2026-06-23",
+    "camino-de-santiago/camino-frances/leon-a-santiago": "2026-06-23"
+  },
+  "notas": {
+    "opiniones": "La fecha de curacion esta puesta a mano: la pagina dice 23 de octubre, pero la curacion fue el 18 de agosto.",
+    "apostol-santiago-el-mayor": "La fecha de curacion esta puesta a mano: la pagina dice 16 de febrero, pero la curacion fue el 26 de mayo.",
+    "camino-de-santiago/camino-frances/de-sarria-a-santiago": "Se trabajo dos veces: el 23 de junio y el 2 de octubre. Se mide desde la segunda, asi que la ventana de antes incluye el primer trabajo y la comparacion se queda corta."
+  },
+  "_notaExcluir": "Fuera del radar por completo. El Camino Lebaniego y la Via Francigena no se venden, asi que su trafico no dice nada que haya que seguir aqui.",
+  "excluir": [
+    "https://santiagoways.com/es/checkout/",
+    "https://santiagoways.com/es/blog/",
+    "https://santiagoways.com/es/camino-de-santiago/camino-lebaniego/",
+    "https://santiagoways.com/es/camino-de-santiago/via-francigena/"
+  ]
+}

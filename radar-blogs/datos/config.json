@@ -1,0 +1,26 @@
+{
+ "titulo": "Radar de blogs",
+ "anio": 2026,
+ "propiedadGA4": "properties/309135189",
+ "eventoClave": "generate_lead",
+ "modeloIngresos": "prorrateo-wayops",
+ "notaModelo": "GA4 no lleva ecommerce en esta propiedad (totalRevenue = 0). Los deals e ingresos reales de Way Ops se reparten entre las paginas en proporcion a sus eventos generate_lead.",
+ "zoho": {
+  "columnas": {
+   "url": "URL",
+   "stage": "Stage",
+   "importe": "Amount",
+   "fecha": "Created Time"
+  },
+  "stagesGanados": [
+   "Won"
+  ],
+  "desdeMes": "2026-04",
+  "motivoVentana": "El campo URL se anadio al CRM en abril de 2026. Antes no hay nada que atribuir, asi que esos meses no se cuentan en vez de contarse como cero."
+ },
+ "gsc": {
+  "sitio": "https://santiagoways.com/",
+  "dias": 28,
+  "minImpresiones": 50
+ }
+}

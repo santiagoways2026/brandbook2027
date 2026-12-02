@@ -310,6 +310,27 @@ function registrosDesdeCambio (idPagina, meses, idioma) {
 // «blogs» no es una sección del catálogo: es el atajo para ver los tres grupos
 // de blog juntos, que es como se mira casi siempre.
 const TODOS_LOS_BLOGS = 'blogs'
+const SECCIONES_BLOG = ['blogs-justine', 'blogs-samuel', 'blogs-resto']
+
+// Las secciones que cubre un valor de grupo, lo use el filtro de arriba o el
+// selector de un bloque del resumen.
+function seccionesDeGrupo (valor) {
+  if (valor === 'todas') return D.paginas.secciones.map((s) => s.id)
+  if (valor === TODOS_LOS_BLOGS) return SECCIONES_BLOG.slice()
+  return [valor]
+}
+
+function nombreDeGrupo (valor) {
+  if (valor === 'todas') return 'Todas las secciones'
+  if (valor === TODOS_LOS_BLOGS) return 'Todos los blogs'
+  const s = D.paginas.secciones.find((x) => x.id === valor)
+  return s ? s.nombre : valor
+}
+
+function paginasDeGrupo (valor) {
+  const secciones = seccionesDeGrupo(valor)
+  return D.paginas.paginas.filter((p) => secciones.includes(p.seccion))
+}
 
 function seccionEncaja (idSeccion) {
   if (estado.seccion === 'todas') return true
@@ -507,21 +528,12 @@ function pintarKpis () {
 
 function pintarSecciones () {
   const meses = mesesDelPeriodo()
-
-  // Un solo bloque, no uno por sección. Con el filtro en «todas» o en «todos
-  // los blogs» enseña los blogs juntos, que es la pregunta de fondo del radar;
-  // con una sección elegida, esa sección.
-  const grupoBlogs = {
-    nombre: 'Todos los blogs',
-    secciones: ['blogs-justine', 'blogs-samuel', 'blogs-resto']
-  }
-  const elegida = D.paginas.secciones.find((s) => s.id === estado.seccion)
-  const secciones = elegida
-    ? [{ nombre: elegida.nombre, secciones: [elegida.id] }]
-    : [grupoBlogs]
-
-  const titulo = document.getElementById('evolucion-titulo')
-  if (titulo) titulo.textContent = 'Evolución · ' + secciones[0].nombre
+  // Un solo bloque, el de la sección elegida arriba. «Todas las secciones» y
+  // «Todos los blogs» agrupan varias; una sección concreta va sola.
+  const secciones = [{
+    nombre: nombreDeGrupo(estado.seccion),
+    secciones: seccionesDeGrupo(estado.seccion)
+  }]
 
   const caja = document.getElementById('evolucion')
   caja.innerHTML = secciones.map((s) => {
@@ -662,7 +674,7 @@ function pintarProgreso () {
 
 // ── Pintado: repartos ──────────────────────────────────────
 
-function pintarRepartos () {
+function pintarRepartoIdioma () {
   const meses = mesesDelPeriodo()
   const ids = paginasFiltradas().map((p) => p.id)
 
@@ -678,7 +690,9 @@ function pintarRepartos () {
       '<div>' + leyenda([{ nombre: 'Ingresos confirmados', color: COLOR.sesiones }]) +
         grBarras(porIdioma.map((i) => ({ nombre: i.nombre, valor: i.ingresos })), { formato: euro, color: COLOR.sesiones }) + '</div>' +
     '</div>'
+}
 
+function pintarRepartoDispositivo () {
   const caja = document.getElementById('reparto-dispositivo')
   if (modoDesdeCambio()) {
     caja.innerHTML = '<p class="vacio">El reparto por dispositivo sale del dato mensual de GA4, que no se puede ' +
@@ -686,6 +700,8 @@ function pintarRepartos () {
     return
   }
 
+  const meses = mesesDelPeriodo()
+  const ids = paginasFiltradas().map((p) => p.id)
   const acc = ids.flatMap((id) => registrosDe(id, meses, estado.idioma)).reduce(sumar, VACIO())
   const dispositivos = [
     { nombre: 'Móvil', valor: acc.movil, color: COLOR.dispositivo[0] },
@@ -1663,7 +1679,13 @@ function montarGlobo () {
 // ── Pintado general ────────────────────────────────────────
 
 function pintar () {
-  if (estado.vista === 'resumen') { pintarKpis(); pintarSecciones(); pintarProgreso(); pintarRepartos() }
+  if (estado.vista === 'resumen') {
+    pintarKpis()
+    pintarProgreso()
+    pintarSecciones()
+    pintarRepartoIdioma()
+    pintarRepartoDispositivo()
+  }
   else if (estado.vista === 'paginas') pintarTabla()
   else pintarCambios()
 }

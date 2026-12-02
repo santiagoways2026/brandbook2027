@@ -41,9 +41,8 @@ de la fecha.
 bloque de evolución con tres gráficos: usuarios, deals nuevos y deals ganados.
 Van en tres y no en uno porque los deals nuevos son unas veinte veces más que
 los ganados, así que compartiendo eje la línea de ganados sería una raya pegada
-al cero. Con el filtro de sección en «todas» el bloque enseña los blogs juntos,
-que es la pregunta de fondo del radar; con una sección elegida, esa sección.
-Debajo, el reparto por idioma y por dispositivo.
+al cero. El bloque, y también el reparto por idioma y el de dispositivo, siguen al
+filtro de sección de arriba: no tienen control propio.
 
 En el desplegable de cada página hay además un bloque **En Google**, con datos de
 Search Console de los últimos 28 días: clics, impresiones, CTR y posición media

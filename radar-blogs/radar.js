@@ -507,12 +507,26 @@ function pintarKpis () {
 
 function pintarSecciones () {
   const meses = mesesDelPeriodo()
-  const secciones = D.paginas.secciones.filter((s) => seccionEncaja(s.id))
 
-  const rejilla = document.getElementById('rejilla-secciones')
-  rejilla.innerHTML = secciones.map((s) => {
+  // Un solo bloque, no uno por sección. Con el filtro en «todas» o en «todos
+  // los blogs» enseña los blogs juntos, que es la pregunta de fondo del radar;
+  // con una sección elegida, esa sección.
+  const grupoBlogs = {
+    nombre: 'Todos los blogs',
+    secciones: ['blogs-justine', 'blogs-samuel', 'blogs-resto']
+  }
+  const elegida = D.paginas.secciones.find((s) => s.id === estado.seccion)
+  const secciones = elegida
+    ? [{ nombre: elegida.nombre, secciones: [elegida.id] }]
+    : [grupoBlogs]
+
+  const titulo = document.getElementById('evolucion-titulo')
+  if (titulo) titulo.textContent = 'Evolución · ' + secciones[0].nombre
+
+  const caja = document.getElementById('evolucion')
+  caja.innerHTML = secciones.map((s) => {
     const ids = D.paginas.paginas
-      .filter((p) => p.seccion === s.id &&
+      .filter((p) => s.secciones.includes(p.seccion) &&
         (!modoDesdeCambio() || (referenciaDe(p) && DIARIAS.has(p.id))))
       .map((p) => p.id)
     if (!ids.length) return ''
@@ -548,8 +562,7 @@ function pintarSecciones () {
         '<span class="tarjeta-seccion__nombre">' + escapar(s.nombre) + '</span>' +
         '<span class="dato-pie">' + ids.length + ' páginas</span>' +
       '</div>' +
-      '<p class="dato-pie">' + escapar(s.descripcion) + '</p>' +
-      avisoDeFechas(s.id) +
+      avisoDeFechas(s.secciones) +
       '<div class="tarjeta-seccion__cifras">' +
         minicifra('Usuarios', num(total.usuarios)) +
         minicifra('Conversión', pct(total.sesiones ? total.conversiones / total.sesiones : 0)) +
@@ -557,9 +570,13 @@ function pintarSecciones () {
         minicifra('Ganados', num(total.dealsGanados)) +
         minicifra('Ingresos', euro(total.ingresos)) +
       '</div>' +
-      '<div>' + leyenda([{ nombre: 'Usuarios', color: COLOR.usuarios }]) + grUsuarios + '</div>' +
-      '<div>' + leyenda([{ nombre: 'Deals nuevos', color: COLOR.dealsNuevos }]) + grNuevos + '</div>' +
-      '<div>' + leyenda([{ nombre: 'Deals ganados', color: COLOR.deals }]) + grGanados + '</div>' +
+      // Ahora es una sola tarjeta a todo lo ancho, así que los tres gráficos
+      // caben en fila en pantalla grande y se apilan en móvil.
+      '<div class="detalle__rejilla">' +
+        '<div>' + leyenda([{ nombre: 'Usuarios', color: COLOR.usuarios }]) + grUsuarios + '</div>' +
+        '<div>' + leyenda([{ nombre: 'Deals nuevos', color: COLOR.dealsNuevos }]) + grNuevos + '</div>' +
+        '<div>' + leyenda([{ nombre: 'Deals ganados', color: COLOR.deals }]) + grGanados + '</div>' +
+      '</div>' +
       '</article>'
   }).join('')
 }
@@ -567,9 +584,10 @@ function pintarSecciones () {
 // Una sección cuyas páginas tienen fecha de cambio no se puede leer sin saber
 // cuándo empezó el trabajo: si el primer post de alguien es de octubre, los
 // meses anteriores del gráfico no son suyos.
-function avisoDeFechas (idSeccion) {
+function avisoDeFechas (idsSeccion) {
+  const ids = [].concat(idsSeccion)
   const fechas = D.paginas.paginas
-    .filter((p) => p.seccion === idSeccion)
+    .filter((p) => ids.includes(p.seccion))
     .map((p) => referenciaDe(p))
     .filter(Boolean)
     .map((r) => r.fecha)
@@ -1089,6 +1107,11 @@ function referenciaDe (p) {
     const fecha = p.curacion || p.publicado
     if (fecha) return { fecha, motivo: 'curación', verbo: 'Publicada', desde: 'la curación' }
   }
+  // Una fecha puesta a mano en cualquier otra sección: comerciales que se han
+  // actualizado, por ejemplo. Ahí «curación» no es la palabra.
+  if (p.curacion) {
+    return { fecha: p.curacion, motivo: 'actualización', verbo: 'Actualizada', desde: 'la actualización' }
+  }
   return null
 }
 
@@ -1130,6 +1153,7 @@ function pintarCambios () {
 
   const grupos = [
     { id: 'distributivas', nombre: 'Distributivas rediseñadas' },
+    { id: 'comerciales', nombre: 'Comerciales actualizadas' },
     { id: 'blogs-justine', nombre: 'Blogs de Justine' },
     { id: 'blogs-samuel', nombre: 'Blogs de Samuel' }
   ].filter((g) => seccionEncaja(g.id))

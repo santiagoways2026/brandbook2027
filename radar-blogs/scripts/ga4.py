@@ -256,7 +256,9 @@ SECCIONES_DIARIAS = ("blogs-justine", "blogs-samuel")
 
 
 def lleva_diario(p):
-    return bool(p.get("rediseno")) or p["seccion"] in SECCIONES_DIARIAS
+    # Rediseños, posts curados y cualquier página con fecha puesta a mano: son
+    # las que pueden tener un antes y un después que comparar.
+    return bool(p.get("rediseno")) or bool(p.get("curacion")) or p["seccion"] in SECCIONES_DIARIAS
 
 
 def en_trozos(lista, n):

@@ -86,24 +86,24 @@
     "https://santiagoways.com/es/camino-de-santiago-a-finisterre/",
     "https://santiagoways.com/es/en-bicicleta/"
   ],
-  "_notaTrabajadas": "Paginas que se han trabajado pero no tienen fecha registrada, para el contador de progreso del resumen. Las que llevan fecha de curacion o rediseno ya cuentan solas y no hace falta repetirlas aqui.",
-  "trabajadas": [
-    "https://santiagoways.com/es/camino-de-santiago/camino-frances/de-sarria-a-santiago/",
-    "https://santiagoways.com/es/camino-de-santiago/camino-portugues/tui/",
-    "https://santiagoways.com/es/camino-de-santiago/camino-portugues-por-la-costa/desde-baiona/",
-    "https://santiagoways.com/es/camino-de-santiago/camino-frances/st-jean-pied-de-port-a-santiago/",
-    "https://santiagoways.com/es/camino-de-santiago/camino-frances/leon-a-santiago/",
-    "https://santiagoways.com/es/camino-de-santiago/camino-frances/ponferrada-a-santiago/",
-    "https://santiagoways.com/es/camino-de-santiago/camino-portugues/oporto-santiago/"
-  ],
+  "_notaTrabajadas": "Paginas trabajadas de las que no se sabe la fecha. Cuentan en el contador de progreso del resumen, pero no salen en «Antes y despues» porque no hay desde cuando medir. Las que tienen fecha van en fechasCuracion y no hace falta repetirlas aqui.",
+  "trabajadas": [],
   "fechasCuracion": {
     "_comentario": "Normalmente vacio. La fecha de curacion sale sola del article:published_time de cada post, porque al republicar un post curado se le pone fecha nueva. Si algun dia un post se cura sin tocar esa fecha, se fija aqui: \"id-del-post\": \"AAAA-MM-DD\". Lo que se ponga aqui manda sobre lo detectado.",
     "opiniones": "2026-08-18",
-    "apostol-santiago-el-mayor": "2026-05-26"
+    "apostol-santiago-el-mayor": "2026-05-26",
+
+    "camino-de-santiago/camino-frances/de-sarria-a-santiago": "2026-10-02",
+    "camino-de-santiago/camino-portugues/oporto-santiago": "2026-10-15",
+    "camino-de-santiago/camino-portugues-por-la-costa/desde-baiona": "2026-10-16",
+    "camino-de-santiago/camino-portugues/tui": "2026-10-23",
+    "camino-de-santiago/camino-frances/st-jean-pied-de-port-a-santiago": "2026-06-23",
+    "camino-de-santiago/camino-frances/leon-a-santiago": "2026-06-23"
   },
   "notas": {
     "opiniones": "La fecha de curacion esta puesta a mano: la pagina dice 23 de octubre, pero la curacion fue el 18 de agosto.",
-    "apostol-santiago-el-mayor": "La fecha de curacion esta puesta a mano: la pagina dice 16 de febrero, pero la curacion fue el 26 de mayo."
+    "apostol-santiago-el-mayor": "La fecha de curacion esta puesta a mano: la pagina dice 16 de febrero, pero la curacion fue el 26 de mayo.",
+    "camino-de-santiago/camino-frances/de-sarria-a-santiago": "Se trabajo dos veces: el 23 de junio y el 2 de octubre. Se mide desde la segunda, asi que la ventana de antes incluye el primer trabajo y la comparacion se queda corta."
   },
   "_notaExcluir": "Fuera del radar por completo. El Camino Lebaniego y la Via Francigena no se venden, asi que su trafico no dice nada que haya que seguir aqui.",
   "excluir": [

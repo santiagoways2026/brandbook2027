@@ -3265,7 +3265,8 @@
    "titulo": "Camino Francés desde Sarria",
    "publicado": "2026-10-02",
    "actualizado": "2026-11-27",
-   "trabajada": true
+   "curacion": "2026-10-02",
+   "nota": "Se trabajo dos veces: el 23 de junio y el 2 de octubre. Se mide desde la segunda, asi que la ventana de antes incluye el primer trabajo y la comparacion se queda corta."
   },
   {
    "id": "camino-de-santiago/camino-frances/leon",
@@ -3294,7 +3295,7 @@
    "titulo": "Camino de Santiago desde León",
    "publicado": "2026-06-01",
    "actualizado": "2026-11-30",
-   "trabajada": true
+   "curacion": "2026-06-23"
   },
   {
    "id": "camino-de-santiago/camino-frances/logrono",
@@ -3350,8 +3351,7 @@
    },
    "titulo": "Camino de Santiago desde Ponferrada",
    "publicado": "2026-06-01",
-   "actualizado": "2026-12-01",
-   "trabajada": true
+   "actualizado": "2026-12-01"
   },
   {
    "id": "camino-de-santiago/camino-frances/sahagun",
@@ -3394,7 +3394,7 @@
    "titulo": "Camino de Santiago desde Saint-Jean-Pied-de-Port",
    "publicado": "2026-04-22",
    "actualizado": "2026-11-27",
-   "trabajada": true
+   "curacion": "2026-06-23"
   },
   {
    "id": "camino-de-santiago/camino-ingles",
@@ -3423,7 +3423,7 @@
    "titulo": "Camino Portugués por la Costa desde Baiona",
    "publicado": "2026-10-16",
    "actualizado": "2026-11-05",
-   "trabajada": true
+   "curacion": "2026-10-16"
   },
   {
    "id": "camino-de-santiago/camino-portugues-por-la-costa/desde-oporto-por-la-costa",
@@ -3494,7 +3494,7 @@
    "titulo": "Camino de Santiago desde Oporto",
    "publicado": "2026-10-15",
    "actualizado": "2026-11-26",
-   "trabajada": true
+   "curacion": "2026-10-15"
   },
   {
    "id": "camino-de-santiago/camino-portugues/santarem",
@@ -3523,7 +3523,7 @@
    "titulo": "Camino Portugués desde Tui",
    "publicado": "2026-10-23",
    "actualizado": "2026-11-23",
-   "trabajada": true
+   "curacion": "2026-10-23"
   },
   {
    "id": "camino-primitivo/camino-de-santiago-desde-lugo",

@@ -245,7 +245,6 @@ select.campo__control {
 
 /* ── Rejilla de secciones ───────────────────────────────── */
 
-.rejilla-secciones { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
 .tarjeta-seccion { display: flex; flex-direction: column; gap: 10px; }
 .tarjeta-seccion__alto { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .tarjeta-seccion__nombre { font-size: 15px; font-weight: 700; }

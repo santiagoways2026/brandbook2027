@@ -21,6 +21,12 @@ const SIN_RESTO = process.argv.includes('--sin-resto')
 const base = JSON.parse(await readFile(join(DATOS, 'catalogo-base.json'), 'utf8'))
 const { dominio, idiomas } = base
 
+// Normalizadores. Van aqui arriba porque aplicaCorrecciones los usa y el modo
+// --solo-correcciones se ejecuta antes de llegar al resto del archivo.
+const limpia = (u) => u.replace(/\/+$/, '') + '/'
+const sinDominio = (u) => limpia(u).slice(dominio.length)
+const idDe = (u) => sinDominio(u).replace(/^\/es\//, '').replace(/\/$/, '') || 'home'
+
 // Aplica las fechas de curacion y las notas escritas a mano sobre una lista de
 // paginas ya construida. Se usa en la pasada completa y, con
 // --solo-correcciones, sobre el paginas.json que ya existe.
@@ -61,9 +67,6 @@ if (process.argv.includes('--solo-correcciones')) {
   process.exit(0)
 }
 
-const limpia = (u) => u.replace(/\/+$/, '') + '/'
-const sinDominio = (u) => limpia(u).slice(dominio.length)
-const idDe = (u) => sinDominio(u).replace(/^\/es\//, '').replace(/\/$/, '') || 'home'
 
 async function texto (url) {
   for (let intento = 0; intento < 3; intento++) {

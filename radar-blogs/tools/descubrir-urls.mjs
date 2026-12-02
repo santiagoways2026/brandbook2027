@@ -27,14 +27,19 @@ const { dominio, idiomas } = base
 function aplicaCorrecciones (paginas) {
   const fijadas = base.fechasCuracion || {}
   const notas = base.notas || {}
+  const trabajadas = new Set((base.trabajadas || []).map(limpia).map(idDe))
   let fechas = 0
   let conNota = 0
+  let marcadas = 0
   for (const p of paginas) {
     const fijada = fijadas[p.id]
     if (fijada && /^\d{4}-\d{2}-\d{2}$/.test(fijada)) { p.curacion = fijada; fechas++ } else delete p.curacion
     if (notas[p.id]) { p.nota = notas[p.id]; conNota++ } else delete p.nota
+    // Trabajada sin fecha: cuenta para el progreso, pero no da pie a una
+    // comparativa de antes y después porque no se sabe desde cuándo medir.
+    if (trabajadas.has(p.id)) { p.trabajada = true; marcadas++ } else delete p.trabajada
   }
-  return { fechas, conNota }
+  return { fechas, conNota, marcadas }
 }
 
 // --solo-correcciones: releer catalogo-base.json y volcar sus fechas y notas en
@@ -108,6 +113,10 @@ for (const [seccion, urls] of Object.entries(base.autoria)) {
 // directamente, no reparten trafico hacia otras.
 const comercialesFijas = new Set((base.comerciales || []).map(limpia))
 
+// Fichas de etapa: /es/etapa-sarria-portomarin/ y parientes. Son páginas, no
+// posts, así que no se confunden con los blogs de Samuel que empiezan igual.
+const esEtapa = (u) => /^\/es\/etapas?[-/]/.test(sinDominio(u))
+
 const esComercial = (u) => {
   if (comercialesFijas.has(u)) return true
   const ruta = sinDominio(u)
@@ -126,6 +135,9 @@ for (const [url, d] of distributivas) anade(url, 'distributivas', { titulo: d.ti
 for (const u of newsEs) anade(u, 'news')
 for (const u of paginasEs) if (esComercial(u)) anade(u, 'comerciales')
 for (const [url, seccion] of autoria) anade(url, seccion)
+// Las etapas van despues de autoria: hay posts del blog que se llaman
+// «etapas-camino-...» y son de Samuel, no fichas de etapa.
+for (const u of paginasEs) if (esEtapa(u)) anade(u, 'etapas')
 for (const u of postsEs) if (!catalogo.has(u) && !SIN_RESTO) anade(u, 'blogs-resto')
 
 // Las de autoria que viven en page-sitemap y no en post-sitemap (ej. /es/opiniones/)

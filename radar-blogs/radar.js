@@ -592,6 +592,56 @@ const minicifra = (etiqueta, valor) =>
   '<div class="minicifra"><div class="minicifra__etiqueta">' + escapar(etiqueta) + '</div>' +
   '<div class="minicifra__valor">' + escapar(valor) + '</div></div>'
 
+// ── Pintado: cuánto se ha tocado ───────────────────────────
+// Una página cuenta como trabajada si tiene fecha de curación o rediseño, o si
+// está marcada a mano en catalogo-base.json para las que se tocaron sin dejar
+// fecha. Lo que se mide es el avance, no quién lo hizo.
+
+const estaTrabajada = (p) => !!(referenciaDe(p) || p.trabajada)
+
+// Los tres grupos de blog van juntos: la pregunta es cuánto blog se ha tocado,
+// no cuánto ha tocado cada uno.
+const GRUPOS_PROGRESO = [
+  { nombre: 'Blogs', secciones: ['blogs-justine', 'blogs-samuel', 'blogs-resto'] },
+  { nombre: 'Páginas comerciales', secciones: ['comerciales'] },
+  { nombre: 'Páginas distributivas', secciones: ['distributivas'] },
+  { nombre: 'Etapas', secciones: ['etapas'] },
+  { nombre: 'News', secciones: ['news'] }
+]
+
+function pintarProgreso () {
+  const caja = document.getElementById('progreso')
+  if (!caja) return
+
+  const grupos = GRUPOS_PROGRESO
+    .map((g) => {
+      const paginas = D.paginas.paginas.filter((p) => g.secciones.includes(p.seccion))
+      const hechas = paginas.filter(estaTrabajada).length
+      return { ...g, total: paginas.length, hechas }
+    })
+    .filter((g) => g.total)
+
+  if (!grupos.length) { caja.innerHTML = '<p class="vacio">Sin páginas que contar.</p>'; return }
+
+  const totales = grupos.reduce((a, g) => ({ t: a.t + g.total, h: a.h + g.hechas }), { t: 0, h: 0 })
+
+  caja.innerHTML = '<div class="progreso">' + grupos.map((g) => {
+    const pct = g.total ? (g.hechas / g.total) * 100 : 0
+    return '<div class="progreso__fila">' +
+      '<span class="progreso__nombre">' + escapar(g.nombre) + '</span>' +
+      '<span class="progreso__pista">' +
+        (g.hechas ? '<span class="progreso__hecho" style="width:' + Math.max(pct, 0.8).toFixed(1) + '%"></span>' : '') +
+      '</span>' +
+      '<span class="progreso__cifra">' + num(g.hechas) + ' de ' + num(g.total) + '</span>' +
+      '<span class="progreso__pct">' + nf0.format(Math.round(pct)) + ' %</span>' +
+      '</div>'
+  }).join('') + '</div>' +
+  '<p class="dato-pie dato-pie--bajo">En total, ' + num(totales.h) + ' de ' + num(totales.t) +
+  ' páginas del radar llevan trabajo encima (' + nf0.format(Math.round((totales.h / totales.t) * 100)) +
+  ' %). Las comerciales marcadas se trabajaron sin dejar fecha, así que cuentan aquí pero no salen en ' +
+  '«Antes y después», donde hace falta saber desde cuándo medir.</p>'
+}
+
 // ── Pintado: repartos ──────────────────────────────────────
 
 function pintarRepartos () {
@@ -1589,7 +1639,7 @@ function montarGlobo () {
 // ── Pintado general ────────────────────────────────────────
 
 function pintar () {
-  if (estado.vista === 'resumen') { pintarKpis(); pintarSecciones(); pintarRepartos() }
+  if (estado.vista === 'resumen') { pintarKpis(); pintarSecciones(); pintarProgreso(); pintarRepartos() }
   else if (estado.vista === 'paginas') pintarTabla()
   else pintarCambios()
 }

@@ -45,14 +45,19 @@
    "id": "distributivas",
    "nombre": "Paginas distributivas",
    "descripcion": "Home y hubs de camino que reparten trafico hacia las comerciales."
+  },
+  {
+   "id": "etapas",
+   "nombre": "Etapas",
+   "descripcion": "Las fichas de cada etapa del camino. No se han tocado todavia."
   }
  ],
  "cobertura": {
-  "es": 257,
-  "en": 257,
-  "de": 257,
-  "it": 257,
-  "pt": 257
+  "es": 387,
+  "en": 387,
+  "de": 387,
+  "it": 387,
+  "pt": 387
  },
  "paginas": [
   {
@@ -587,7 +592,7 @@
    },
    "titulo": "Imprescindibles para el Camino de Santiago: los básicos que no pueden faltar",
    "publicado": "2026-07-31",
-   "actualizado": "2026-09-23"
+   "actualizado": "2026-12-01"
   },
   {
    "id": "mejor-epoca-camino-frances-desde-sarria",
@@ -3259,7 +3264,8 @@
    },
    "titulo": "Camino Francés desde Sarria",
    "publicado": "2026-10-02",
-   "actualizado": "2026-11-27"
+   "actualizado": "2026-11-27",
+   "trabajada": true
   },
   {
    "id": "camino-de-santiago/camino-frances/leon",
@@ -3287,7 +3293,8 @@
    },
    "titulo": "Camino de Santiago desde León",
    "publicado": "2026-06-01",
-   "actualizado": "2026-11-30"
+   "actualizado": "2026-11-30",
+   "trabajada": true
   },
   {
    "id": "camino-de-santiago/camino-frances/logrono",
@@ -3343,7 +3350,8 @@
    },
    "titulo": "Camino de Santiago desde Ponferrada",
    "publicado": "2026-06-01",
-   "actualizado": "2026-12-01"
+   "actualizado": "2026-12-01",
+   "trabajada": true
   },
   {
    "id": "camino-de-santiago/camino-frances/sahagun",
@@ -3385,7 +3393,8 @@
    },
    "titulo": "Camino de Santiago desde Saint-Jean-Pied-de-Port",
    "publicado": "2026-04-22",
-   "actualizado": "2026-11-27"
+   "actualizado": "2026-11-27",
+   "trabajada": true
   },
   {
    "id": "camino-de-santiago/camino-ingles",
@@ -3413,7 +3422,8 @@
    },
    "titulo": "Camino Portugués por la Costa desde Baiona",
    "publicado": "2026-10-16",
-   "actualizado": "2026-11-05"
+   "actualizado": "2026-11-05",
+   "trabajada": true
   },
   {
    "id": "camino-de-santiago/camino-portugues-por-la-costa/desde-oporto-por-la-costa",
@@ -3483,7 +3493,8 @@
    },
    "titulo": "Camino de Santiago desde Oporto",
    "publicado": "2026-10-15",
-   "actualizado": "2026-11-26"
+   "actualizado": "2026-11-26",
+   "trabajada": true
   },
   {
    "id": "camino-de-santiago/camino-portugues/santarem",
@@ -3511,7 +3522,8 @@
    },
    "titulo": "Camino Portugués desde Tui",
    "publicado": "2026-10-23",
-   "actualizado": "2026-11-23"
+   "actualizado": "2026-11-23",
+   "trabajada": true
   },
   {
    "id": "camino-primitivo/camino-de-santiago-desde-lugo",
@@ -3657,6 +3669,1826 @@
    "titulo": "Home",
    "publicado": "2016-09-11",
    "actualizado": "2026-11-24"
+  },
+  {
+   "id": "etapa-abadin-vilalba",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-abadin-vilalba/",
+    "en": "https://santiagoways.com/en/stage-abadin-vilalba/",
+    "de": "https://santiagoways.com/de/abschnitt-abadin-vilalba/",
+    "it": "https://santiagoways.com/it/tappa-da-abadin-a-vilalba/",
+    "pt": "https://santiagoways.com/pt/etapa-de-abadin-a-vilalba/"
+   },
+   "titulo": "Etapa de Abadín a Vilalba",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-albergaria-a-velha-a-sao-joao-da-madeira",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-albergaria-a-velha-a-sao-joao-da-madeira/",
+    "en": "https://santiagoways.com/en/stage-albergaria-a-velha-sao-joao-da-madeira/",
+    "de": "https://santiagoways.com/de/etappe-albergaria-a-velha-sao-joao-da-madeira/",
+    "it": "https://santiagoways.com/it/tappa-da-albergaria-a-velha-a-sao-joao-da-madeira/",
+    "pt": "https://santiagoways.com/pt/etapa-de-albergaria-a-velha-a-sao-joao-da-madeira/"
+   },
+   "titulo": "Etapa de Albergaria a Velha a São João da Madeira",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-17"
+  },
+  {
+   "id": "etapa-alvaiazere-ansiao",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-alvaiazere-ansiao/",
+    "en": "https://santiagoways.com/en/stage-alvaiazere-ansiao/",
+    "de": "https://santiagoways.com/de/etappe-alvaiazere-ansiao/",
+    "it": "https://santiagoways.com/it/tappa-da-alvaiazere-a-ansiao/",
+    "pt": "https://santiagoways.com/pt/etapa-de-alvaiazere-a-ansiao/"
+   },
+   "titulo": "Etapa de Alvaiázere a Ansião",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-ancora-guarda",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ancora-guarda/",
+    "en": "https://santiagoways.com/en/stage-ancora-guarda/",
+    "de": "https://santiagoways.com/de/etappe-von-ancora-nach-guarda/",
+    "it": "https://santiagoways.com/it/tappa-da-ancora-a-guarda/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ancora-a-guarda/"
+   },
+   "titulo": "Etapa de Ancora a Guarda",
+   "publicado": "2020-04-14",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-ansiao-condeixa-a-nova",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ansiao-condeixa-a-nova/",
+    "en": "https://santiagoways.com/en/stage-ansiao-condeixa-a-nova/",
+    "de": "https://santiagoways.com/de/etappe-ansiao-condeixa-a-nova/",
+    "it": "https://santiagoways.com/it/tappa-da-ansiao-a-condeixa-a-nova/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ansiao-a-condeixa-a-nova/"
+   },
+   "titulo": "Etapa de Ansião a Condeixa-a-Nova",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-arcos-barcelos",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-arcos-barcelos/",
+    "en": "https://santiagoways.com/en/stage-arcos-barcelos/",
+    "de": "https://santiagoways.com/de/etappe-von-arcos-nach-barcelos/",
+    "it": "https://santiagoways.com/it/tappa-da-arcos-a-barcelos/",
+    "pt": "https://santiagoways.com/pt/etapa-de-arcos-a-barcelos/"
+   },
+   "titulo": "Etapa de Arcos a Barcelos",
+   "publicado": "2020-04-14",
+   "actualizado": "2026-11-19"
+  },
+  {
+   "id": "etapa-arzua-o-pedrouzo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-arzua-o-pedrouzo/",
+    "en": "https://santiagoways.com/en/stage-from-arzua-to-o-pedrouzo/",
+    "de": "https://santiagoways.com/de/etappe-arzua-o-pedrouzo/",
+    "it": "https://santiagoways.com/it/tappa-da-arzua-a-o-pedrouzo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-arzua-a-o-pedrouzo/"
+   },
+   "titulo": "Etapa de Arzúa a O Pedrouzo",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-astorga-foncebadon",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-astorga-foncebadon/",
+    "en": "https://santiagoways.com/en/stage-astorga-foncebadon/",
+    "de": "https://santiagoways.com/de/etappe-astorga-foncebadon/",
+    "it": "https://santiagoways.com/it/tappa-da-astorga-a-foncebadon/",
+    "pt": "https://santiagoways.com/pt/etapa-de-astorga-a-foncebadon/"
+   },
+   "titulo": "Etapa de Astorga a Foncebadón",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-aviles-muros-de-nalon",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-aviles-muros-de-nalon/",
+    "en": "https://santiagoways.com/en/stage-aviles-muros-de-nalon/",
+    "de": "https://santiagoways.com/de/etappe-von-aviles-nach-muros-de-nalon/",
+    "it": "https://santiagoways.com/it/tappa-da-aviles-a-muros-de-nalon/",
+    "pt": "https://santiagoways.com/pt/etapa-de-aviles-a-muros-de-nalon/"
+   },
+   "titulo": "Etapa de Avilés a Muros de Nalón",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-azambuja-santarem",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-azambuja-santarem/",
+    "en": "https://santiagoways.com/en/stage-azambuja-santarem/",
+    "de": "https://santiagoways.com/de/etappe-azambuja-santarem/",
+    "it": "https://santiagoways.com/it/tappa-da-azambuja-a-santarem/",
+    "pt": "https://santiagoways.com/pt/etapa-de-azambuja-a-santarem/"
+   },
+   "titulo": "Etapa de Azambuja a Santarém",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-baamonde-sobrado",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-baamonde-sobrado/",
+    "en": "https://santiagoways.com/en/stage-vilalba-sobrado/",
+    "de": "https://santiagoways.com/de/abschnitt-baamonde-sobrado/",
+    "it": "https://santiagoways.com/it/tappa-da-baamonde-a-sobrado/",
+    "pt": "https://santiagoways.com/pt/etapa-de-baamonde-a-sobrado/"
+   },
+   "titulo": "Etapa de Baamonde a Sobrado",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-04"
+  },
+  {
+   "id": "etapa-baiona-vigo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-baiona-vigo/",
+    "en": "https://santiagoways.com/en/stage-baiona-vigo/",
+    "de": "https://santiagoways.com/de/etappe-von-baiona-nach-vigo/",
+    "it": "https://santiagoways.com/it/tappa-da-baiona-a-vigo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-baiona-a-vigo/"
+   },
+   "titulo": "Etapa de Baiona a Vigo del Camino Portugués por la Costa",
+   "publicado": "2020-04-14",
+   "actualizado": "2026-11-11"
+  },
+  {
+   "id": "etapa-barcelos-ponte-de-lima",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-barcelos-ponte-de-lima/",
+    "en": "https://santiagoways.com/en/stage-barcelos-ponte-da-lima/",
+    "de": "https://santiagoways.com/de/etappe-von-barcelos-nach-ponte-de-lima/",
+    "it": "https://santiagoways.com/it/tappa-da-barcelos-a-ponte-de-lima/",
+    "pt": "https://santiagoways.com/pt/etapa-de-barcelos-a-ponte-de-lima/"
+   },
+   "titulo": "Etapa de Barcelos a Ponte de Lima",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-belorado-san-juan-de-ortega",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-belorado-san-juan-de-ortega/",
+    "en": "https://santiagoways.com/en/stage-belorado-san-juan-de-ortega/",
+    "de": "https://santiagoways.com/de/etappe-belorado-san-juan-de-ortega/",
+    "it": "https://santiagoways.com/it/tappa-da-belorado-a-san-juan-de-ortega/",
+    "pt": "https://santiagoways.com/pt/etapa-de-belorado-a-san-juan-de-ortega/"
+   },
+   "titulo": "Etapa de Belorado a San Juan de Ortega",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-berducedo-grandas-de-salime",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-berducedo-grandas-de-salime/",
+    "en": "https://santiagoways.com/en/stage-berducedo-grandas-de-salime/",
+    "de": "https://santiagoways.com/de/abschnitt-berducedo-grandas-de-salime/",
+    "it": "https://santiagoways.com/it/tappa-da-berducedo-a-grandas-de-salime/",
+    "pt": "https://santiagoways.com/pt/etapa-de-berducedo-a-grandas-de-salime/"
+   },
+   "titulo": "Etapa de Berducedo a Grandas de Salime",
+   "publicado": "2020-07-22",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-betanzos-bruma-meson-do-vento",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-betanzos-bruma-meson-do-vento/",
+    "en": "https://santiagoways.com/en/stage-betanzos-bruma-meson-do-vento/",
+    "de": "https://santiagoways.com/de/abschnitt-betanzos-bruma-meson-do-vento/",
+    "it": "https://santiagoways.com/it/tappa-da-betanzos-a-bruma-meson-do-vento/",
+    "pt": "https://santiagoways.com/pt/etapa-de-betanzos-a-bruma-meson-do-vento/"
+   },
+   "titulo": "Etapa de Betanzos a Bruma Meson do Vento",
+   "publicado": "2020-07-03",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-bilbao-portugalete",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-bilbao-portugalete/",
+    "en": "https://santiagoways.com/en/stage-bilbao-portugalete/",
+    "de": "https://santiagoways.com/de/etappe-von-bilbao-nach-portugalete/",
+    "it": "https://santiagoways.com/it/tappa-da-bilbao-a-portugalete/",
+    "pt": "https://santiagoways.com/pt/etapa-de-bilbau-a-portugalete/"
+   },
+   "titulo": "Etapa de Bilbao a Portugalete",
+   "publicado": "2020-04-15",
+   "actualizado": "2024-09-26"
+  },
+  {
+   "id": "etapa-bruma-meson-do-vento-sigueiro",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-bruma-meson-do-vento-sigueiro/",
+    "en": "https://santiagoways.com/en/stage-bruma-meson-do-vento-sigueiro/",
+    "de": "https://santiagoways.com/de/abschnitt-bruma-meson-do-vento-sigueiro/",
+    "it": "https://santiagoways.com/it/tappa-da-bruma-meson-do-vento-a-sigueiro/",
+    "pt": "https://santiagoways.com/pt/etapa-de-bruma-meson-do-vento-a-sigueiro/"
+   },
+   "titulo": "Etapa de Bruma Mesón do Vento a Sigüeiro",
+   "publicado": "2020-07-07",
+   "actualizado": "2026-11-20"
+  },
+  {
+   "id": "etapa-burgos-hornillos-del-camino",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-burgos-hornillos-del-camino/",
+    "en": "https://santiagoways.com/en/stage-burgos-to-hornillos-del-campo/",
+    "de": "https://santiagoways.com/de/etappe-burgos-hornillos-del-camino/",
+    "it": "https://santiagoways.com/it/tappa-da-burgos-a-hornillos-del-camino/",
+    "pt": "https://santiagoways.com/pt/etapa-de-burgos-a-hornillos-del-camino/"
+   },
+   "titulo": "Etapa de Burgos a Hornillos del Camino",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-cadavedo-luarca",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-cadavedo-luarca/",
+    "en": "https://santiagoways.com/en/stage-cadavedo-luarca/",
+    "de": "https://santiagoways.com/de/abschnitt-cadavedo-luarca/",
+    "it": "https://santiagoways.com/it/tappa-da-cadavedo-a-luarca/",
+    "pt": "https://santiagoways.com/pt/etapa-de-cadavedo-a-luarca/"
+   },
+   "titulo": "Etapa de Cadavedo a Luarca",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-04"
+  },
+  {
+   "id": "etapa-cadavo-baleira-lugo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-cadavo-baleira-lugo/",
+    "en": "https://santiagoways.com/en/stage-cadavo-baleira-lugo/",
+    "de": "https://santiagoways.com/de/abschnitt-cadavo-baleira-lugo/",
+    "it": "https://santiagoways.com/it/tappa-da-cadavo-baleira-a-lugo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-cadavo-baleira-a-lugo/"
+   },
+   "titulo": "Etapa de Cádavo Baleira a Lugo",
+   "publicado": "2020-07-28",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-caldas-de-reis-padron",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-caldas-de-reis-padron/",
+    "en": "https://santiagoways.com/en/stage-caldas-de-reis-to-padron/",
+    "de": "https://santiagoways.com/de/etappe-von-caldas-de-reis-nach-padron/",
+    "it": "https://santiagoways.com/it/tappa-da-caldas-de-reis-a-padron/",
+    "pt": "https://santiagoways.com/pt/etapa-de-caldas-de-reis-a-padron/"
+   },
+   "titulo": "Etapa de Caldas de Reis a Padrón",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-calzadilla-de-la-cueza-sahagun",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-calzadilla-de-la-cueza-sahagun/",
+    "en": "https://santiagoways.com/en/stage-calzadilla-de-la-cueza-sahagun/",
+    "de": "https://santiagoways.com/de/etappe-calzadilla-de-la-cueza-sahagun/",
+    "it": "https://santiagoways.com/it/tappa-da-calzadilla-de-la-cueza-a-sahagun/",
+    "pt": "https://santiagoways.com/pt/etapa-de-calzadilla-de-la-cueza-a-sahagun/"
+   },
+   "titulo": "Etapa de Calzadilla de la Cueza a Sahagún",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-carrion-de-los-condes-calzadilla-de-la-cueza",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-carrion-de-los-condes-calzadilla-de-la-cueza/",
+    "en": "https://santiagoways.com/en/stage-carrion-de-los-condes-calzadilla-de-la-cueza/",
+    "de": "https://santiagoways.com/de/etappe-carrion-de-los-condes-calzadilla-de-la-cueza/",
+    "it": "https://santiagoways.com/it/tappa-da-carrion-de-los-condes-a-calzadilla-de-la-cueza/",
+    "pt": "https://santiagoways.com/pt/etapa-de-carrion-de-los-condes-a-calzadilla-de-la-cueza/"
+   },
+   "titulo": "Etapa de Carrión de los Condes a Calzadilla de la Cueza",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-casarellos-lalin",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-casarellos-lalin/",
+    "en": "https://santiagoways.com/en/stage-casarellos-lalin/",
+    "de": "https://santiagoways.com/de/abschnitt-casarellos-lalin/",
+    "it": "https://santiagoways.com/it/tappa-da-casarellos-a-laxe-lalin/",
+    "pt": "https://santiagoways.com/pt/etapa-de-casarellos-a-laxe-lalin/"
+   },
+   "titulo": "Etapa de Casarellos a Laxe (Lalín)",
+   "publicado": "2020-08-06",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-castro-urdiales-laredo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-castro-urdiales-laredo/",
+    "en": "https://santiagoways.com/en/stage-castro-urdiales-laredo/",
+    "de": "https://santiagoways.com/de/etappe-von-castro-urdiales-nach-laredo/",
+    "it": "https://santiagoways.com/it/tappa-da-castro-urdiales-a-laredo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-castro-urdiales-a-laredo/"
+   },
+   "titulo": "Etapa de Castro Urdiales a Laredo",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-castrojeriz-fromista",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-castrojeriz-fromista/",
+    "en": "https://santiagoways.com/en/stage-castrojeriz-fromista/",
+    "de": "https://santiagoways.com/de/etappe-castrojeriz-fromista/",
+    "it": "https://santiagoways.com/it/tappa-da-castrojeriz-a-fromista/",
+    "pt": "https://santiagoways.com/pt/etapa-de-castrojeriz-a-fromista/"
+   },
+   "titulo": "Etapa de Castrojeriz a Frómista",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-cea-casarellos",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-cea-casarellos/",
+    "en": "https://santiagoways.com/en/stage-cea-casarellos/",
+    "de": "https://santiagoways.com/de/abschnitt-cea-casarellos/",
+    "it": "https://santiagoways.com/it/tappa-da-cea-a-casarellos/",
+    "pt": "https://santiagoways.com/pt/etapa-de-cea-a-casarellos/"
+   },
+   "titulo": "Etapa de Cea a Casarellos",
+   "publicado": "2020-08-06",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-cee-finisterre",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-cee-finisterre/",
+    "en": "https://santiagoways.com/en/stage-cee-finisterre/",
+    "de": "https://santiagoways.com/de/abschnitt-cee-finisterre/",
+    "it": "https://santiagoways.com/it/tappa-da-cee-a-finisterre/",
+    "pt": "https://santiagoways.com/pt/etapa-de-cee-a-finisterra/"
+   },
+   "titulo": "Etapa de Cee a Finisterre",
+   "publicado": "2020-04-15",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-coimbra-mealhada",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-coimbra-mealhada/",
+    "en": "https://santiagoways.com/en/stage-coimbra-mealhada/",
+    "de": "https://santiagoways.com/de/etappe-coimbra-mealhada/",
+    "it": "https://santiagoways.com/it/tappa-da-coimbra-a-mealhada/",
+    "pt": "https://santiagoways.com/pt/etapa-de-coimbra-a-mealhada/"
+   },
+   "titulo": "Etapa de Coímbra a Mealhada",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-colombres-llanes",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-colombres-llanes/",
+    "en": "https://santiagoways.com/en/stage-colombres-llanes/",
+    "de": "https://santiagoways.com/de/etappe-von-colombres-nach-llanes/",
+    "it": "https://santiagoways.com/it/tappa-da-colombres-a-llanes/",
+    "pt": "https://santiagoways.com/pt/etapa-de-colombres-a-llanes/"
+   },
+   "titulo": "Etapa de Colombres a Llanes",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-comillas-colombres",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-comillas-colombres/",
+    "en": "https://santiagoways.com/en/stage-comillas-colombres/",
+    "de": "https://santiagoways.com/de/etappe-von-comillas-nach-colombres/",
+    "it": "https://santiagoways.com/it/tappa-da-comillas-a-colombres/",
+    "pt": "https://santiagoways.com/pt/etapa-de-comillas-a-colombres/"
+   },
+   "titulo": "Etapa de Comillas a Colombres",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-condeixa-a-nova-a-coimbra",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-condeixa-a-nova-a-coimbra/",
+    "en": "https://santiagoways.com/en/stage-condeixa-a-nova-coimbra/",
+    "de": "https://santiagoways.com/de/etappe-condeixa-a-nova-coimbra/",
+    "it": "https://santiagoways.com/it/tappa-da-condeixa-a-nova-a-coimbra/",
+    "pt": "https://santiagoways.com/pt/etapa-de-condeixa-a-nova-a-coimbra/"
+   },
+   "titulo": "Etapa de Condeixa-a-Nova a Coímbra",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-de-agueda-a-albergaria-a-velha",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-de-agueda-a-albergaria-a-velha/",
+    "en": "https://santiagoways.com/en/stage-agueda-albergaria-a-velha/",
+    "de": "https://santiagoways.com/de/etappe-agueda-albergaria-a-velha/",
+    "it": "https://santiagoways.com/it/tappa-da-agueda-a-albergaria-a-velha/",
+    "pt": "https://santiagoways.com/pt/etapa-de-agueda-a-albergaria-a-velha/"
+   },
+   "titulo": "Etapa de Águeda a Albergaria a Velha",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-de-golega-tomar",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-de-golega-tomar/",
+    "en": "https://santiagoways.com/en/stage-golega-tomar/",
+    "de": "https://santiagoways.com/de/etappe-golega-tomar/",
+    "it": "https://santiagoways.com/it/tappa-da-golega-a-tomar/",
+    "pt": "https://santiagoways.com/pt/etapa-de-golega-a-tomar/"
+   },
+   "titulo": "Etapa de Golegã a Tomar",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-deba-markina",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-deba-markina/",
+    "en": "https://santiagoways.com/en/stage-deba-markina/",
+    "de": "https://santiagoways.com/de/etappe-von-deba-nach-markina/",
+    "it": "https://santiagoways.com/it/tappa-da-deba-a-markina/",
+    "pt": "https://santiagoways.com/pt/etapa-de-deba-a-markina/"
+   },
+   "titulo": "Etapa de Deba a Markina",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-esposende-viana-do-castelo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-esposende-viana-do-castelo/",
+    "en": "https://santiagoways.com/en/stage-esposende-viana-do-castelo/",
+    "de": "https://santiagoways.com/de/etappe-von-esposende-nach-viana-do-castelo/",
+    "it": "https://santiagoways.com/it/tappa-da-esposende-a-viana-do-castelo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-esposende-a-viana-do-castelo/"
+   },
+   "titulo": "Etapa de Esposende a Viana do Castelo",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-estella-los-arcos",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-estella-los-arcos/",
+    "en": "https://santiagoways.com/en/stage-estella-to-los-arcos/",
+    "de": "https://santiagoways.com/de/etappe-estella-los-arcos/",
+    "it": "https://santiagoways.com/it/tappa-da-estella-a-los-arcos/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Etapa de Estella a Los Arcos",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-fajozes-arcos",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-fajozes-arcos/",
+    "en": "https://santiagoways.com/en/stage-fajozes-arcos/",
+    "de": "https://santiagoways.com/de/etappe-von-fajozes-nach-arcos/",
+    "it": "https://santiagoways.com/it/tappa-da-fajozes-a-arcos/",
+    "pt": "https://santiagoways.com/pt/etapa-de-fajozes-a-arcos/"
+   },
+   "titulo": "Etapa de Fajozes a Arcos",
+   "publicado": "2020-04-14",
+   "actualizado": "2026-11-19"
+  },
+  {
+   "id": "etapa-ferreira-melide",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ferreira-melide/",
+    "en": "https://santiagoways.com/en/stage-ferreira-melide/",
+    "de": "https://santiagoways.com/de/abschnitt-ferreira-melide/",
+    "it": "https://santiagoways.com/it/tappa-da-ferreira-a-melide/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ferreira-a-melide/"
+   },
+   "titulo": "Etapa de Ferreira a Melide",
+   "publicado": "2020-08-04",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-ferrol-pontedeume",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ferrol-pontedeume/",
+    "en": "https://santiagoways.com/en/stage-from-ferrol-to-pontedeume/",
+    "de": "https://santiagoways.com/de/etappe-von-ferrol-nach-pontedeume/",
+    "it": "https://santiagoways.com/it/tappa-da-ferrol-a-pontedeume/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ferrol-a-pontedeume/"
+   },
+   "titulo": "Etapa de Ferrol a Pontedeume",
+   "publicado": "2020-06-28",
+   "actualizado": "2026-11-20"
+  },
+  {
+   "id": "etapa-finisterre-lires",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-finisterre-lires/",
+    "en": "https://santiagoways.com/en/stage-finisterre-lires/",
+    "de": "https://santiagoways.com/de/abschnitt-finisterre-lires/",
+    "it": "https://santiagoways.com/it/tappa-da-finisterre-a-lires/",
+    "pt": "https://santiagoways.com/pt/etapa-de-finisterra-a-lires/"
+   },
+   "titulo": "Etapa de Finisterre a Lires",
+   "publicado": "2020-04-15",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-foncebadon-ponferrada",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-foncebadon-ponferrada/",
+    "en": "https://santiagoways.com/en/stage-foncebadon-ponferrada/",
+    "de": "https://santiagoways.com/de/etappe-foncebadon-ponferrada/",
+    "it": "https://santiagoways.com/it/tappa-da-foncebadon-a-ponferrada/",
+    "pt": "https://santiagoways.com/pt/etapa-de-foncebadon-a-ponferrada/"
+   },
+   "titulo": "Etapa de Foncebadón a Ponferrada",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-fonsagrada-cadavo-baleira",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-fonsagrada-cadavo-baleira/",
+    "en": "https://santiagoways.com/en/stage-fonsagrada-cadavo-baleira/",
+    "de": "https://santiagoways.com/de/abschnitt-fonsagrada-cadavo-baleira/",
+    "it": "https://santiagoways.com/it/tappa-da-fonsagrada-a-cadavo-baleira/",
+    "pt": "https://santiagoways.com/pt/etapa-de-fonsagrada-a-cadavo-baleira/"
+   },
+   "titulo": "Etapa de Fonsagrada a Cádavo Baleira",
+   "publicado": "2020-07-28",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-fromista-carrion-de-los-condes",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-fromista-carrion-de-los-condes/",
+    "en": "https://santiagoways.com/en/stage-fromista-carrion-de-los-condes/",
+    "de": "https://santiagoways.com/de/etappe-fromista-carrion-de-los-condes/",
+    "it": "https://santiagoways.com/it/tappa-da-fromista-a-carrion-de-los-condes/",
+    "pt": "https://santiagoways.com/pt/etapa-de-fromista-a-carrion-de-los-condes/"
+   },
+   "titulo": "Etapa de Frómista a Carrión de los Condes",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-gernika-lezama",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-gernika-lezama/",
+    "en": "https://santiagoways.com/en/stage-gernika-lezama/",
+    "de": "https://santiagoways.com/de/etappe-von-gernika-nach-lezama/",
+    "it": "https://santiagoways.com/it/tappa-da-gernika-a-lezama/",
+    "pt": "https://santiagoways.com/pt/etapa-de-gernika-a-lezama/"
+   },
+   "titulo": "Etapa de Gernika a Lezama",
+   "publicado": "2020-04-15",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-gijon-aviles",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-gijon-aviles/",
+    "en": "https://santiagoways.com/en/stage-gijon-aviles/",
+    "de": "https://santiagoways.com/de/etappe-von-gijon-nach-aviles/",
+    "it": "https://santiagoways.com/it/tappa-da-gijon-a-aviles/",
+    "pt": "https://santiagoways.com/pt/etapa-de-gijon-a-aviles/"
+   },
+   "titulo": "Etapa de Gijón a Avilés",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-grado-salas",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-grado-salas/",
+    "en": "https://santiagoways.com/en/stage-grado-salas/",
+    "de": "https://santiagoways.com/de/abschnitt-grado-salas/",
+    "it": "https://santiagoways.com/it/etapa-de-grado-a-salas/",
+    "pt": "https://santiagoways.com/pt/etapa-de-grado-a-salas/"
+   },
+   "titulo": "Etapa de Grado a Salas",
+   "publicado": "2020-07-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-grandas-de-salime-fonsagrada",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-grandas-de-salime-fonsagrada/",
+    "en": "https://santiagoways.com/en/stage-grandas-de-salime-fonsagrada/",
+    "de": "https://santiagoways.com/de/abschnitt-grandas-de-salime-fonsagrada/",
+    "it": "https://santiagoways.com/it/tappa-da-grandas-de-salime-a-fonsagrada/",
+    "pt": "https://santiagoways.com/pt/etapa-de-grandas-de-salime-a-fonsagrada/"
+   },
+   "titulo": "Etapa de Grandas de Salime a Fonsagrada",
+   "publicado": "2020-07-28",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-grijo-oporto",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-grijo-oporto/",
+    "en": "https://santiagoways.com/en/stage-grijo-porto/",
+    "de": "https://santiagoways.com/de/etappe-grijo-porto/",
+    "it": "https://santiagoways.com/it/tappa-da-grijo-a-porto/",
+    "pt": "https://santiagoways.com/pt/etapa-de-grijo-ao-porto/"
+   },
+   "titulo": "Etapa de Grijó a Oporto",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-guarda-baiona",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-guarda-baiona/",
+    "en": "https://santiagoways.com/en/stage-guarda-baiona/",
+    "de": "https://santiagoways.com/de/etappe-von-guarda-nach-baiona/",
+    "it": "https://santiagoways.com/it/tappa-da-guarda-a-baiona/",
+    "pt": "https://santiagoways.com/pt/etapa-de-guarda-a-baiona/"
+   },
+   "titulo": "Etapa de Guarda a Baiona",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-guemes-santander",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-guemes-santander/",
+    "en": "https://santiagoways.com/en/stage-guemes-santander/",
+    "de": "https://santiagoways.com/de/etappe-von-gueemes-nach-santander/",
+    "it": "https://santiagoways.com/it/tappa-da-guemes-a-santander/",
+    "pt": "https://santiagoways.com/pt/etapa-de-guemes-a-santander/"
+   },
+   "titulo": "Etapa de Güemes a Santander",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-irun-san-sebastian",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-irun-san-sebastian/",
+    "en": "https://santiagoways.com/en/stage-irun-san-sebastian/",
+    "de": "https://santiagoways.com/de/etappe-von-irun-nach-san-sebastian/",
+    "it": "https://santiagoways.com/it/tappa-da-irun-a-san-sebastian/",
+    "pt": "https://santiagoways.com/pt/etapa-de-irun-a-san-sebastian/"
+   },
+   "titulo": "Etapa de Irún a San Sebastián",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-la-caridad-ribadeo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-la-caridad-ribadeo/",
+    "en": "https://santiagoways.com/en/stage-la-caridad-ribadeo/",
+    "de": "https://santiagoways.com/de/abschnitt-la-caridad-ribadeo/",
+    "it": "https://santiagoways.com/it/tappa-da-la-caridad-a-ribadeo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-la-caridad-a-ribadeo/"
+   },
+   "titulo": "Etapa de La Caridad a Ribadeo",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-lalin-silleda",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-lalin-silleda/",
+    "en": "https://santiagoways.com/en/stage-lalin-silleda/",
+    "de": "https://santiagoways.com/de/abschnitt-lalin-silleda/",
+    "it": "https://santiagoways.com/it/tappa-da-laxe-lalin-a-silleda/",
+    "pt": "https://santiagoways.com/pt/etapa-de-laxe-lalin-a-silleda/"
+   },
+   "titulo": "Etapa de Laxe (Lalín) a Silleda",
+   "publicado": "2020-08-06",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-laredo-guemes",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-laredo-guemes/",
+    "en": "https://santiagoways.com/en/stage-laredo-guemes/",
+    "de": "https://santiagoways.com/de/etappe-von-laredo-nach-gueemes/",
+    "it": "https://santiagoways.com/it/tappa-da-laredo-a-guemes/",
+    "pt": "https://santiagoways.com/pt/etapa-de-laredo-a-guemes/"
+   },
+   "titulo": "Etapa de Laredo a Güemes",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-leon-san-martin-del-camino",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-leon-san-martin-del-camino/",
+    "en": "https://santiagoways.com/en/stage-leon-san-martin-del-camino/",
+    "de": "https://santiagoways.com/de/etappe-leon-san-martin-del-camino/",
+    "it": "https://santiagoways.com/it/tappa-da-leon-a-san-martin-del-camino/",
+    "pt": "https://santiagoways.com/pt/etapa-de-leon-a-san-martin-del-camino/"
+   },
+   "titulo": "Etapa de León a San Martín del Camino",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-23"
+  },
+  {
+   "id": "etapa-lezama-bilbao",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-lezama-bilbao/",
+    "en": "https://santiagoways.com/en/stage-lezama-bilbao/",
+    "de": "https://santiagoways.com/de/etappe-von-lezama-nach-bilbao/",
+    "it": "https://santiagoways.com/it/tappa-da-lezama-a-bilbao/",
+    "pt": "https://santiagoways.com/pt/etapa-de-lezama-a-bilbao/"
+   },
+   "titulo": "Etapa de Lezama a Bilbao",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-lires-muxia",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-lires-muxia/",
+    "en": "https://santiagoways.com/en/stage-lires-muxia/",
+    "de": "https://santiagoways.com/de/abschnitt-lires-muxia/",
+    "it": "https://santiagoways.com/it/tappa-da-lires-a-muxia/",
+    "pt": "https://santiagoways.com/pt/etapa-de-lires-a-muxia/"
+   },
+   "titulo": "Etapa de Lires a Muxía",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-04"
+  },
+  {
+   "id": "etapa-lisboa-santa-iria-de-azoia",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-lisboa-santa-iria-de-azoia/",
+    "en": "https://santiagoways.com/en/stage-lisbon-to-santa-iria-de-azoia/",
+    "de": "https://santiagoways.com/de/ettappe-lissabon-santa-iria-de-azoia/",
+    "it": "https://santiagoways.com/it/tappa-da-lisbona-a-santa-iria-de-azoia/",
+    "pt": "https://santiagoways.com/pt/etapa-de-lisboa-a-santa-iria-de-azoia/"
+   },
+   "titulo": "Etapa de Lisboa a Santa Iría de Azoia",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-llanes-ribadesella",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-llanes-ribadesella/",
+    "en": "https://santiagoways.com/en/stage-llanes-ribadesella/",
+    "de": "https://santiagoways.com/de/etappe-von-llanes-nach-ribadesella/",
+    "it": "https://santiagoways.com/it/tappa-da-llanes-a-ribadesella/",
+    "pt": "https://santiagoways.com/pt/etapa-de-llanes-a-ribadesella/"
+   },
+   "titulo": "Etapa de Llanes a Ribadesella",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-04"
+  },
+  {
+   "id": "etapa-logrono-najera",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-logrono-najera/",
+    "en": "https://santiagoways.com/en/stage-logrono-to-najera/",
+    "de": "https://santiagoways.com/de/etappe-logrono-najera/",
+    "it": "https://santiagoways.com/it/tappa-da-logrono-a-najera/",
+    "pt": "https://santiagoways.com/pt/etapa-de-logrono-a-najera/"
+   },
+   "titulo": "Etapa de Logroño a Najera",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-los-arcos-logrono",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-los-arcos-logrono/",
+    "en": "https://santiagoways.com/en/stage-los-arcos-logrono/",
+    "de": "https://santiagoways.com/de/etappe-los-arcos-logrono/",
+    "it": "https://santiagoways.com/it/tappa-da-los-arcos-a-logrono/",
+    "pt": "https://santiagoways.com/pt/etapa-de-los-arcos-a-logrono/"
+   },
+   "titulo": "Etapa de Los Arcos a Logroño",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-lourenza-abadin",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-lourenza-abadin/",
+    "en": "https://santiagoways.com/en/stage-lourenza-abadin/",
+    "de": "https://santiagoways.com/de/abschnitt-lourenza-abadin/",
+    "it": "https://santiagoways.com/it/tappa-da-lourenza-a-abadin/",
+    "pt": "https://santiagoways.com/pt/etapa-de-lourenza-a-abadin/"
+   },
+   "titulo": "Etapa de Lourenzá a Abadín",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-luarca-la-caridad",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-luarca-la-caridad/",
+    "en": "https://santiagoways.com/en/stage-luarca-la-caridad/",
+    "de": "https://santiagoways.com/de/abschnitt-luarca-la-caridad/",
+    "it": "https://santiagoways.com/it/tappa-da-luarca-a-la-caridad/",
+    "pt": "https://santiagoways.com/pt/etapa-de-luarca-a-la-caridad/"
+   },
+   "titulo": "Etapa de Luarca a La Caridad",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-lugo-ferreira",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-lugo-ferreira/",
+    "en": "https://santiagoways.com/en/stage-ferreira-lugo/",
+    "de": "https://santiagoways.com/de/abschnitt-lugo-ferreira/",
+    "it": "https://santiagoways.com/it/tappa-da-lugo-a-ferreira/",
+    "pt": "https://santiagoways.com/pt/etapa-de-lugo-a-ferreira/"
+   },
+   "titulo": "Etapa de Lugo a Ferreira",
+   "publicado": "2020-08-04",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-mansilla-de-las-mulas-leon",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-mansilla-de-las-mulas-leon/",
+    "en": "https://santiagoways.com/en/stage-mansilla-de-las-mulas-leon/",
+    "de": "https://santiagoways.com/de/etappe-mansilla-de-las-mulas-leon/",
+    "it": "https://santiagoways.com/it/tappa-da-mansilla-de-las-mulas-a-leon/",
+    "pt": "https://santiagoways.com/pt/etapa-de-mansilla-de-las-mulas-a-leon/"
+   },
+   "titulo": "Etapa de Mansilla de las Mulas a León",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-markina-gernika",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-markina-gernika/",
+    "en": "https://santiagoways.com/en/stage-markina-gernika/",
+    "de": "https://santiagoways.com/de/etappe-von-markina-nach-gernika/",
+    "it": "https://santiagoways.com/it/tappa-da-markina-a-gernika/",
+    "pt": "https://santiagoways.com/pt/etapa-de-markina-a-gernika/"
+   },
+   "titulo": "Etapa de Markina a Gernika",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-mealhada-agueda",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-mealhada-agueda/",
+    "en": "https://santiagoways.com/en/stage-mealhada-agueda/",
+    "de": "https://santiagoways.com/de/etappe-mealhada-agueda/",
+    "it": "https://santiagoways.com/it/tappa-da-mealhada-a-agueda/",
+    "pt": "https://santiagoways.com/pt/etapa-de-mealhada-a-agueda/"
+   },
+   "titulo": "Etapa de Mealhada a Águeda",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-melide-arzua",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-melide-arzua/",
+    "en": "https://santiagoways.com/en/stage-melide-arzua/",
+    "de": "https://santiagoways.com/de/abschnitt-melide-arzua/",
+    "it": "https://santiagoways.com/it/tappa-da-melide-a-arzua/",
+    "pt": "https://santiagoways.com/pt/etapa-de-melide-a-arzua/"
+   },
+   "titulo": "Etapa de Melide a Arzúa",
+   "publicado": "2020-08-04",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-muros-nalon-soto-luina",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-muros-nalon-soto-luina/",
+    "en": "https://santiagoways.com/en/stage-muros-de-nalon-soto-de-luina/",
+    "de": "https://santiagoways.com/de/etapa-de-muros-de-nalon-a-soto-de-luina/",
+    "it": "https://santiagoways.com/it/tappa-da-muros-de-nalon-a-soto-de-luina/",
+    "pt": "https://santiagoways.com/pt/etapa-de-muros-de-nalon-a-soto-de-luina/"
+   },
+   "titulo": "Etapa de Muros de Nalón a Soto de Luiña",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-najera-santo-domingo-de-la-calzada",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-najera-santo-domingo-de-la-calzada/",
+    "en": "https://santiagoways.com/en/stage-najera-santo-domingo-de-la-calzada/",
+    "de": "https://santiagoways.com/de/etappe-najera-santo-domingo-de-la-calzada/",
+    "it": "https://santiagoways.com/it/tappa-da-najera-a-santo-domingo-de-la-calzada/",
+    "pt": "https://santiagoways.com/pt/etapa-de-najera-a-santo-domingo-de-la-calzada/"
+   },
+   "titulo": "Etapa de Nájera a Santo Domingo de la Calzada",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-negreira-olveiroa",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-negreira-olveiroa/",
+    "en": "https://santiagoways.com/en/stage-negreira-olveiroa/",
+    "de": "https://santiagoways.com/de/abschnitt-negreira-olveiroa/",
+    "it": "https://santiagoways.com/it/tappa-da-negreira-a-olveiroa/",
+    "pt": "https://santiagoways.com/pt/etapa-de-negreira-a-olveiroa/"
+   },
+   "titulo": "Etapa de Negreira a Olveiroa",
+   "publicado": "2020-04-15",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-o-cebreiro-triacastela",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-o-cebreiro-triacastela/",
+    "en": "https://santiagoways.com/en/stage-o-cebreiro-triacastela/",
+    "de": "https://santiagoways.com/de/etappe-o-cebreiro-triacastela/",
+    "it": "https://santiagoways.com/it/tappa-da-o-cebreiro-a-triacastela/",
+    "pt": "https://santiagoways.com/pt/etapa-de-o-cebreiro-a-triacastela/"
+   },
+   "titulo": "Etapa de O Cebreiro a Triacastela",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-o-pedrouzo-santiago-de-compostela",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-o-pedrouzo-santiago-de-compostela/",
+    "en": "https://santiagoways.com/en/stage-o-pedrouzo-santiago-de-compostela/",
+    "de": "https://santiagoways.com/de/etappe-o-pedrouzo-santiago-de-compostela/",
+    "it": "https://santiagoways.com/it/tappa-da-o-pedrouzo-a-santiago-de-compostela/",
+    "pt": "https://santiagoways.com/pt/etapa-de-o-pedrouzo-a-santiago-de-compostela/"
+   },
+   "titulo": "Etapa de O Pedrouzo a Santiago de Compostela",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-23"
+  },
+  {
+   "id": "etapa-o-porrino-redondela",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-o-porrino-redondela/",
+    "en": "https://santiagoways.com/en/stage-o-porrino-to-redondela/",
+    "de": "https://santiagoways.com/de/etappe-von-o-porrino-nach-redondela/",
+    "it": "https://santiagoways.com/it/tappa-da-o-porrino-a-redondela/",
+    "pt": "https://santiagoways.com/pt/etapa-de-o-porrino-a-redondela/"
+   },
+   "titulo": "Etapa de O Porriño a Redondela",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-olveiroa-cee",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-olveiroa-cee/",
+    "en": "https://santiagoways.com/en/stage-olveiroa-cee/",
+    "de": "https://santiagoways.com/de/abschnitt-olveiroa-cee/",
+    "it": "https://santiagoways.com/it/tappa-da-olveiroa-a-cee/",
+    "pt": "https://santiagoways.com/pt/etapa-de-olveiroa-a-cee/"
+   },
+   "titulo": "Etapa de Olveiroa a Cee del Camino de Finisterre",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-11-11"
+  },
+  {
+   "id": "etapa-oporto-a-fajozes",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-oporto-a-fajozes/",
+    "en": "https://santiagoways.com/en/stage-porto-fajozes/",
+    "de": "https://santiagoways.com/de/etappe-von-oporto-nach-fajozes/",
+    "it": "https://santiagoways.com/it/tappa-da-porto-a-fajozes/",
+    "pt": "https://santiagoways.com/pt/etapa-do-porto-para-fajozes/"
+   },
+   "titulo": "Etapa de Oporto a Fajozes",
+   "publicado": "2020-04-14",
+   "actualizado": "2026-11-19"
+  },
+  {
+   "id": "etapa-oporto-povoa-de-varzim",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-oporto-povoa-de-varzim/",
+    "en": "https://santiagoways.com/en/stage-porto-povoa-de-varzim/",
+    "de": "https://santiagoways.com/de/etappe-von-oporto-nach-povoa-de-varzim/",
+    "it": "https://santiagoways.com/it/tappa-da-porto-a-povoa-de-varzim/",
+    "pt": "https://santiagoways.com/pt/etapa-do-porto-para-a-povoa-de-varzim/"
+   },
+   "titulo": "Etapa de Oporto a Póvoa de Varzim",
+   "publicado": "2020-04-14",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-ourense-cea",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ourense-cea/",
+    "en": "https://santiagoways.com/en/stage-ourense-cea/",
+    "de": "https://santiagoways.com/de/abschnit-ourense-cea/",
+    "it": "https://santiagoways.com/it/tappa-da-ourense-a-cea/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ourense-a-cea/"
+   },
+   "titulo": "Etapa de Ourense a Cea",
+   "publicado": "2020-08-05",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-oviedo-grado",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-oviedo-grado/",
+    "en": "https://santiagoways.com/en/stage-oviedo-grado/",
+    "de": "https://santiagoways.com/de/abschnitt-oviedo-grado/",
+    "it": "https://santiagoways.com/it/tappa-da-oviedo-a-grado/",
+    "pt": "https://santiagoways.com/pt/etapa-de-oviedo-a-grado/"
+   },
+   "titulo": "Etapa de Oviedo a Grado",
+   "publicado": "2020-07-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-padron-santiago-de-compostela",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-padron-santiago-de-compostela/",
+    "en": "https://santiagoways.com/en/stage-padron-to-santiago-de-compostela/",
+    "de": "https://santiagoways.com/de/etappe-von-padron-nach-santiago-de-compostela/",
+    "it": "https://santiagoways.com/it/tappa-da-padron-a-santiago-de-compostela/",
+    "pt": "https://santiagoways.com/pt/etapa-de-padron-a-santiago-de-compostela/"
+   },
+   "titulo": "Etapa de Padrón a Santiago de Compostela",
+   "publicado": "2020-04-14",
+   "actualizado": "2026-09-24"
+  },
+  {
+   "id": "etapa-palas-de-rei-arzua",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-palas-de-rei-arzua/",
+    "en": "https://santiagoways.com/en/stage-arzua-o-pedrouzo/",
+    "de": "https://santiagoways.com/de/etappe-palas-de-rei-arzua/",
+    "it": "https://santiagoways.com/it/tappa-da-palas-de-rei-a-arzua/",
+    "pt": "https://santiagoways.com/pt/etapa-de-palas-de-rei-a-arzua/"
+   },
+   "titulo": "Etapa de Palas de Rei a Arzúa",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-pamplona-puente-de-la-reina",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-pamplona-puente-de-la-reina/",
+    "en": "https://santiagoways.com/en/stage-pamplona-to-puente-la-reina/",
+    "de": "https://santiagoways.com/de/etappe-pamplona-puente-la-reina/",
+    "it": "https://santiagoways.com/it/tappa-da-pamplona-a-puente-de-la-reina/",
+    "pt": "https://santiagoways.com/pt/etapa-de-pamplona-a-puente-de-la-reina/"
+   },
+   "titulo": "Etapa de Pamplona a Puente de la Reina",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-pola-de-allande-berducedo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-pola-de-allande-berducedo/",
+    "en": "https://santiagoways.com/en/stage-pola-de-allande-berducedo/",
+    "de": "https://santiagoways.com/de/abschnitt-pola-de-allande-berducedo/",
+    "it": "https://santiagoways.com/it/tappa-da-pola-de-allande-a-berducedo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-pola-de-allande-a-berducedo/"
+   },
+   "titulo": "Etapa de Pola de Allande a Berducedo",
+   "publicado": "2020-07-22",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-ponferrada-villafranca-del-bierzo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ponferrada-villafranca-del-bierzo/",
+    "en": "https://santiagoways.com/en/stage-ponferrada-villafranca-del-bierzo/",
+    "de": "https://santiagoways.com/de/etappe-ponferrada-villafranca-del-bierzo/",
+    "it": "https://santiagoways.com/it/tappa-da-ponferrada-a-villafranca-del-bierzo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ponferrada-a-villafranca-del-bierzo/"
+   },
+   "titulo": "Etapa de Ponferrada a Villafranca del Bierzo",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-ponte-da-lima-rubiaes",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ponte-da-lima-rubiaes/",
+    "en": "https://santiagoways.com/en/stage-ponte-da-lima-rubiaes/",
+    "de": "https://santiagoways.com/de/etappe-von-ponte-da-lima-nach-rubiaes/",
+    "it": "https://santiagoways.com/it/tappa-da-ponte-da-lima-a-rubiaes/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ponte-da-lima-a-rubiaes/"
+   },
+   "titulo": "Etapa de Ponte da Lima a Rubiães",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-ponte-ulla-santiago-de-compostela",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ponte-ulla-santiago-de-compostela/",
+    "en": "https://santiagoways.com/en/stage-ponte-ulla-santiago-de-compostela/",
+    "de": "https://santiagoways.com/de/abschnitt-ponte-ulla-santiago-de-compostela/",
+    "it": "https://santiagoways.com/it/tappa-da-ponte-ulla-a-santiago-de-compostela/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ponte-ulla-a-santiago-de-compostela/"
+   },
+   "titulo": "Etapa de Ponte Ulla a Santiago de Compostela",
+   "publicado": "2020-08-06",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-pontedeume-betanzos",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-pontedeume-betanzos/",
+    "en": "https://santiagoways.com/en/stage-from-pontedeume-to-betanzos/",
+    "de": "https://santiagoways.com/de/etappe-von-pontedeume-nach-betanzos/",
+    "it": "https://santiagoways.com/it/tappa-da-pontedeume-a-betanzos/",
+    "pt": "https://santiagoways.com/pt/etapa-de-pontedeume-a-betanzos/"
+   },
+   "titulo": "Etapa de Pontedeume a Betanzos",
+   "publicado": "2020-08-28",
+   "actualizado": "2026-11-20"
+  },
+  {
+   "id": "etapa-pontevedra-caldas-de-reis",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-pontevedra-caldas-de-reis/",
+    "en": "https://santiagoways.com/en/stage-pontevedra-to-caldas-de-reis/",
+    "de": "https://santiagoways.com/de/etappe-von-pontevedra-nach-caldas-de-reis/",
+    "it": "https://santiagoways.com/it/tappa-da-pontevedra-a-caldas-de-reis/",
+    "pt": "https://santiagoways.com/pt/etapa-de-pontevedra-a-caldas-de-reis/"
+   },
+   "titulo": "Etapa de Pontevedra a Caldas de Reis",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-portomarin-palas-de-rei",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-portomarin-palas-de-rei/",
+    "en": "https://santiagoways.com/en/stage-portomarin-palas-de-rei/",
+    "de": "https://santiagoways.com/de/etappe-portomarin-palas-de-rei/",
+    "it": "https://santiagoways.com/it/tappa-da-portomarin-a-palas-de-rei/",
+    "pt": "https://santiagoways.com/pt/etapa-de-portomarin-a-palas-de-rei/"
+   },
+   "titulo": "Etapa de Portomarín a Palas de Rei",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-portugalete-castro-urdiales",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-portugalete-castro-urdiales/",
+    "en": "https://santiagoways.com/en/stage-portugalete-castro-urdiales/",
+    "de": "https://santiagoways.com/de/etappe-von-portugalete-nach-castro-urdiales/",
+    "it": "https://santiagoways.com/it/tappa-da-portugalete-a-castro-urdiales/",
+    "pt": "https://santiagoways.com/pt/etapa-de-portugalete-a-castro-urdiales/"
+   },
+   "titulo": "Etapa de Portugalete a Castro Urdiales",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-povoa-de-varzim-esposende",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-povoa-de-varzim-esposende/",
+    "en": "https://santiagoways.com/en/stage-povoa-de-varzim-esposende/",
+    "de": "https://santiagoways.com/de/etappe-von-povoa-de-varzim-nach-esposende/",
+    "it": "https://santiagoways.com/it/tappa-da-povoa-de-varzim-a-esposende/",
+    "pt": "https://santiagoways.com/pt/etapa-de-povoa-de-varzim-a-esposende/"
+   },
+   "titulo": "Etapa de Póvoa de Varzim a Esposende",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-puente-de-la-reina-estella",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-puente-de-la-reina-estella/",
+    "en": "https://santiagoways.com/en/stage-puenta-la-reina-to-estella/",
+    "de": "https://santiagoways.com/de/etappe-puente-la-reina-estella/",
+    "it": "https://santiagoways.com/it/tappa-da-puente-de-la-reina-a-estella/",
+    "pt": "https://santiagoways.com/pt/etapa-de-puente-de-la-reina-a-estella/"
+   },
+   "titulo": "Etapa de Puente de la Reina a Estella",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-redondela-pontevedra",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-redondela-pontevedra/",
+    "en": "https://santiagoways.com/en/stage-redondela-pontevedra/",
+    "de": "https://santiagoways.com/de/etappe-von-redondela-nach-pontevedra/",
+    "it": "https://santiagoways.com/it/tappa-da-redondela-a-pontevedra/",
+    "pt": "https://santiagoways.com/pt/etapa-de-redondela-a-pontevedra/"
+   },
+   "titulo": "Etapa de Redondela a Pontevedra",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-ribadeo-lourenza",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ribadeo-lourenza/",
+    "en": "https://santiagoways.com/en/stage-ribadeo-lourenza/",
+    "de": "https://santiagoways.com/de/abschnitt-ribadeo-lourenzo/",
+    "it": "https://santiagoways.com/it/tappa-da-ribadeo-a-lourenza/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ribadeo-a-lourenza/"
+   },
+   "titulo": "Etapa de Ribadeo a Lourenzá",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-04"
+  },
+  {
+   "id": "etapa-ribadesella-sebrayo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-ribadesella-sebrayo/",
+    "en": "https://santiagoways.com/en/stage-ribadesella-sebrayo/",
+    "de": "https://santiagoways.com/de/etappe-von-ribadesella-nach-sebrayo/",
+    "it": "https://santiagoways.com/it/tappa-da-ribadesella-a-sebrayo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-ribadesella-a-sebrayo/"
+   },
+   "titulo": "Etapa de Ribadesella a Sebrayo",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-04"
+  },
+  {
+   "id": "etapa-roncesvalles-a-zubiri",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-roncesvalles-a-zubiri/",
+    "en": "https://santiagoways.com/en/stage-roncesvalles-to-zubiri/",
+    "de": "https://santiagoways.com/de/etappe-roncesvalles-zubiri/",
+    "it": "https://santiagoways.com/it/tappa-da-roncisvalle-a-zubiri/",
+    "pt": "https://santiagoways.com/pt/etapa-de-roncesvalles-a-zubiri/"
+   },
+   "titulo": "Etapa de Roncesvalles a Zubiri",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-rubiaes-tui",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-rubiaes-tui/",
+    "en": "https://santiagoways.com/en/stage-rubiaes-tui/",
+    "de": "https://santiagoways.com/de/etappe-von-rubiaes-nach-tui/",
+    "it": "https://santiagoways.com/it/tappa-da-rubiaes-a-tui/",
+    "pt": "https://santiagoways.com/pt/etapa-de-rubiaes-a-tui/"
+   },
+   "titulo": "Etapa de Rubiães a Tui",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-sahagun-mansilla-de-las-mulas",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-sahagun-mansilla-de-las-mulas/",
+    "en": "https://santiagoways.com/en/stage-sahagun-mansilla-de-las-mulas/",
+    "de": "https://santiagoways.com/de/etappe-sahagun-mansilla-de-las-mulas/",
+    "it": "https://santiagoways.com/it/tappa-da-sahagun-a-mansilla-de-las-mulas/",
+    "pt": "https://santiagoways.com/pt/etapa-de-sahagun-a-mansilla-de-las-mulas/"
+   },
+   "titulo": "Etapa de Sahagún a Mansilla de las Mulas",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-salas-tineo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-salas-tineo/",
+    "en": "https://santiagoways.com/en/stage-salas-tineo/",
+    "de": "https://santiagoways.com/de/abschnitt-salas-tineo/",
+    "it": "https://santiagoways.com/it/tappa-da-salas-a-tineo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-salas-a-tineo/"
+   },
+   "titulo": "Etapa de Salas a Tineo",
+   "publicado": "2020-07-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-san-juan-de-ortega-burgos",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-san-juan-de-ortega-burgos/",
+    "en": "https://santiagoways.com/en/stage-san-juan-de-ortega-to-burgos/",
+    "de": "https://santiagoways.com/de/etappe-san-juan-de-ortega-burgos/",
+    "it": "https://santiagoways.com/it/tappa-da-san-juan-de-ortega-a-burgos/",
+    "pt": "https://santiagoways.com/pt/etapa-de-san-juan-de-ortega-a-burgos/"
+   },
+   "titulo": "Etapa de San Juan de Ortega a Burgos",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-22"
+  },
+  {
+   "id": "etapa-san-martin-del-camino-astorga",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-san-martin-del-camino-astorga/",
+    "en": "https://santiagoways.com/en/stage-san-martin-del-camino-astorga/",
+    "de": "https://santiagoways.com/de/etappe-san-martin-del-camino-astorga/",
+    "it": "https://santiagoways.com/it/tappa-da-san-martin-del-camino-a-astorga/",
+    "pt": "https://santiagoways.com/pt/etapa-de-san-martin-del-camino-a-astorga/"
+   },
+   "titulo": "Etapa de San Martín del Camino a Astorga",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-23"
+  },
+  {
+   "id": "etapa-san-sebastian-zarautz",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-san-sebastian-zarautz/",
+    "en": "https://santiagoways.com/en/stage-san-sebastian-zarautz/",
+    "de": "https://santiagoways.com/de/etappe-von-san-sebastian-nach-zarautz/",
+    "it": "https://santiagoways.com/it/tappa-da-san-sebastian-a-zarautz/",
+    "pt": "https://santiagoways.com/pt/etapa-de-san-sebastian-a-zarautz/"
+   },
+   "titulo": "Etapa de San Sebastián a Zarautz",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-santa-iria-de-azoia-vila-franca-de-xira",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-santa-iria-de-azoia-vila-franca-de-xira/",
+    "en": "https://santiagoways.com/en/stage-santa-iria-de-azoia-vila-franca-de-xira/",
+    "de": "https://santiagoways.com/de/etappe-santa-iria-de-azoia-vila-franca-de-xira/",
+    "it": "https://santiagoways.com/it/tappa-da-santa-iria-de-azoia-a-vila-franca-de-xira/",
+    "pt": "https://santiagoways.com/pt/etapa-de-santa-iria-de-azoia-a-vila-franca-de-xira/"
+   },
+   "titulo": "Etapa de Santa Iría de Azoia a Vila Franca de Xira",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-santander-santillana-del-mar",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-santander-santillana-del-mar/",
+    "en": "https://santiagoways.com/en/stage-santander-santillana-del-mar/",
+    "de": "https://santiagoways.com/de/etappe-von-santander-nach-santillana-del-mar/",
+    "it": "https://santiagoways.com/it/tappa-da-santander-a-santillana-del-mar/",
+    "pt": "https://santiagoways.com/pt/etapa-de-santander-a-santillana-del-mar/"
+   },
+   "titulo": "Etapa de Santander a Santillana del Mar",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-santarem-golega",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-santarem-golega/",
+    "en": "https://santiagoways.com/en/stage-santarem-golega/",
+    "de": "https://santiagoways.com/de/etappe-santarem-golega/",
+    "it": "https://santiagoways.com/it/tappa-da-santarem-a-golega/",
+    "pt": "https://santiagoways.com/pt/etapa-de-santarem-a-golega/"
+   },
+   "titulo": "Etapa de Santarém a Golegã",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-santiago-de-compostela-negreira",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-santiago-de-compostela-negreira/",
+    "en": "https://santiagoways.com/en/stage-santiago-de-compostela-negreira/",
+    "de": "https://santiagoways.com/de/abschnitt-santiago-de-compostela-negreira/",
+    "it": "https://santiagoways.com/it/tappa-da-santiago-de-compostela-a-negreira/",
+    "pt": "https://santiagoways.com/pt/etapa-de-santiago-de-compostela-a-negreira/"
+   },
+   "titulo": "Etapa de Santiago de Compostela a Negreira",
+   "publicado": "2020-04-15",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-santillana-del-mar-comillas",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-santillana-del-mar-comillas/",
+    "en": "https://santiagoways.com/en/stage-santillana-del-mar-comillas/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Etapa de Santillana del Mar a Comillas",
+   "publicado": "2020-04-15",
+   "actualizado": "2024-09-25"
+  },
+  {
+   "id": "etapa-santo-domingo-de-la-calzada-belorado",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-santo-domingo-de-la-calzada-belorado/",
+    "en": "https://santiagoways.com/en/stage-santo-domingo-de-la-calzada-to-belorado/",
+    "de": "https://santiagoways.com/de/etappe-santo-domingo-de-la-calzada-belorado/",
+    "it": "https://santiagoways.com/it/tappa-da-santo-domingo-de-la-calzada-a-belorado/",
+    "pt": "https://santiagoways.com/pt/etapa-de-santo-domingo-de-la-calzada-a-belorado/"
+   },
+   "titulo": "Etapa de Santo Domingo de la Calzada a Belorado",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-23"
+  },
+  {
+   "id": "etapa-sao-joao-da-madeira-a-grijo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-sao-joao-da-madeira-a-grijo/",
+    "en": "https://santiagoways.com/en/stage-sao-joao-da-madeira-grijo/",
+    "de": "https://santiagoways.com/de/etappe-sao-joao-da-madeira-grijo/",
+    "it": "https://santiagoways.com/it/tappa-da-sao-joao-da-madeira-a-grijo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-sao-joao-da-madeira-a-grijo/"
+   },
+   "titulo": "Etapa de São João da Madeira a Grijó",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-sarria-portomarin",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-sarria-portomarin/",
+    "en": "https://santiagoways.com/en/stage-sarria-portomarin/",
+    "de": "https://santiagoways.com/de/etappe-sarria-portomarin/",
+    "it": "https://santiagoways.com/it/tappa-da-sarria-a-portomarin/",
+    "pt": "https://santiagoways.com/pt/etapa-de-sarria-a-portomarin/"
+   },
+   "titulo": "Etapa de Sarria a Portomarín",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-23"
+  },
+  {
+   "id": "etapa-sebrayo-gijon",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-sebrayo-gijon/",
+    "en": "https://santiagoways.com/en/stage-sebrayo-gijon/",
+    "de": "https://santiagoways.com/de/etappe-von-sebrayo-nach-gijon/",
+    "it": "https://santiagoways.com/it/tappa-da-sebrayo-a-gijon/",
+    "pt": "https://santiagoways.com/pt/etapa-de-sebrayo-a-gijon/"
+   },
+   "titulo": "Etapa de Sebrayo a Gijón",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-sigueiro-santiago-de-compostela",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-sigueiro-santiago-de-compostela/",
+    "en": "https://santiagoways.com/en/stage-sigueiro-santiago-de-compostela/",
+    "de": "https://santiagoways.com/de/abschnitt-sigueiro-santiago-de-compostela/",
+    "it": "https://santiagoways.com/it/tappa-da-sigueiro-a-santiago-de-compostela/",
+    "pt": "https://santiagoways.com/pt/etapa-de-sigueiro-a-santiago-de-compostela/"
+   },
+   "titulo": "Etapa de Sigüeiro a Santiago de Compostela",
+   "publicado": "2020-07-08",
+   "actualizado": "2026-11-20"
+  },
+  {
+   "id": "etapa-silleda-ponte-ulla",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-silleda-ponte-ulla/",
+    "en": "https://santiagoways.com/en/stage-silleda-ponte-ulla/",
+    "de": "https://santiagoways.com/de/abschnitt-silleda-ponte-ulla/",
+    "it": "https://santiagoways.com/it/tappa-da-silleda-a-ponte-ulla/",
+    "pt": "https://santiagoways.com/pt/etapa-de-silleda-a-ponte-ulla/"
+   },
+   "titulo": "Etapa de Silleda a Ponte Ulla",
+   "publicado": "2020-08-06",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-sobrado-arzua",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-sobrado-arzua/",
+    "en": "https://santiagoways.com/en/stage-from-sobrado-to-arzua/",
+    "de": "https://santiagoways.com/de/etappe-von-sobrado-nach-arzua/",
+    "it": "https://santiagoways.com/it/tappa-da-sobrado-a-arzua/",
+    "pt": "https://santiagoways.com/pt/etapa-de-sobrado-a-arzua/"
+   },
+   "titulo": "Etapa de Sobrado a Arzúa",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-soto-de-luina-cadavedo",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-soto-de-luina-cadavedo/",
+    "en": "https://santiagoways.com/en/stage-from-soto-de-luina-to-cadavedo/",
+    "de": "https://santiagoways.com/de/",
+    "it": "https://santiagoways.com/it/tappa-da-soto-de-luina-a-cadavedo/",
+    "pt": "https://santiagoways.com/pt/etapa-de-soto-de-luina-a-cadavedo/"
+   },
+   "titulo": "Etapa de Soto de Luiña a Cadavedo",
+   "publicado": "2020-04-24",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-st-jean-pied-de-port-roncesvalles",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-st-jean-pied-de-port-roncesvalles/",
+    "en": "https://santiagoways.com/en/stage-sant-jean-pied-de-port-to-roncesvalles/",
+    "de": "https://santiagoways.com/de/etappe-st-jean-pied-de-port-roncesvalles/",
+    "it": "https://santiagoways.com/it/",
+    "pt": "https://santiagoways.com/pt/"
+   },
+   "titulo": "Etapa de St Jean Pied de Port a Roncesvalles",
+   "publicado": "2020-03-23",
+   "actualizado": "2026-09-23"
+  },
+  {
+   "id": "etapa-tineo-pola-de-allande",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-tineo-pola-de-allande/",
+    "en": "https://santiagoways.com/en/stage-tineo-pola-de-allande/",
+    "de": "https://santiagoways.com/de/abschnitt-tineo-pola-de-allande/",
+    "it": "https://santiagoways.com/it/tappa-da-tineo-a-pola-de-allande/",
+    "pt": "https://santiagoways.com/pt/etapa-de-tineo-a-pola-de-allande/"
+   },
+   "titulo": "Etapa de Tineo a Pola de Allande",
+   "publicado": "2020-07-22",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-tomar-alvaiazere",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-tomar-alvaiazere/",
+    "en": "https://santiagoways.com/en/stage-tomar-alvaiazere/",
+    "de": "https://santiagoways.com/de/etappe-tomar-alvaiazere/",
+    "it": "https://santiagoways.com/it/tappa-da-tomar-a-alvaiazere/",
+    "pt": "https://santiagoways.com/pt/etapa-de-tomar-a-alvaiazere/"
+   },
+   "titulo": "Etapa de Tomar a Alvaiázere",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-triacastela-sarria",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-triacastela-sarria/",
+    "en": "https://santiagoways.com/en/stage-triacastela-sarria/",
+    "de": "https://santiagoways.com/de/etappe-triacastela-sarria/",
+    "it": "https://santiagoways.com/it/tappa-da-triacastela-a-sarria/",
+    "pt": "https://santiagoways.com/pt/etapa-de-triacastela-a-sarria/"
+   },
+   "titulo": "Etapa de Triacastela a Sarria",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-28"
+  },
+  {
+   "id": "etapa-tui-o-porrino",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-tui-o-porrino/",
+    "en": "https://santiagoways.com/en/stage-tui-o-porrino/",
+    "de": "https://santiagoways.com/de/etappe-von-tui-nach-o-porrino/",
+    "it": "https://santiagoways.com/it/tappa-da-tui-a-o-porrino/",
+    "pt": "https://santiagoways.com/pt/etapa-de-tui-a-o-porrino/"
+   },
+   "titulo": "Etapa de Tui a O Porriño",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-viana-do-castelo-ancora",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-viana-do-castelo-ancora/",
+    "en": "https://santiagoways.com/en/stage-viana-do-castelo-ancora/",
+    "de": "https://santiagoways.com/de/etappe-von-viana-do-castelo-nach-ancora/",
+    "it": "https://santiagoways.com/it/tappa-da-viana-do-castelo-a-ancora/",
+    "pt": "https://santiagoways.com/pt/etapa-de-viana-do-castelo-a-ancora/"
+   },
+   "titulo": "Etapa de Viana do Castelo a Ancora",
+   "publicado": "2020-04-14",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-vigo-redondela",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-vigo-redondela/",
+    "en": "https://santiagoways.com/en/stage-vigo-redondela/",
+    "de": "https://santiagoways.com/de/etappe-von-vigo-nach-redondela/",
+    "it": "https://santiagoways.com/it/tappa-da-vigo-a-redondela/",
+    "pt": "https://santiagoways.com/pt/etapa-de-vigo-a-redondela/"
+   },
+   "titulo": "Etapa de Vigo a Redondela del Camino Portugués por la Costa",
+   "publicado": "2020-04-14",
+   "actualizado": "2026-11-11"
+  },
+  {
+   "id": "etapa-vila-franca-de-xira-azambuja",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-vila-franca-de-xira-azambuja/",
+    "en": "https://santiagoways.com/en/stage-vila-franca-de-xira-azambuja/",
+    "de": "https://santiagoways.com/de/etappe-vila-franca-de-xira-azambuja/",
+    "it": "https://santiagoways.com/it/tappa-da-vila-franca-de-xira-a-azambuja/",
+    "pt": "https://santiagoways.com/pt/etapa-de-vila-franca-de-xira-a-azambuja/"
+   },
+   "titulo": "Etapa de Vila Franca de Xira a Azambuja",
+   "publicado": "2020-04-13",
+   "actualizado": "2024-09-19"
+  },
+  {
+   "id": "etapa-vilalba-baamonde",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-vilalba-baamonde/",
+    "en": "https://santiagoways.com/en/stage-vilalba-baamonde/",
+    "de": "https://santiagoways.com/de/abschnitt-vilalba-baamonde/",
+    "it": "https://santiagoways.com/it/tappa-da-vilalba-a-baamonde/",
+    "pt": "https://santiagoways.com/pt/etapa-de-vilalba-a-baamonde/"
+   },
+   "titulo": "Etapa de Vilalba a Baamonde",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-07"
+  },
+  {
+   "id": "etapa-villafranca-del-bierzo-o-cebreiro",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-villafranca-del-bierzo-o-cebreiro/",
+    "en": "https://santiagoways.com/en/stage-villafranca-del-bierzo-o-cebreiro/",
+    "de": "https://santiagoways.com/de/etappe-villafranca-del-bierzo-o-cebreiro/",
+    "it": "https://santiagoways.com/it/tappa-da-villafranca-del-bierzo-a-o-cebreiro/",
+    "pt": "https://santiagoways.com/pt/etapa-de-villafranca-del-bierzo-a-o-cebreiro/"
+   },
+   "titulo": "Etapa de Villafranca del Bierzo a O Cebreiro",
+   "publicado": "2020-04-13",
+   "actualizado": "2026-09-23"
+  },
+  {
+   "id": "etapa-zarautz-deba",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-zarautz-deba/",
+    "en": "https://santiagoways.com/en/stage-zarautz-deba/",
+    "de": "https://santiagoways.com/de/etappe-von-zarautz-nach-deba/",
+    "it": "https://santiagoways.com/it/tappa-da-zarautz-a-deba/",
+    "pt": "https://santiagoways.com/pt/etapa-de-zarautz-a-deba/"
+   },
+   "titulo": "Etapa de Zarautz a Deba",
+   "publicado": "2020-04-15",
+   "actualizado": "2026-09-09"
+  },
+  {
+   "id": "etapa-zubiri-a-pamplona",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapa-zubiri-a-pamplona/",
+    "en": "https://santiagoways.com/en/stage-zubiri-to-pamplona/",
+    "de": "https://santiagoways.com/de/etappe-zubiri-pamplona/",
+    "it": "https://santiagoways.com/it/tappa-da-zubiri-a-pamplona/",
+    "pt": "https://santiagoways.com/pt/etapa-de-zubiri-a-pamplona/"
+   },
+   "titulo": "Etapa de Zubiri a Pamplona",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-23"
+  },
+  {
+   "id": "etapas-hornillos-del-camino-castrojeriz",
+   "seccion": "etapas",
+   "urls": {
+    "es": "https://santiagoways.com/es/etapas-hornillos-del-camino-castrojeriz/",
+    "en": "https://santiagoways.com/en/stage-hornillos-del-campo-castrojeriz/",
+    "de": "https://santiagoways.com/de/etappe-hornillos-del-camino-castrojeriz/",
+    "it": "https://santiagoways.com/it/tappe-da-hornillos-del-camino-a-castrojeriz/",
+    "pt": "https://santiagoways.com/pt/etapas-de-hornillos-del-camino-a-castrojeriz/"
+   },
+   "titulo": "Etapas de Hornillos del Camino a Castrojeriz",
+   "publicado": "2020-04-08",
+   "actualizado": "2026-09-23"
   }
  ]
 }

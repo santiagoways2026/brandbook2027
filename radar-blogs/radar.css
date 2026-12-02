@@ -453,3 +453,32 @@ select.campo__control {
   text-transform: uppercase; color: var(--tinta-2);
 }
 .google__pais select { width: auto; min-width: 150px; font-size: 13px; padding: 6px 30px 6px 10px; }
+
+/* ── Cuánto se ha tocado ────────────────────────────────── */
+
+.progreso { display: flex; flex-direction: column; gap: 10px; }
+.progreso__fila {
+  display: grid; grid-template-columns: minmax(96px, 150px) 1fr auto auto;
+  gap: 12px; align-items: center;
+}
+.progreso__nombre { font-size: 13px; font-weight: 600; }
+.progreso__pista {
+  height: 14px; background: var(--linea-suave);
+  border-radius: 4px; overflow: hidden;
+}
+.progreso__hecho { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--verde); }
+.progreso__cifra {
+  font-size: 13px; font-variant-numeric: tabular-nums;
+  color: var(--tinta-2); min-width: 92px; text-align: right;
+}
+.progreso__pct {
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+  min-width: 44px; text-align: right;
+}
+
+@media (max-width: 560px) {
+  .progreso__fila { grid-template-columns: 1fr auto auto; }
+  .progreso__pista { grid-column: 1 / -1; order: 2; }
+  .progreso__nombre { order: 1; }
+  .progreso__cifra, .progreso__pct { order: 3; }
+}
